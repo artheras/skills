@@ -23,7 +23,12 @@ This skill elevates the Agent from a "read-only assistant" to an **Agentic Proce
 2. **Mitigation / Self-Healing Execution**:
    - If a service restart is sufficient to clear the error state (like connection pool exhaustion), call the `restart_enterprise_service` tool on the affected service.
    - (If configuration changes are needed, the agent could theoretically use its native `run_command` or `edit_file` tools to modify local docker-compose settings before restarting).
-3. **Closing the Loop (Write-back)**:
-   - Call `update_it_ticket_status` to change the incident status to "Resolved" and log exactly what was done in the `resolution_notes`.
-4. **Debrief**:
+3. **Verify recovery**:
+   - Check an available read-only service health probe or fresh post-restart logs.
+     Record what was checked, when, and whether the original symptom cleared.
+   - If recovery cannot be verified, report the mitigation and the remaining gap;
+     keep the ticket open. A successful restart call alone is not recovery evidence.
+4. **Closing the Loop (Write-back)**:
+   - Only after recovery is verified, call `update_it_ticket_status` to change the incident status to "Resolved" and log exactly what was done in the `resolution_notes`.
+5. **Debrief**:
    - Report back to the user with a summary of the root cause, the actions taken, and confirmation that the ticket is closed.

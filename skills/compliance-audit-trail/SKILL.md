@@ -1,23 +1,19 @@
 ---
 name: compliance-audit-trail
 description: >-
-  Validate a model/strategy governance manifest before it goes to a
-  counterparty, investor, or internal reviewer doing real due diligence.
-  Trigger for "尽调清单", "due diligence", "model governance", "compliance
-  audit trail", "机构接入前会问什么", "这个系统靠不靠谱", "写一份治理文档",
-  "risk control 真的在跑吗", "audit trail", "监管合规", or whenever the user
-  is about to claim a system is validated/production-ready/risk-managed to
-  someone outside the team, or is drafting the kind of document that answers
-  how the system is validated, whether risk control is actually running, and
-  where its boundaries are. Also trigger when a risk control, circuit breaker,
-  or safety mechanism is being marked as finished — this skill’s job includes
-  catching the gap between code that exists and code that has been verified
-  to actually trigger, which is the single most common false claim in this
-  category. Do NOT trigger for the underlying research/risk/backtest work
-  itself — `backtest-validation`, `risk-assessment`, and
-  `multiple-testing-correction` produce the evidence; this skill checks that
-  evidence is honestly compiled and disclosed, not that the underlying work is
-  correct.
+  Check strategy/model governance manifests for evidence, verified controls, provenance, and limitations before external claims or due diligence.
+  Trigger for
+  "尽调清单",
+  "due diligence",
+  "model governance",
+  "compliance audit trail",
+  "机构接入前会问什么",
+  "这个系统靠不靠谱",
+  "写一份治理文档",
+  "risk control 真的在跑吗",
+  "audit trail",
+  "监管合规".
+  Use research and risk skills to produce evidence; this skill audits its compilation and disclosure.
 ---
 
 # Compliance Audit Trail

@@ -1,21 +1,20 @@
 ---
 name: web-motion-design
 description: >-
-  Design and implement the *motion* layer of a UI — entrance/exit transitions,
-  hover and press feedback, loading and skeleton states, scroll-driven reveals,
-  page transitions, and the duration/easing scale that keeps them coherent.
-  Trigger for "加点动效", "这个页面太生硬了", "加个过渡动画", "hover 效果",
-  "make this feel smoother", "add animation to this component", "page transition",
-  "scroll reveal", "网页微交互", "loading 动画", "为什么我的动画很卡", or whenever a
-  built UI is functionally correct but reads as static, abrupt, or janky. Also
-  trigger when reviewing motion someone already wrote — over-animation is the
-  more common failure, and cutting animation is a valid outcome of this skill.
-  Do NOT trigger to choose colors/type/layout from scratch (use
-  `industry-design-direction` for direction, `ui-design-system` for tokens) or
-  to build a category's static structure (`terminal-software-design`,
-  `conversational-ui-restraint`, `trading-ui-patterns`). Motion is the last
-  layer, applied to a UI that already works without it.
-  Portable: self-contained prose, no script dependency.
+  Implement or review purposeful UI transitions, interaction feedback, loading states, and coherent duration/easing tokens, including reduced-motion behavior.
+  Trigger for
+  "加点动效",
+  "这个页面太生硬了",
+  "加个过渡动画",
+  "hover 效果",
+  "make this feel smoother",
+  "add animation to this component",
+  "page transition",
+  "scroll reveal",
+  "网页微交互",
+  "loading 动画",
+  "为什么我的动画很卡".
+  Apply to a functioning static UI. Use direction, token, and category skills for colors, typography, and structural layout.
 ---
 
 # Web Motion Design

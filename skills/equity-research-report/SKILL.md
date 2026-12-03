@@ -1,16 +1,14 @@
 ---
 name: equity-research-report
 description: >-
-  Produce comprehensive, evidence-backed public-equity research reports with
-  market, filing, fundamental, valuation, technical, risk, catalyst, scenario,
-  and source analysis. Use when the user asks for "全面分析报告", "股票研报",
-  "深度分析公司", "完整个股分析", "comprehensive equity report", or requests
-  analysis of a stock, company, or equity thesis with current auditable data.
-  Do NOT trigger merely because a message mentions a report: converting,
-  exporting, summarising, or translating a document the user already has is
-  file work, not equity research. Also not for a quick quote lookup, a
-  private operator’s declared revenue (use `operator-revenue-integrity`), or
-  styling an export cover (use `minimal-editorial-exports`).
+  Produce auditable public-equity research covering fundamentals, valuation, technicals, risk, catalysts, scenarios, and sources.
+  Trigger for
+  "全面分析报告",
+  "股票研报",
+  "深度分析公司",
+  "完整个股分析",
+  "comprehensive equity report".
+  Excludes quote lookups, private operator revenue verification, and conversion, translation, or styling of existing documents.
 ---
 
 # Equity Research Report
@@ -30,6 +28,15 @@ Build a report through an explicit research workflow. Treat an attractive narrat
 9. Run `scripts/validate_equity_report.py MANIFEST.json`. Claim `complete` only when it exits successfully. Otherwise label the report `partial` or `blocked` and retain the failed checks.
 
 Read [references/completion-gates.md](references/completion-gates.md) before validating or changing completion criteria.
+
+## Evidence freshness
+
+When the host supplies research-run state, check `evidence_status` and the
+`dependencies` quality gate before reusing a report or declaring completion.
+`stale` evidence requires recomputation against current input hashes; preserve the
+old report as historical output. A historical `succeeded` status does not override
+an invalidation. `unverified` means dependency tracking was not established, not
+proof that the inputs remain current.
 
 ## Primary-Source Honesty
 

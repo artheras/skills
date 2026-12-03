@@ -1,18 +1,17 @@
 ---
 name: backtest-validation
 description: >-
-  Validate whether a backtest result is trustworthy before drawing any
-  conclusion from it. Trigger for "回测这个策略", "这个策略过拟合吗",
-  "夏普这么高可信吗", "加上手续费还赚钱吗", "样本外表现", "validate this
-  backtest", "is this strategy overfit", or whenever the user (1) presents or
-  produces backtest results and wants a judgement, (2) asks whether an edge is
-  real, (3) compares strategy variants and picks the best one, or (4) is about
-  to deploy/paper-trade a strategy based on historical performance. Fire even
-  when the user only asks for the metrics ("just show me the Sharpe") — the
-  metrics are not a conclusion until the gauntlet passes. Pair with
-  point-in-time-research: that skill guards the data going in; this one guards
-  the claim coming out. Do NOT trigger for pure data fetching or for live
-  trading questions with no historical simulation involved.
+  Validate historical strategy results using costs, chronological OOS checks, bootstrap uncertainty, and disclosed trial counts, including metric-only requests about actual backtests.
+  Trigger for
+  "回测这个策略",
+  "这个策略过拟合吗",
+  "夏普这么高可信吗",
+  "加上手续费还赚钱吗",
+  "样本外表现",
+  "validate this backtest",
+  "is this strategy overfit",
+  "just show me the Sharpe".
+  Pair with point-in-time-research for input integrity. Excludes data fetching and live questions without simulation.
 ---
 
 # Backtest Validation

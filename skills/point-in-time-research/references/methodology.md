@@ -26,6 +26,42 @@ open; an after-close release → next session's open; an intraday release → ne
 bar after a processing delay. This mapping is part of the *strategy spec*, not a
 hidden data-cleaning step.
 
+### Bundled helper's executable time contract
+
+`--strict` requires a facts `accepted_at` column with explicit timezone offsets,
+`--sessions`, and `--calendar-source`. For example:
+
+```csv
+session,market_open,market_close
+2026-12-23,2026-12-23T09:30:00-05:00,2026-12-23T16:00:00-05:00
+2026-12-24,2026-12-24T09:30:00-05:00,2026-12-24T13:00:00-05:00
+2026-12-28,2026-12-28T09:30:00-05:00,2026-12-28T16:00:00-05:00
+```
+
+This excerpt illustrates the contract; obtain the complete authoritative schedule
+for the research window, including unscheduled closures. The helper validates
+unique sessions, timezone-aware opens/closes, ordering, and coverage, but cannot
+prove that a supplied calendar includes every exchange closure. Retain its source
+and version. No calendar is silently fetched from the network.
+
+D always waits until the open of the first session whose local date is strictly
+after disclosure. This is a conservative declared lag, not the earliest possible
+intraday execution rule. Weekend disclosure rolls to the next listed session once.
+C compares actual acceptance time with the formation cutoff; after-close facts
+are unavailable at that day's close. `--timezone` defines the exchange's IANA
+zone and determines the disclosure's local date, including UTC-midnight cases.
+
+Monthly adjusted-close labels are actual formation dates. Naive date labels use
+the supplied session close; timezone-aware labels must equal that close. The
+following return starts at that price. The final observation, with no following
+price, is excluded rather than treated as a zero return; missing prices are not
+forward-filled. A month-start price never sees later month-end facts. A price date missing from the supplied schedule fails closed.
+
+Without `--strict`, the helper labels output `SIMPLIFIED_NOT_STRICT_PIT`. If no
+schedule is supplied it uses weekdays, with unknown holidays. If acceptance is
+absent it has date-level timing only. The synthetic demo deliberately uses this
+mode and does not verify real SEC acceptance or exchange execution.
+
 ## 2. The admissibility indicator
 
 A fact version `j` is admissible for a signal at time `t` iff:
@@ -47,10 +83,10 @@ the rule.
 
 Given, per `(symbol, concept, period_end)`, the set of filed versions, define:
 
-- `original` = value from the earliest `filing_date`
+- `original` = value from the earliest acceptance timestamp (filing date in simplified mode)
 - `latest`   = value from the latest `filing_date` (may post-date `t`)
-- `filing`   = earliest `filing_date`
-- `tradable` = next trading session after `filing`
+- `filing`   = local disclosure date; C compares the full public timestamp in strict mode
+- `tradable` = first session after the local disclosure date, at its scheduled open
 
 | Variant | admissible if | value used |
 |---|---|---|
@@ -95,6 +131,12 @@ variant and the paired differences A–B, B–C, C–D, A–D.
   and dependence of trials can be estimated; the harness does not compute it.
 
 ## 6. Honest boundaries
+
+- The comparison freezes C/D at the original value; it does not adopt later
+  revisions as they become known. It is a diagnostic comparison, not a complete
+  bitemporal database. The formal admissibility rule describes the production
+  research obligation; a strict timestamp run alone does not establish valid
+  security mappings, lineage, or quality gates.
 
 - A strict PIT database has *lower* coverage because uncertain/late facts are
   excluded — this is correct, not a defect.

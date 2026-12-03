@@ -5,26 +5,28 @@
 
 **Executable, policy-gated Agent Skills** for **Claude Code, Codex, Cursor, and Aria Code** — covering **UI/Product Design Engineering**, **Quantitative Research**, **Cross-Border E-Commerce**, **Enterprise Ops**, and **3PL Logistics**.
 
-Unlike plain-text prompt collections, most skills in this catalog ship **runnable verification scripts (`--demo`)**, strict **capability policies (`skill-policy.json`)**, and a **SHA-256 content-integrity lock (`skills.lock.json`)** so agents pass mechanical gates rather than guessing.
+Most skills ship **runnable verification scripts (`--demo`)**, declared **capability policies (`skill-policy.json`)**, and a **SHA-256 content-integrity lock (`skills.lock.json`)**. Policy enforcement depends on the host runtime; installing a skill does not install its connectors or prove model behavior. See the [runtime compatibility and capability matrix](docs/runtime-compatibility.md).
 
 ---
 
 ## Quick Start
 
-### 1. Run a bundled verification gate in 5 seconds (no API key required)
+### 1. Run a bundled verification gate (no API key required)
 
 ```bash
 git clone https://github.com/artheras/skills aria-skills
 cd aria-skills
+# Requires Python >=3.10 with numpy and pandas in your environment.
+# Alternatively: uv run skills/point-in-time-research/scripts/information_set_compare.py --demo
 python skills/point-in-time-research/scripts/information_set_compare.py --demo
 ```
 
-> Sample output — catches look-ahead bias where naive period-end dating (`A`) fakes 72.01% alpha while strict point-in-time alignment (`D`) drops to 0.93%:
+> Synthetic demo output — naive period-end dating (`A`) produces 34.94% alpha while date-aligned (`D`) drops to 2.23%. The demo is simplified; real acceptance-time verification requires `--strict`, timezone-aware facts, and an exchange session schedule:
 >
 > ```text
 > factor             V   rankIC   alpha%      t  Sharpe   turn
-> earnings_change    A    0.313    72.01  11.26    3.96   0.55
-> earnings_change    D   -0.016     0.93   0.20    0.04   0.53
+> earnings_change    A    0.138    34.94   5.39    2.06   0.53
+> earnings_change    D   -0.017     2.23   0.60    0.20   0.52
 > ```
 
 ### 2. Install in your Agent Runtime
@@ -34,7 +36,16 @@ python skills/point-in-time-research/scripts/information_set_compare.py --demo
   python scripts/install_skill.py --all --target claude   # or: codex, cursor, aria
   # or install a single skill:
   python scripts/install_skill.py ui-design-system --target claude
+  # Preview without writing:
+  python scripts/install_skill.py --all --target codex --dry-run
+  # Explicit upgrade; preserve the old directory under skills/.backups/:
+  python scripts/install_skill.py ui-design-system --target codex --force
   ```
+  Existing directories are preserved by default. Replacements are staged before
+  promotion and restore the prior directory if promotion fails. `--all` checks
+  destination conflicts before changing any skill; each skill replacement is
+  transactional, not the whole batch. `--dest` overrides defaults; Codex also
+  honors `CODEX_HOME`.
 - **Claude Code Marketplace**:
   Add `artheras/skills` as a marketplace plugin source (uses `.claude-plugin/marketplace.json` and `.claude-plugin/skills.lock.json`).
 - **Aria Code**:
@@ -43,6 +54,21 @@ python skills/point-in-time-research/scripts/information_set_compare.py --demo
   export ARIA_SKILLS_PATH=/path/to/aria-skills/skills
   ```
   Inside Aria Code, run `/skills doctor` to verify catalog integrity and `/skills trace` to inspect skill selection.
+
+### 3. Evaluate actual agent behavior
+
+The [behavioral evaluation suite](evals/README.md) contains 40 scenarios across
+five core skills. A real runtime adapter executes tasks and returns observable
+tool events and artifacts, or the grader replays recorded traces. Offline CI
+tests the grading infrastructure and suite structure; it does not report model
+success from simulated answers.
+
+```bash
+python scripts/agent_eval_harness.py --validate-suite
+```
+
+See [skill composition and evidence handoffs](docs/runtime-compatibility.md#compose-nearby-skills-once)
+for routing adjacent workflows without rerunning unchanged upstream checks.
 
 ---
 
@@ -60,7 +86,7 @@ python skills/point-in-time-research/scripts/information_set_compare.py --demo
 | [`ai-generated-ui-craft`](skills/ai-generated-ui-craft) | Generation-time self-critique to avoid generic AI UI clichés (purple gradients, Inter defaults, emoji markers). | Reference-only |
 | [`ui-asset-sourcing`](skills/ui-asset-sourcing) | Fetch real SVGs from Lucide/Heroicons/Tabler/Phosphor/Simple Icons instead of hallucinating SVG paths or emoji icons. | `scripts/asset_lint.py`, `scripts/fetch_icon.py` |
 | [`web-motion-design`](skills/web-motion-design) | Purposeful UI transitions (`transform`/`opacity` only, duration/easing scales, `prefers-reduced-motion`). | Validates via `design-tokens.json` |
-| [`figma-design-sync`](skills/figma-design-sync) | Inspect Figma AutoLayout/nodes, export vector assets, and sync Figma Variables into `design-tokens.json` / CSS. | — |
+| [`figma-design-sync`](skills/figma-design-sync) | Translate observed Figma data into project components; check capabilities before promising asset exports or variable sync. | Required-tool contract; connector-dependent |
 | [`minimal-editorial-exports`](skills/minimal-editorial-exports) | Restrained editorial cover pages for HTML/PDF/PPTX/DOCX/Canva exports with format-aware texture rules. | `scripts/exports_gate.py --demo` |
 | [`minimal-editorial-poster`](skills/minimal-editorial-poster) | 9-field editorial zine/poster prompt compiler with variation engine and optional SDXL-Turbo / `gpt-image-1` execution. | `scripts/poster_gate.py --demo` |
 | [`short-form-video-editing`](skills/short-form-video-editing) | Script-to-delivery short-form video packaging with provenance, rights tracking, and platform specs. | `scripts/video_delivery_gate.py --manifest delivery.json` |
@@ -70,7 +96,7 @@ python skills/point-in-time-research/scripts/information_set_compare.py --demo
 
 | Skill | Focus | Verification / Script |
 |---|---|---|
-| [`point-in-time-research`](skills/point-in-time-research) | Enforces point-in-time data hygiene; catches period-end dating, overwrite leaks, and same-session execution. | `scripts/information_set_compare.py --demo` |
+| [`point-in-time-research`](skills/point-in-time-research) | Audits time/version hygiene; strict timestamp mode accepts an explicit exchange schedule, with disclosed original-value and calendar limits. | `scripts/information_set_compare.py --demo` / `--strict` |
 | [`backtest-validation`](skills/backtest-validation) | Turnover cost ladder, chronological IS/OOS split, stationary-bootstrap Sharpe CI, and Deflated Sharpe Ratio. | `scripts/validation_gauntlet.py --demo` |
 | [`factor-research`](skills/factor-research) | Per-period rank IC/IR/t-stat, horizon decay, quantile monotonicity, sign-flip detection, and turnover. | `scripts/factor_evaluate.py --demo` |
 | [`multiple-testing-correction`](skills/multiple-testing-correction) | Bonferroni, Benjamini–Hochberg FDR, and Grinold breadth-illusion checks for multi-trial sweeps. | `scripts/multiplicity_gate.py --demo` |
@@ -89,7 +115,7 @@ python skills/point-in-time-research/scripts/information_set_compare.py --demo
 |---|---|---|
 | [`cross-listing`](skills/cross-listing) | Canonical OZON ↔ Wildberries draft migration; preserves unknown dimensions verbatim and gates ±15% price moves. | Draft-only (`skill-policy.json`) |
 | [`inventory-planner`](skills/inventory-planner) | Days-of-cover restock recommendations with MOQ rounding and in-transit stock checks; refuses missing velocity/lead time. | Draft-only |
-| [`profit-engine`](skills/profit-engine) | Net profit rollup across 10 real cost buckets with period-over-period profit bridge; flags incomplete stores (`profit_incomplete`). | Read-only |
+| [`profit-engine`](skills/profit-engine) | Eleven-cost-bucket profit bridge, currency-separated totals, and optional attributed constant-currency conversion; flags incomplete stores. | Read-only |
 | [`ads-optimizer`](skills/ads-optimizer) | ACOS-based bid recommendations with zero-conversion pre-checks, minimum-spend thresholds, and `max_step_pct` caps. | Read-only |
 | [`competitor-monitor`](skills/competitor-monitor) | Multi-signal competitor pattern detection (clearance, stockout, price war) requiring ≥2 corroborating signals. | Read-only |
 | [`commerce-operations-agent`](skills/commerce-operations-agent) | Controlled Wildberries publish/cancel execution behind seller-enabled automation policy and fresh idempotency keys. | Policy-gated |
@@ -121,7 +147,7 @@ python skills/point-in-time-research/scripts/information_set_compare.py --demo
 ## Integrity & Permissions
 
 - **`.claude-plugin/skills.lock.json`** pins every Skill directory tree to a SHA-256 digest.
-- **`skill-policy.json`** declares allowed tools, runtime permissions, and script execution policy (`none` for reference-only skills).
+- **`skill-policy.json`** declares allowed tools, optional `required_tools`, runtime permissions, and bundled-script execution policy. The host supplies enforcement; this file alone is not a sandbox.
 - Bundled scripts are never pre-authorized; normal runtime command approval still applies.
 
 Regenerate and verify the lock after modifying any Skill:

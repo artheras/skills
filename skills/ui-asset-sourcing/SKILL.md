@@ -1,22 +1,15 @@
 ---
 name: ui-asset-sourcing
 description: >-
-  Source the actual assets a website or app needs — icons, imagery, logos,
-  avatars, empty-state art — without hallucinating SVG paths, shipping emoji as
-  icons, or dropping in stock photos that fight the palette. Trigger for "what
-  icons should I use", "给这个网站配图", "add icons to this UI", "generate a hero
-  image for this landing page", "这个空状态要放什么插图", "need a logo for this
-  brand", or whenever a design direction exists and the remaining gap is the
-  visual material to fill it. Names which icon set fits which aesthetic, how to
-  fetch real icon and brand SVGs rather than inventing path data, and how to
-  generate on-palette imagery with Aria Code’s own image tools
-  (`generate_image` / `edit_image` in Aria’s chat loop, free/local; over MCP,
-  `aria.report.generate_image_local` or the paid `aria.report.generate_image`)
-  when a stock photo would be wrong. Do NOT trigger to choose the design
-  direction itself (use `industry-design-direction`) or to compile a single
-  editorial poster (`minimal-editorial-poster`). The guidance is plain prose
-  usable in any assistant; the lint and icon fetcher under `scripts/` need
-  Python (and network access for fetching).
+  Source real icons, logos, imagery, avatars, and empty-state assets that match an established design direction; generate imagery when suitable tools are available.
+  Trigger for
+  "what icons should I use",
+  "给这个网站配图",
+  "add icons to this UI",
+  "generate a hero image for this landing page",
+  "这个空状态要放什么插图",
+  "need a logo for this brand".
+  Use industry-design-direction to choose the aesthetic and minimal-editorial-poster for a standalone poster. Asset tools require capability discovery.
 ---
 
 # UI asset sourcing

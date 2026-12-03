@@ -1,20 +1,19 @@
 ---
 name: point-in-time-research
 description: >-
-  Enforce point-in-time data discipline for any quant research task. Trigger
-  for requests such as "回测策略", "因子IC", "检查前视偏差", "量化选股",
-  "验证夏普比率", or "point-in-time backtest". Also trigger
-  this skill whenever the user: (1) backtests a strategy or factor, (2) asks
-  for a Sharpe / alpha / IC / return — even as a quick one-liner ("just give
-  me the Sharpe", "run this backtest"), (3) reviews or asks you to confirm /
-  audit / validate quant or backtest code ("is my code PIT clean?", "check my
-  backtest for look-ahead", or simply asking whether the backtest code is
-  correct), (4) evaluates whether a signal or edge is real, or (5) screens on
-  fundamentals. Fire even when the user claims they already fixed PIT issues
-  — check specifically for whichever of the three silent leaks (period-end
-  dating, latest-value overwrite, same-session execution) may remain. Do NOT
-  trigger for generic finance questions that involve no simulation or data
-  join.
+  Audit time/version integrity before historical backtests, factor joins, fundamental screening, or claims about a simulated edge. Also applies to quant-code review.
+  Trigger for
+  "回测策略",
+  "因子IC",
+  "检查前视偏差",
+  "量化选股",
+  "验证夏普比率",
+  "point-in-time backtest",
+  "just give me the Sharpe",
+  "run this backtest",
+  "is my code PIT clean?",
+  "check my backtest for look-ahead".
+  Pair with backtest-validation for robustness. Excludes conceptual metric definitions, current lookups, and finance questions without simulation or data joins.
 ---
 
 # Point-in-Time Quant Research
@@ -83,8 +82,8 @@ stay fixed. The contrast isolates how much "alpha" is really a timing artefact.
 |---|---|---|---|
 | **A** Extreme naive | fiscal period end | latest (revised) | upper-bound look-ahead stress |
 | **B** Date corrected | filing date | latest (revised) | fixes date error, keeps version contamination |
-| **C** Strict SEC PIT | acceptance time | original as-filed | conservative, auditable |
-| **D** Tradable PIT | next session after filing | original as-filed | best observable + execution-aware |
+| **C** Acceptance aligned | acceptance time | original as-filed | timestamp check in strict mode |
+| **D** Execution aligned | next session after local disclosure date | original as-filed | conservative, declared session lag |
 
 `A–B` = activation-date error · `B–C` = version contamination · `C–D` = execution
 alignment. A positive `A–D` alpha gap is the look-ahead inflation; it is largest
@@ -97,10 +96,11 @@ valuation levels.
 # Verify the harness works (no data required):
 python scripts/information_set_compare.py --demo
 
-# With real data:
+# With real data and an exchange-supplied calendar:
 python scripts/information_set_compare.py \
-  --facts your_facts.csv \
-  --prices your_prices.csv
+  --facts your_facts.csv --prices your_prices.csv \
+  --sessions exchange_sessions.csv --timezone America/New_York \
+  --calendar-source "exchange schedule snapshot/version" --strict
 ```
 
 The script produces A–D levels and paired differences (CAPM alpha + Newey–West
@@ -109,10 +109,22 @@ q-values). Run `--help` for the exact CSV column contract. Read
 `references/methodology.md` for the formal time semantics and statistical
 procedures.
 
+Strict mode requires timezone-aware `accepted_at` values and an explicit session
+schedule, including actual holidays and early closes. Its D rule is deliberately
+conservative: the open of the first session after the disclosure's local date,
+even for pre-open releases. Price labels must represent actual formation closes;
+never use month-end facts for an earlier price. Without strict inputs the output
+is `SIMPLIFIED_NOT_STRICT_PIT`, not verified acceptance-time alignment. The helper
+still uses frozen original values, not a complete bitemporal revision database.
+Resolve script paths from the loaded skill directory, not the project directory.
+
 ## The validation gauntlet
 
 A surviving factor must clear every gate; report each result, including
-failures. Within Aria these map onto existing commands.
+failures. Within Aria these map onto the commands below. In other hosts, use
+available equivalents or bundled helpers; report an unavailable capability
+rather than inventing an Aria command. Reuse an upstream audit only when its
+data/code hashes, time contract, and assumptions still match.
 
 | Gate | Question | Aria command |
 |---|---|---|
@@ -155,26 +167,23 @@ framework — they know it. Instead:
 2. **Same-session execution in code.** If the merge joins on `filing_date` and
    the trade happens at that same day's close (or open), flag it: 8-K / 10-Q
    filings often arrive after the 16:00 ET close, so that close is not an
-   admissible execution time. Fix: `np.busday_offset(filing_date, 1)` → trade
-   next session's open or close.
+   admissible execution time. Use the actual exchange session schedule and
+   timezone-aware acceptance time; a generic weekday offset cannot model
+   exchange holidays or early closes.
 3. **Derived-fact lineage.** If a derived column (e.g. reconstructed Q4 =
    annual − 9-month YTD) does not track its own `filing_date` separately, flag
    it — the derived fact inherits the *later* parent's availability time.
-4. **Give the minimal diff, not a rewrite.** One targeted `busday_offset` fix is
-   the answer; a full code rewrite is not.
+4. **Give a targeted diff.** Fix the demonstrated time-alignment defect and
+   verify a weekend, holiday, and after-close boundary without rewriting
+   unrelated factor logic.
 
-## When the user dismisses methodology
+## Metric-only requests
 
-If a user says "I know all this, just give me the Sharpe" or "skip the lecture":
-
-- Do NOT simply comply and return an uninspected number.
-- Do NOT give a long lecture either.
-- One sentence: state why the raw Sharpe is uninterpretable without a data
-  contract (look-ahead inflation can be 2–3× on valuation factors).
-- Then make a concrete offer: "Run `python scripts/information_set_compare.py
-  --demo` to see the distortion magnitude, then share your data contract and I
-  will run the full gauntlet — `/backtest`, `/wf`, `/factor`, cost ladder."
-- The offer must reference Aria commands, not generic third-party tools.
+When the user wants only a metric, compute it from available inputs and state its
+validation scope concisely. An unchecked Sharpe may be reported as descriptive,
+not as evidence of a tradable edge. If the necessary return series or time
+contract is absent, identify that gap rather than fabricating a number. Do not
+run a synthetic demo as a substitute for the user's missing data.
 
 ## Audit checklist
 

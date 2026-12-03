@@ -1,15 +1,21 @@
 ---
 name: inventory-policy
 description: >-
-  Work out when and how much to reorder, and what stock is stuck, for a
-  warehouse or 3PL shipper from actual demand history and lead times. Trigger
-  for "补货点怎么算", "安全库存设多少", "该补多少货", "哪些货要补", "呆滞库存",
-  "库存周转", "ABC 分类", "reorder point", "safety stock", "how much should we
-  order", "dead stock", "slow movers", or whenever the user supplies SKU
-  stock levels with sales/outbound history and asks what to replenish. Also
-  fire for a 3PL asking this on behalf of one client (货主). Do NOT trigger for
-  carrier or freight-cost questions (that is carrier-scorecard), for demand
-  forecasting of new products with no history, or for warehouse layout.
+  Estimate warehouse/3PL safety stock, reorder policies, and ABC/XYZ classes from demand history and lead-time variability, with shipper isolation.
+  Trigger for
+  "补货点怎么算",
+  "安全库存设多少",
+  "该补多少货",
+  "哪些货要补",
+  "呆滞库存",
+  "库存周转",
+  "ABC 分类",
+  "reorder point",
+  "safety stock",
+  "how much should we order",
+  "dead stock",
+  "slow movers".
+  Use inventory-planner for a simple average-velocity e-commerce restock draft. Excludes parcel tracking, freight selection, new-product forecasting, and layout.
 ---
 
 # Inventory Policy

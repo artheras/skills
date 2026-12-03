@@ -66,11 +66,13 @@ the regression tests.
 
 ## Domain guardrail
 
-The catalog spans four plugins: quantitative finance research
+The catalog spans six plugins: quantitative finance research
 (`quant-research-skills`), app engineering and design
 (`app-engineering-skills`), operating-rights and revenue-share property
 arrangements (`realty-operations-skills`), and third-party logistics
-(`logistics-operations-skills`). Skills here produce work product for human
+(`logistics-operations-skills`), cross-border commerce
+(`commerce-operations-skills`), and enterprise operations
+(`enterprise-operations-skills`). Skills here produce work product for human
 review — they do not make investment recommendations, do not execute trades,
 and do not move money. When adding or editing a skill that touches sizing,
 execution, payments, or any live-money path, keep the paper-only / read-only
@@ -81,7 +83,9 @@ README's disclaimer accurate with respect to what the catalog can now do.
 
 ```bash
 python scripts/build_skill_lock.py --check   # integrity lock is current
-python scripts/validate_catalog.py           # disk / marketplace / policy / descriptor / README agree
+python scripts/validate_catalog.py           # metadata, required tools, and local links
+python scripts/agent_eval_harness.py --validate-suite  # fixture structure; no model call
+python -m pytest scripts -q                  # catalog, installer, and grader regression tests
 ```
 
 The validator also enforces Aria Code's loader limits, that every

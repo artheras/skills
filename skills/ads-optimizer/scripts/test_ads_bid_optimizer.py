@@ -61,7 +61,7 @@ def test_decrease_step_capped_at_max_step_pct():
 
 def test_efficient_and_budget_constrained_recommends_increase():
     campaign = {"name": "X", "spend": 5400, "ad_attributed_revenue": 27000, "orders": 45,
-                "daily_budget": 5500}
+                "daily_budget": 5500, "period_days": 1}
     row = evaluate_campaign(campaign, _policy())
     assert row["action"] == "recommend_increase_bid"
 
@@ -81,7 +81,7 @@ def test_efficient_without_daily_budget_does_not_crash_or_recommend_increase():
 
 def test_increase_step_capped_at_max_step_pct():
     campaign = {"name": "X", "spend": 5400, "ad_attributed_revenue": 27000, "orders": 45,
-                "daily_budget": 5500}
+                "daily_budget": 5500, "period_days": 1}
     row = evaluate_campaign(campaign, _policy(increase_step_pct=0.9, max_step_pct=0.25))
     assert row["adjustment_pct"] == 0.25
 
@@ -109,3 +109,15 @@ def test_no_recommendation_ever_contains_a_mutating_action():
 def test_empty_campaign_list_does_not_crash():
     report = evaluate({"policy": {"target_acos": 0.35}, "campaigns": []})
     assert report["recommendations"] == []
+
+
+def test_budget_and_spend_share_the_same_period():
+    c = {"spend":6000,"ad_attributed_revenue":60000,"orders":20,"daily_budget":6000}
+    assert evaluate_campaign({**c,"period_days":30}, _policy())["action"] == "no_action"
+    assert evaluate_campaign({**c,"period_days":1}, _policy())["action"] == "recommend_increase_bid"
+    assert "budget_period_unknown" in evaluate_campaign(c, _policy())["flags"]
+
+
+def test_unfinished_attribution_does_not_pause_zero_order_campaign():
+    row = evaluate_campaign({"spend":6000,"orders":0,"ad_attributed_revenue":0,"attribution_complete":False}, _policy())
+    assert row["action"] == "insufficient_data"

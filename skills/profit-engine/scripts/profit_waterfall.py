@@ -7,11 +7,11 @@ Converts "what's my profit" into either a real number or an honest upper
 bound, and converts "why did it change" into a ranked list of cost-bucket
 deltas instead of a single opaque total:
 
-  completeness : any of the ten cost buckets missing (null) for a period ->
+  completeness : any of the eleven cost buckets missing (null) for a period ->
                  the store's net profit for that period is not computed as a
                  number, it is reported as profit_incomplete with an upper
-                 bound (revenue minus only the buckets that ARE known — real
-                 profit can only be lower, never higher, than that bound)
+                 bound (revenue minus only the buckets that ARE known — an upper
+                 bound exists only when revenue and signed FX impact are known)
   bridge       : for a store complete in both periods, profit_change is
                  decomposed into a revenue term and one term per cost
                  bucket, ranked by |contribution| so the largest driver of
@@ -27,8 +27,8 @@ Exit 0 = report produced (even an incomplete one — that's an honest report).
 Exit 1 = the input itself was invalid.
 
 Input: a single JSON file (see references/profit-schema.md):
-  stores[]: name, currency, current{revenue,...10 cost buckets...},
-            prior{...same 10 buckets...}
+  stores[]: name, currency, current{revenue,...11 cost buckets...},
+            prior{...same 11 buckets...}
 
 Try it with no data:  python profit_waterfall.py --demo
 The demo reproduces the exact scenario the skill exists for: GMV +18%,
@@ -42,7 +42,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
+import re
 import sys
+from datetime import datetime
 
 COST_BUCKETS = [
     "cogs", "platform_commission", "advertising", "logistics", "warehousing",
@@ -53,25 +56,38 @@ RECONCILIATION_TOLERANCE = 0.01  # absolute currency-unit tolerance for float ro
 
 def _period_totals(period: dict) -> dict:
     """One period's known/missing cost buckets, and whatever can be computed from them."""
+    if not isinstance(period, dict):
+        raise ValueError("Each period must be an object")
     missing = [b for b in COST_BUCKETS if period.get(b) is None]
     known = {b: period[b] for b in COST_BUCKETS if period.get(b) is not None}
-    known_cost_total = sum(known.values())
     revenue = period.get("revenue")
+    for key, value in {**known, "revenue": revenue}.items():
+        if value is None:
+            continue
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+            raise ValueError(f"{key} must be a finite number or null")
+        if key != "fx_impact" and value < 0:
+            raise ValueError(f"{key} must be non-negative; record FX gains as negative fx_impact")
+    known_cost_total = sum(known.values())
     zero_buckets = [b for b, v in known.items() if v == 0]
     return {
         "revenue": revenue,
         "missing_buckets": missing,
         "known_cost_total": known_cost_total,
         "zero_buckets": zero_buckets,
-        # Upper bound: real profit can only be <= this, since any missing
-        # bucket can only ever subtract more cost, never add revenue back.
-        "profit_upper_bound": (revenue - known_cost_total) if isinstance(revenue, (int, float)) else None,
+        # Missing non-negative costs give an upper bound; unknown signed FX does not.
+        "profit_upper_bound": (revenue - known_cost_total) if revenue is not None and "fx_impact" not in missing else None,
         "profit_complete": (revenue - known_cost_total) if isinstance(revenue, (int, float)) and not missing else None,
     }
 
 
 def evaluate_store(store: dict) -> dict:
+    if not isinstance(store, dict):
+        raise ValueError("Each store must be an object")
     name = store.get("name", "unnamed")
+    currency = store.get("currency")
+    if currency is not None and (not isinstance(currency, str) or not re.fullmatch(r"[A-Z]{3}", currency)):
+        raise ValueError(f"{name}: currency must be an uppercase three-letter code")
     current = store.get("current", {})
     prior = store.get("prior", {})
 
@@ -79,7 +95,14 @@ def evaluate_store(store: dict) -> dict:
     pri = _period_totals(prior)
 
     flags: list[dict] = []
-    incomplete = bool(cur["missing_buckets"] or pri["missing_buckets"])
+    incomplete = bool(cur["missing_buckets"] or pri["missing_buckets"] or
+                      cur["revenue"] is None or pri["revenue"] is None)
+    if currency is None:
+        flags.append({"severity": "warn", "code": "currency_missing",
+                      "detail": "Store profit has no currency and is excluded from portfolio totals"})
+    for label, period_result in (("current", cur), ("prior", pri)):
+        if period_result["revenue"] is None:
+            flags.append({"severity": "warn", "code": "revenue_missing", "detail": f"{label} revenue missing"})
     if cur["missing_buckets"]:
         flags.append({"severity": "warn", "code": "cost_bucket_missing",
                       "detail": f"current period missing: {cur['missing_buckets']}"})
@@ -95,6 +118,7 @@ def evaluate_store(store: dict) -> dict:
 
     result = {
         "store": name,
+        "currency": currency,
         "profit_incomplete": incomplete,
         "current": {"revenue": cur["revenue"], "profit_upper_bound": cur["profit_upper_bound"],
                     "net_profit": cur["profit_complete"]},
@@ -136,6 +160,8 @@ def evaluate_store(store: dict) -> dict:
 
 
 def evaluate(payload: dict) -> dict:
+    if not isinstance(payload, dict):
+        raise ValueError("Input must be an object")
     stores = payload.get("stores")
     if not isinstance(stores, list) or not stores:
         return {"stores": [], "portfolio": {"error": "no stores provided"}}
@@ -144,12 +170,57 @@ def evaluate(payload: dict) -> dict:
     complete_rows = [r for r in rows if not r["profit_incomplete"]]
     incomplete_names = [r["store"] for r in rows if r["profit_incomplete"]]
 
+    eligible = [r for r in complete_rows if r["currency"] is not None]
+    unknown_currency = [r["store"] for r in complete_rows if r["currency"] is None]
+    by_currency = {}
+    for row in eligible:
+        group = by_currency.setdefault(row["currency"], {
+            "stores": [], "total_current_profit": 0, "total_prior_profit": 0,
+        })
+        group["stores"].append(row["store"])
+        for period in ("current", "prior"):
+            group[f"total_{period}_profit"] += row[period]["net_profit"]
+    single_currency = next(iter(by_currency)) if len(by_currency) == 1 and not unknown_currency else None
+    totals = by_currency.get(single_currency, {})
     portfolio = {
-        "stores_included": [r["store"] for r in complete_rows],
+        "stores_included": [r["store"] for r in eligible],
         "stores_excluded_incomplete": incomplete_names,
-        "total_current_profit": sum(r["current"]["net_profit"] for r in complete_rows) if complete_rows else None,
-        "total_prior_profit": sum(r["prior"]["net_profit"] for r in complete_rows) if complete_rows else None,
+        "stores_excluded_currency_missing": unknown_currency,
+        "currency": single_currency,
+        "by_currency": by_currency,
+        "aggregation": "single_currency" if single_currency else "by_currency",
+        "total_current_profit": totals.get("total_current_profit"),
+        "total_prior_profit": totals.get("total_prior_profit"),
     }
+    fx = payload.get("fx")
+    if fx is not None:
+        if not isinstance(fx, dict):
+            raise ValueError("fx must be an object")
+        base, as_of, source, rates = (fx.get(k) for k in ("base_currency", "as_of", "source", "rates"))
+        if not isinstance(base, str) or not re.fullmatch(r"[A-Z]{3}", base):
+            raise ValueError("fx.base_currency must be an uppercase three-letter code")
+        if not isinstance(source, str) or not source.strip() or not isinstance(rates, dict):
+            raise ValueError("fx requires a non-empty source and a rates object")
+        try:
+            datetime.fromisoformat(as_of[:-1] + "+00:00" if isinstance(as_of, str) and as_of.endswith("Z") else as_of)
+        except (ValueError, TypeError):
+            raise ValueError("fx.as_of must be an ISO date or timestamp") from None
+        used_rates = {}
+        for currency in by_currency:
+            rate = rates.get(currency, 1 if currency == base else None)
+            if (isinstance(rate, bool) or not isinstance(rate, (int, float)) or
+                    not math.isfinite(rate) or rate <= 0 or (currency == base and rate != 1)):
+                raise ValueError(f"Missing or invalid FX rate for {currency} (base units per source unit)")
+            used_rates[currency] = rate
+        portfolio.update(currency=base, aggregation="constant_currency", fx={
+            "as_of": as_of, "source": source, "rates": used_rates,
+            "basis": "Same declared snapshot applied to both periods; not historical FX attribution",
+        })
+        for period in ("current", "prior"):
+            portfolio[f"total_{period}_profit"] = (
+                sum(group[f"total_{period}_profit"] * used_rates[currency]
+                    for currency, group in by_currency.items()) if eligible and not unknown_currency else None
+            )
     return {"stores": rows, "portfolio": portfolio}
 
 
@@ -232,10 +303,13 @@ def main(argv=None) -> int:
         return demo()
     if not args.input:
         ap.error("provide INPUT.json (or use --demo)")
-    with open(args.input) as f:
-        payload = json.load(f)
-    report = evaluate(payload)
-    print(json.dumps(report, indent=2, ensure_ascii=False))
+    try:
+        with open(args.input) as f:
+            report = evaluate(json.load(f))
+    except (OSError, ValueError) as exc:
+        print(f"Invalid input: {exc}", file=sys.stderr)
+        return 1
+    print(json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False))
     return 0
 
 

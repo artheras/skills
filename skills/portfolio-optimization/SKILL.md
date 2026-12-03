@@ -1,15 +1,16 @@
 ---
 name: portfolio-optimization
 description: >-
-  Produce defensible portfolio weights from return history, and check whether
-  the optimizer earns its complexity. Trigger for "帮我优化组合权重",
-  "风险平价配置", "怎么配这几只资产", "降低组合波动怎么调仓", "optimize my
-  portfolio", "risk parity allocation", "rebalance weights", or whenever the
-  user (1) holds several assets and asks how much of each, (2) wants lower
-  volatility/drawdown via allocation, (3) asks equal weight vs something
-  smarter, or (4) receives strategy signals that need converting into weights.
-  Do NOT trigger for single-asset position sizing (execution question) or for
-  judging portfolio risk after the fact (risk-assessment).
+  Construct portfolio risk weights and compare methods against equal weight out of sample, with constraints and estimation-error disclosures.
+  Trigger for
+  "帮我优化组合权重",
+  "风险平价配置",
+  "怎么配这几只资产",
+  "降低组合波动怎么调仓",
+  "optimize my portfolio",
+  "risk parity allocation",
+  "rebalance weights".
+  Use execution-position for single-position sizing and risk-assessment for characterizing an existing portfolio. No live rebalancing.
 ---
 
 # Portfolio Optimization

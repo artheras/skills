@@ -103,3 +103,20 @@ def test_plan_summary_counts_match_rows():
 def test_empty_sku_list_does_not_crash():
     report = plan({"skus": []})
     assert report["skus"] == []
+
+
+def test_late_inbound_cannot_zero_a_near_term_reorder():
+    payload = {"review_period_days":3,"skus":[{"sku":"A","current_stock":20,"daily_sales_velocity":10,
+               "lead_time_days":5,"safety_stock_days":2,"inbound_shipments":[{"qty":100,"eta_days":20}]}]}
+    assert plan(payload)["skus"][0]["suggested_order_qty"] == 80
+
+
+def test_partial_receipts_reserved_stock_and_arrival_risk():
+    payload = {"review_period_days":3,"skus":[{"sku":"A","current_stock":20,"reserved_stock":10,
+               "daily_sales_velocity":10,"lead_time_days":5,"safety_stock_days":2,
+               "on_order_qty":999,"inbound_shipments":[{"qty":40,"received_qty":10,"eta_days":4}]}]}
+    row = plan(payload)["skus"][0]
+    assert row["available_stock"] == 10
+    assert row["on_order_qty"] == 30
+    assert row["suggested_order_qty"] == 60
+    assert "stockout_before_inbound" in row["flags"]

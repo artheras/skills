@@ -48,6 +48,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 REPO = Path(__file__).resolve().parent.parent
 IGNORED = {".DS_Store", "__pycache__", ".pytest_cache"}
@@ -77,6 +78,26 @@ MCP_QUALIFIED_RE = re.compile(r"^mcp__[A-Za-z0-9_.-]+__[A-Za-z0-9_.-]+$")
 KNOWN_TOOLS_FILE = Path(__file__).resolve().parent / "aria_known_tools.json"
 
 TEXT_SUFFIXES = {".md", ".py", ".sh", ".js", ".mjs", ".ts", ".json", ".yaml", ".yml", ".toml", ".txt"}
+
+
+def local_link_failures(path: Path, folder: Path) -> list[str]:
+    """Check authored local Markdown links, excluding fenced examples and URLs."""
+    text = path.read_text(encoding="utf-8")
+    text = re.sub(r"^(`{3,}|~{3,})[^\n]*\n.*?^\1\s*$", "", text, flags=re.M | re.S)
+    failures = []
+    for target in re.findall(r"!?\[[^\]\n]+\]\(([^)\n]+)\)", text):
+        target = target.strip()
+        if target.startswith("<"):
+            target = target[1:target.find(">")]
+        else:
+            target = target.split()[0]
+        parsed = urlsplit(target)
+        if parsed.scheme or parsed.netloc or not parsed.path:
+            continue
+        linked = Path(unquote(parsed.path))
+        if linked.is_absolute() or not (path.parent / linked).exists():
+            failures.append(f"{folder.name}: {path.relative_to(folder)} has broken local link {target!r}")
+    return failures
 
 
 def _frontmatter_name(skill_md: Path) -> str | None:
@@ -256,6 +277,13 @@ def validate(repo: Path = REPO, known_tools: set[str] | None = None) -> list[str
                 failures.append(f"{name}: skill-policy.json is not valid JSON ({exc})")
                 policy = {}
             tools = policy.get("allowed_tools") or []
+            required = policy.get("required_tools", [])
+            if not isinstance(required, list) or not all(isinstance(t, str) for t in required):
+                failures.append(f"{name}: required_tools must be a list of tool names")
+            else:
+                for tool in required:
+                    if tool not in tools:
+                        failures.append(f"{name}: required tool {tool!r} is missing from allowed_tools")
             execution = (policy.get("scripts") or {}).get("execution", "approval")
             if (folder / "scripts").is_dir() and execution != "none" and tools and "run_command" not in tools:
                 failures.append(
@@ -289,6 +317,8 @@ def validate(repo: Path = REPO, known_tools: set[str] | None = None) -> list[str
         for path in sorted(p for p in folder.rglob("*") if p.is_file() and p.suffix in TEXT_SUFFIXES
                            and not set(p.parts) & IGNORED):
             text = path.read_text(encoding="utf-8", errors="replace")
+            if path.suffix == ".md":
+                failures.extend(local_link_failures(path, folder))
             for pattern, why in REMOTE_EXECUTION:
                 match = pattern.search(text)
                 if match:

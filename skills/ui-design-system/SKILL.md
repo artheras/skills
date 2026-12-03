@@ -1,18 +1,16 @@
 ---
 name: ui-design-system
 description: >-
-  Help the user build and enforce *their own* design system — capture their
-  brand/aesthetic decisions into a portable design-tokens.json, then keep
-  every UI they generate consistent with it. Trigger for "帮我建立设计系统",
-  "把我的品牌色定成规范", "make my UI consistent", "set up design tokens",
-  "check this screen matches my design system", "为我的 app 定一套配色和圆角规范",
-  "review my components against my tokens", or whenever the user is building
-  UI and wants coherence across screens rather than one-off styling. Do NOT
-  trigger to invent an aesthetic from a blank slate with no user input (ask
-  them, or use `industry-design-direction` to pick a direction first) — this skill operationalizes
-  the user’s OWN choices, it does not impose a house style. Works across
-  targets (CSS/Tailwind, SwiftUI, React Native, Flutter) because tokens are
-  platform-neutral.
+  Capture the user’s chosen brand and aesthetic in portable design tokens, then check component consistency across CSS, SwiftUI, React Native, or Flutter.
+  Trigger for
+  "帮我建立设计系统",
+  "把我的品牌色定成规范",
+  "make my UI consistent",
+  "set up design tokens",
+  "check this screen matches my design system",
+  "为我的 app 定一套配色和圆角规范",
+  "review my components against my tokens".
+  Use industry-design-direction when the initial direction is missing. Preserve existing project conventions and user choices.
 ---
 
 # UI Design System

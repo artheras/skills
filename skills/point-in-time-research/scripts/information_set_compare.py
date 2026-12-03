@@ -16,8 +16,8 @@ look-ahead/version artefact rather than genuine predictability.
 
   A  Extreme naive : activate at fiscal period_end ; LATEST (possibly revised) value
   B  Date corrected: activate at filing_date       ; LATEST value
-  C  Strict SEC PIT: activate at filing_date       ; ORIGINAL as-filed value
-  D  Tradable PIT  : next session after filing      ; ORIGINAL value
+  C  Acceptance aligned: full timestamp in strict mode, date otherwise; ORIGINAL value
+  D  Execution aligned : next listed session after local disclosure date; ORIGINAL value
 
   A–B = activation-date error · B–C = version contamination · C–D = execution
 
@@ -26,7 +26,10 @@ Inputs (CSV):
               symbol, concept, period_end, period_start, filing_date, value
             concept ∈ {REVENUE, NET_INCOME, OPERATING_CASH_FLOW, TOTAL_ASSETS, SHARES}
             dates ISO (YYYY-MM-DD). period_start blank for instantaneous concepts.
+            accepted_at: timezone-aware ISO timestamp, required with --strict.
   --prices  wide monthly adjusted close: first column `date`, one column per symbol.
+  --sessions exchange CSV: session,market_open,market_close; required with --strict.
+             Open/close timestamps include timezone offsets; provenance via --calendar-source.
 
 Try it with no data:  python information_set_compare.py --demo
 
@@ -37,6 +40,7 @@ from __future__ import annotations
 
 import argparse
 import math
+import sys
 from collections import defaultdict, namedtuple
 
 import numpy as np
@@ -50,21 +54,76 @@ QV = namedtuple("QV", "event_time value")
 
 
 # ───────────────────────── versions: original vs latest ─────────────────────────
-def build_versions(facts: pd.DataFrame):
+def session_schedule(sessions, timezone="America/New_York"):
+    """Validate an exchange-supplied open/close schedule; never infer holidays."""
+    if sessions is None:
+        return None
+    required = {"session", "market_open", "market_close"}
+    if not required <= set(sessions.columns) or sessions.empty:
+        raise ValueError("sessions requires non-empty session, market_open, market_close columns")
+    rows = []
+    for row in sessions.to_dict("records"):
+        day = pd.Timestamp(row["session"]).date()
+        opened, closed = pd.Timestamp(row["market_open"]), pd.Timestamp(row["market_close"])
+        if pd.isna(opened) or pd.isna(closed) or opened.tzinfo is None or closed.tzinfo is None:
+            raise ValueError("Session open/close must include explicit timezones")
+        opened, closed = opened.tz_convert("UTC"), closed.tz_convert("UTC")
+        if opened >= closed or opened.tz_convert(timezone).date() != day:
+            raise ValueError("Session labels must match the local open date, with open before close")
+        rows.append((day, opened, closed))
+    rows.sort()
+    if len({day for day, _, _ in rows}) != len(rows):
+        raise ValueError("Duplicate exchange sessions")
+    if any(left[2] >= right[1] for left, right in zip(rows, rows[1:])):
+        raise ValueError("Exchange sessions overlap")
+    return rows
+
+
+def build_versions(facts: pd.DataFrame, sessions=None, *, strict=False, timezone="America/New_York"):
     """-> {symbol: {concept: {ptype: [ver,...]}}}; ver has period_end/start/filing/tradable/original/latest."""
     out = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
+    schedule = session_schedule(sessions, timezone)
+    if strict and schedule is None:
+        raise ValueError("Strict PIT requires an exchange session schedule")
+    facts = facts.copy()
+    public_times = []
+    for row in facts.to_dict("records"):
+        accepted = row.get("accepted_at")
+        if accepted is None or pd.isna(accepted) or str(accepted).strip() == "":
+            if strict:
+                raise ValueError("Strict PIT requires timezone-aware accepted_at for every fact")
+            public = pd.Timestamp(row["filing_date"]).tz_localize(timezone)
+        else:
+            public = pd.Timestamp(accepted)
+            if pd.isna(public) or public.tzinfo is None:
+                raise ValueError("accepted_at must include an explicit timezone")
+        public_times.append(public.tz_convert("UTC"))
+    facts["_public_time"] = public_times
     facts = facts.dropna(subset=["symbol", "concept", "period_end", "filing_date", "value"])
     for (sym, concept, pend), g in facts.groupby(["symbol", "concept", "period_end"], sort=False):
-        g = g.sort_values("filing_date")
+        g = g.sort_values("_public_time", kind="stable")
         pstart = g["period_start"].iloc[0] if "period_start" in g else None
         pstart = (None if pstart is None or (not isinstance(pstart, str) and pd.isna(pstart))
                   or str(pstart).strip() == "" else pd.Timestamp(pstart).date())
         pend_d = pd.Timestamp(pend).date()
-        filing = pd.Timestamp(g["filing_date"].iloc[0]).date()
-        tradable = np.busday_offset(np.datetime64(filing, "D"), 1, roll="forward").astype("datetime64[D]").astype(object)
+        public = g["_public_time"].iloc[0]
+        filing = public.tz_convert(timezone).date()
+        if schedule is not None:
+            if filing < schedule[0][0]:
+                raise ValueError(f"Session schedule does not cover filing date {filing}")
+            next_session = next((r for r in schedule if r[0] > filing), None)
+            if next_session is None:
+                raise ValueError(f"Session schedule has no session after filing date {filing}")
+            tradable, tradable_time, _ = next_session
+        else:
+            # Weekends roll to Monday once, not Tuesday; holidays remain unknown.
+            offset = 1 if filing.weekday() < 5 else 0
+            tradable = np.busday_offset(np.datetime64(filing, "D"), offset, roll="forward").astype("datetime64[D]").astype(object)
+            tradable_time = pd.Timestamp(tradable).tz_localize(timezone).tz_convert("UTC")
         ptype = _period_type(pstart, pend_d)
         out[sym][concept][ptype].append(dict(
             period_end=pend_d, period_start=pstart, filing=filing, tradable=tradable,
+            public_time=public, tradable_time=tradable_time,
             original=float(g["value"].iloc[0]), latest=float(g["value"].iloc[-1])))
     return out
 
@@ -88,6 +147,15 @@ def _activation(variant, ver):
 
 def _value(variant, ver):
     return ver["original"] if variant in ("C", "D") else ver["latest"]
+
+
+def _available(variant, ver, asof):
+    if isinstance(asof, pd.Timestamp) and asof.tzinfo is not None:
+        if variant in ("C", "D"):
+            activation = ver["public_time"] if variant == "C" else ver["tradable_time"]
+            return activation <= asof
+        asof = asof.date()
+    return _activation(variant, ver) <= asof
 
 
 # ───────────────────────── quarterly reconstruction ─────────────────────────
@@ -127,7 +195,7 @@ def _admissible(concept_vers, variant, asof):
     recs = []
     for ptype, lst in concept_vers.items():
         for ver in lst:
-            if _activation(variant, ver) <= asof:
+            if _available(variant, ver, asof):
                 recs.append((ptype, QV(ver["period_end"], _value(variant, ver))))
     return recs
 
@@ -145,7 +213,7 @@ def _latest_instant(concept_vers, variant, asof):
     best = None
     for ptype, lst in concept_vers.items():
         for ver in lst:
-            if _activation(variant, ver) <= asof and (best is None or ver["period_end"] > best["period_end"]):
+            if _available(variant, ver, asof) and (best is None or ver["period_end"] > best["period_end"]):
                 best = ver
     return _value(variant, best) if best else None
 
@@ -260,12 +328,19 @@ def bh_qvalues(pvals):
 
 
 # ───────────────────────── main pipeline ─────────────────────────
-def run(facts_df, prices, quantile=0.2):
+def run(facts_df, prices, quantile=0.2, *, sessions=None, strict=False, timezone="America/New_York"):
+    prices = prices.copy()
     prices.index = pd.to_datetime(prices.index)
-    rets = prices.pct_change().shift(-1)
-    vers = build_versions(facts_df)
+    if len(prices) < 2 or prices.index.has_duplicates:
+        raise ValueError("Prices require at least two unique formation dates")
+    prices = prices.sort_index()
+    rets = prices.pct_change(fill_method=None).shift(-1)
+    vers = build_versions(facts_df, sessions, strict=strict, timezone=timezone)
+    schedule = session_schedule(sessions, timezone)
+    closes = {day: closed for day, _, closed in schedule or []}
     tickers = [t for t in prices.columns if t in vers]
-    form_dates = list(prices.index)
+    # The final price has no following realized return; it is not a zero-return observation.
+    form_dates = list(prices.index[:-1])
 
     ls = {v: {f: {} for f in FACTORS} for v in VARIANTS}
     ic = {v: {f: [] for f in FACTORS} for v in VARIANTS}
@@ -274,15 +349,24 @@ def run(facts_df, prices, quantile=0.2):
     mkt = {}
 
     for d in form_dates:
-        asof = (d + pd.offsets.MonthEnd(0)).date()
+        # The signal cannot see facts published after the price used to form it.
+        day = d.tz_convert(timezone).date() if d.tzinfo else d.date()
+        if schedule is not None:
+            if day not in closes:
+                raise ValueError(f"Price date {day} is not in the supplied exchange schedule")
+            if d.tzinfo and d != closes[day]:
+                raise ValueError("Timezone-aware monthly close labels must match the scheduled close")
+            asof = d if d.tzinfo else closes[day]
+        else:
+            asof = day
         fr = rets.loc[d]
-        mkt[d] = fr[tickers].mean()
+        mkt[d] = fr.reindex(tickers).mean()
         for v in VARIANTS:
             raw = {f: {} for f in FACTORS}
             ep_raw, sp_raw = {}, {}
             for tk in tickers:
                 px = prices.at[d, tk]
-                if pd.isna(px):
+                if pd.isna(px) or not np.isfinite(fr.get(tk, np.nan)):
                     continue
                 sh = _latest_instant(vers[tk].get(SHARES, {}), v, asof)
                 fac = compute_factors(vers[tk], v, asof, (sh * px) if sh else None)
@@ -410,6 +494,10 @@ def main():
     ap.add_argument("--facts", help="CSV of filed fundamental versions")
     ap.add_argument("--prices", help="CSV wide monthly close (date + one col per symbol)")
     ap.add_argument("--quantile", type=float, default=0.2, help="long/short tail (0.2 = quintile)")
+    ap.add_argument("--sessions", help="Exchange CSV: session,market_open,market_close (timezone-aware)")
+    ap.add_argument("--timezone", default="America/New_York", help="Exchange IANA timezone")
+    ap.add_argument("--calendar-source", help="Provenance/version of the supplied exchange schedule")
+    ap.add_argument("--strict", action="store_true", help="Require session schedule and accepted_at timestamps")
     ap.add_argument("--demo", action="store_true", help="run on a built-in synthetic panel")
     a = ap.parse_args()
     if a.demo:
@@ -419,7 +507,21 @@ def main():
         prices = pd.read_csv(a.prices, index_col=0)
     else:
         ap.error("provide --facts and --prices, or --demo")
-    print_tables(*run(facts, prices, quantile=a.quantile))
+    if a.strict and not a.calendar_source:
+        ap.error("--strict requires --calendar-source for schedule provenance")
+    try:
+        sessions = pd.read_csv(a.sessions) if a.sessions else None
+        result = run(facts, prices, quantile=a.quantile, sessions=sessions, strict=a.strict, timezone=a.timezone)
+    except (ValueError, KeyError) as exc:
+        ap.error(str(exc))
+    mode = "STRICT_TIMESTAMP" if a.strict else "SIMPLIFIED_NOT_STRICT_PIT"
+    print(f"Time mode: {mode}; timezone={a.timezone}; execution=next session after local disclosure date")
+    calendar_label = a.calendar_source or ("supplied schedule, provenance missing" if sessions is not None
+                                           else "not supplied; weekdays only, holidays unknown")
+    print(f"Calendar source: {calendar_label}")
+    if not a.strict:
+        print("LIMITATION: date-level/demo alignment is not acceptance-time verification.", file=sys.stderr)
+    print_tables(*result)
 
 
 if __name__ == "__main__":

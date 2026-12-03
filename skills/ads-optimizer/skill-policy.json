@@ -5,10 +5,15 @@
     "run_command",
     "ads.get_ads_metrics"
   ],
-  "permissions": ["read-only"],
+  "permissions": [
+    "read-only"
+  ],
   "scripts": {
-    "execution": "none",
+    "execution": "approval",
     "network": false,
     "workspace_write": false
-  }
+  },
+  "required_tools": [
+    "run_command"
+  ]
 }

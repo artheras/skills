@@ -10,12 +10,15 @@ jobs:
   catalog-integrity:
     name: marketplace and skill integrity
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12"]
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python }}
 
       - name: Install test dependency
         run: pip install --quiet pytest
@@ -30,13 +33,12 @@ jobs:
       - name: Validate catalog consistency
         run: python scripts/validate_catalog.py
 
-      - name: Test lock builder
-        working-directory: scripts
-        run: pytest test_build_skill_lock.py -q
+      - name: Validate behavioral corpus (offline, no model invocation)
+        run: python scripts/agent_eval_harness.py --validate-suite
 
-      - name: Test catalog validator
+      - name: Test catalog, lock, installer, and evaluation utilities
         working-directory: scripts
-        run: pytest test_validate_catalog.py -q
+        run: pytest -q
 
   point-in-time-research:
     name: point-in-time-research harness

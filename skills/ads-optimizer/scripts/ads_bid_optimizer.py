@@ -38,6 +38,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 
 DEFAULT_POLICY = {
@@ -67,6 +68,13 @@ def evaluate_campaign(campaign: dict, policy: dict) -> dict:
     daily_budget = campaign.get("daily_budget")
 
     acos = (spend / revenue) if revenue > 0 else None
+    if campaign.get("attribution_complete") is False:
+        return {"campaign": name, "action": "insufficient_data", "spend": spend, "acos": acos,
+                "reason": "attribution window is still open; delayed orders are not zero conversions"}
+    days = campaign.get("period_days")
+    valid_days = isinstance(days, (int, float)) and not isinstance(days, bool) and math.isfinite(days) and days > 0
+    utilization = (spend / (daily_budget * days) if valid_days and
+                   isinstance(daily_budget, (int, float)) and daily_budget > 0 else None)
 
     if spend < policy["min_spend_for_signal"]:
         return {
@@ -100,20 +108,22 @@ def evaluate_campaign(campaign: dict, policy: dict) -> dict:
         and acos < target * policy["scale_up_acos_margin"]
         and isinstance(daily_budget, (int, float))
         and daily_budget > 0
-        and (spend / daily_budget) >= policy["budget_utilization_threshold"]
+        and utilization is not None
+        and utilization >= policy["budget_utilization_threshold"]
     ):
         step = min(policy["increase_step_pct"], max_step)
         return {
             "campaign": name, "action": "recommend_increase_bid", "spend": spend, "acos": acos,
-            "adjustment_pct": step,
+            "adjustment_pct": step, "period_days": days, "budget_utilization": utilization,
             "reason": f"ACOS {acos:.0%} is well under the {target:.0%} target and spend is at "
-                      f"{spend / daily_budget:.0%} of daily budget — likely leaving orders on the "
+                      f"{utilization:.0%} of the budget for {days:g} day(s) — likely leaving orders on the "
                       f"table, raise bid {step:.0%}",
         }
 
     return {
         "campaign": name, "action": "no_action", "spend": spend, "acos": acos,
-        "reason": "inside the target band, no rule fired",
+        "reason": "no adjustment rule fired on the available evidence",
+        "flags": ["budget_period_unknown"] if daily_budget and not valid_days else [],
     }
 
 
@@ -122,12 +132,13 @@ def evaluate(payload: dict) -> dict:
     campaigns = payload.get("campaigns")
     if not isinstance(campaigns, list) or not campaigns:
         return {"policy": policy, "recommendations": []}
-    rows = [evaluate_campaign(c, policy) for c in campaigns]
+    rows = [evaluate_campaign({"period_days": payload.get("period_days"), **c}, policy) for c in campaigns]
     return {"policy": policy, "recommendations": rows}
 
 
 # ─────────────────────────── demo ───────────────────────────────────────────
 DEMO_INPUT = {
+    "period_days": 1,
     "policy": {"target_acos": 0.35},
     "campaigns": [
         # The skill's own worked example: spend 7,830, ACOS 48%, target 35% -> -15%.

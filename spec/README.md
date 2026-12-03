@@ -92,6 +92,11 @@ ignore it. Unknown keys are ignored, so adding a field is backward-compatible.
   scripts with `"execution": "approval"` and a non-empty list must include
   `run_command`, or the agent cannot run them. An empty list means no
   narrowing at all.
+- **`required_tools`** — optional list of minimum Aria tool names used by the
+  workflow. CI requires every entry to appear in `allowed_tools`. It is a static
+  dependency contract, not runtime discovery: the host/adapter must confirm
+  tools are connected and map equivalent capabilities on other clients. See
+  [runtime compatibility](../docs/runtime-compatibility.md).
 - **`agents`** — specialist agents the skill orchestrates, by registry name.
   Advisory: the loader never imports an agent registry, so a skill declaring
   agents still loads in runtimes that have none. Declare an agent only if the
@@ -123,7 +128,13 @@ of these fail, so `scripts/validate_catalog.py` checks them in CI:
   frontmatter.
 
 Every skill with a `scripts/` directory also needs a job in
-`.github/workflows/test.yml`.
+`.github/workflows/test.yml`. CI additionally checks local Markdown links in skill
+entrypoints and references. Use paths relative to the containing document; do
+not depend on another repository's private style files.
+
+The [behavioral corpus](../evals/README.md) exercises skill routing, missing
+capabilities, completion status, and actual artifacts through a supplied runtime
+adapter. Offline grader tests and fixture validation do not certify model behavior.
 
 ## Description guidance
 

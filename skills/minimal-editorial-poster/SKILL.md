@@ -1,20 +1,14 @@
 ---
 name: minimal-editorial-poster
 description: >-
-  Compile a minimal editorial/zine-poster prompt for a theme, sentence, mood,
-  or brief from ANY domain aria-code touches — a financial story, a real-estate
-  listing highlight, a sports recap, a general subject — not tied to
-  financial-report styling. Trigger for "做一张极简海报", "zine风格的海报",
-  "minimal poster for", "给这个故事配一张海报", "editorial poster", or when the
-  user wants a standalone poster-style creative asset rather than a data
-  export. Produces a ready-to-use image-generation prompt and, when an image
-  backend is configured, actually executes it via generate_image / edit_image
-  in aria-code’s chat loop or aria.report.generate_image_local /
-  edit_image_local over MCP (self-hosted, no API key), or the OpenAI-backed
-  equivalents — falls back to prompt-only + a non-image brief when neither is
-  available. Do NOT trigger for styling aria-code’s own report/PPTX/Canva
-  exports (use `minimal-editorial-exports` for that — this skill is for a
-  standalone poster from a theme, not a data-export cover).
+  Compile a standalone editorial/zine poster brief and image-generation prompt from a theme or supplied material; generate when an authorized backend is available.
+  Trigger for
+  "做一张极简海报",
+  "zine风格的海报",
+  "minimal poster for",
+  "给这个故事配一张海报",
+  "editorial poster".
+  Excludes report/export cover styling (minimal-editorial-exports). Report prompt-only delivery when no image backend is available.
 ---
 
 # Minimal Editorial Poster
