@@ -6,7 +6,7 @@
   "skills": {
     "app-engineering-skills:ai-generated-ui-craft": {
       "path": "skills/ai-generated-ui-craft",
-      "sha256": "b6e749bd99103b8eadee00c8c899503b7afeac0e78c30d628209bc20441df093",
+      "sha256": "a6f07fe84bdb4a6801d72d5378b30b8a7c5bfbfa1adcf6645026442de5dba06c",
       "version": "0.11.0"
     },
     "app-engineering-skills:aria-music-direction": {
@@ -16,62 +16,62 @@
     },
     "app-engineering-skills:conversational-ui-restraint": {
       "path": "skills/conversational-ui-restraint",
-      "sha256": "9cf3e120aae485ff1bc8b2a80a5026d14a8b1fa1da2b2c79da09422182056588",
+      "sha256": "e2e5bc89f55601548501b87eb78c8f6720e8f981f60c14629087d7dcb8d1690b",
       "version": "0.11.0"
     },
     "app-engineering-skills:figma-design-sync": {
       "path": "skills/figma-design-sync",
-      "sha256": "3b83f459338255af3cdbd9888ce926170878fc0f2603d274100c2763e0d626e9",
+      "sha256": "74e1b5c337a3754154cd91a6fa19cbac2f7fe3d05f9c19e3d556524eba19aee5",
       "version": "0.11.0"
     },
     "app-engineering-skills:industry-design-direction": {
       "path": "skills/industry-design-direction",
-      "sha256": "0e47195b0e377c9ad96cb65ca7d708c1be41231cdd3520922cf9de392cbaa456",
+      "sha256": "769d0f4b2442fed2424a908b58da5b22c453b115ed9e328511cc4ed11fad0114",
       "version": "0.11.0"
     },
     "app-engineering-skills:minimal-editorial-exports": {
       "path": "skills/minimal-editorial-exports",
-      "sha256": "5e04e937349e902fd27570b6a4aa7d77fee1ab36156e45a5f6cd841f8f00ebc3",
+      "sha256": "b8afcd08d55afb811cfc41f45b557c4a0b65014a9b47cd8ff1f7fe6043f107c2",
       "version": "0.11.0"
     },
     "app-engineering-skills:minimal-editorial-poster": {
       "path": "skills/minimal-editorial-poster",
-      "sha256": "e320e46a0285c9a4ecf7f918ea214067863a0a36f0f00e7877545d55e2784e0c",
+      "sha256": "866a70835505be71c04519ba80d4b79fd8532539b9f42f73fccfff0c41bb5b09",
       "version": "0.11.0"
     },
     "app-engineering-skills:short-form-video-editing": {
       "path": "skills/short-form-video-editing",
-      "sha256": "753f0d671705af7be9091081a0961656dca58234350bbc9d6bfce70e7be6c738",
+      "sha256": "ae253edfb2891dd374d714538f5109716e037f14fbef9516af6b76b010b3688f",
       "version": "0.11.0"
     },
     "app-engineering-skills:terminal-software-design": {
       "path": "skills/terminal-software-design",
-      "sha256": "332144d0afaeb316c12edb4ce24feefd885dd54be4bb555826048d509864e472",
+      "sha256": "d6b3336ca35e071f239e87507f372bb84e02983acc59ddd28627f1ae9d5aa0da",
       "version": "0.11.0"
     },
     "app-engineering-skills:trading-ui-patterns": {
       "path": "skills/trading-ui-patterns",
-      "sha256": "9b6e70e28981565264beafb14865762262d999021d5ee71ba4ba185d58f14523",
+      "sha256": "e5439b31e2df9742922855dbe14aa619501ea4fbb4df487ef84357e0fb9e9acb",
       "version": "0.11.0"
     },
     "app-engineering-skills:ui-asset-sourcing": {
       "path": "skills/ui-asset-sourcing",
-      "sha256": "9cc9e149e450f4e2f51ef2635a324e8ad930b0c145dbb29893b9535fe56bb582",
+      "sha256": "471cd49877f23acf2dad0f0ecaa852e3b6cacd29999ccbe2a22cf6b2ae0646e2",
       "version": "0.11.0"
     },
     "app-engineering-skills:ui-design-system": {
       "path": "skills/ui-design-system",
-      "sha256": "a1c3157b64405198384b68dfc5ff6301406f1d26a89f113723aea8dc75ba3526",
+      "sha256": "19c056cfed9b06c32901c1524309a1c4baa7bb27c094aba037caaf322e6cb9c1",
       "version": "0.11.0"
     },
     "app-engineering-skills:web-motion-design": {
       "path": "skills/web-motion-design",
-      "sha256": "2f073839290cd561fae50c2bcc2fcf2794ac95fd2e6aa0cb0bf8ac8dde802d26",
+      "sha256": "ccb73177a5d2b1af12d119052e68605d66971e960f919b9abd295bfd945056bd",
       "version": "0.11.0"
     },
     "commerce-operations-skills:ads-optimizer": {
       "path": "skills/ads-optimizer",
-      "sha256": "6cdf85c396fc2fb2fff6046d54332ef5f844e2cee5952eeed9327de30b6ece4c",
+      "sha256": "068b0d828987f6e5fbf9d5920ef8f725ed9808b864d699c4328d1cd9e4f0fa45",
       "version": "0.11.0"
     },
     "commerce-operations-skills:commerce-operations-agent": {
@@ -91,17 +91,17 @@
     },
     "commerce-operations-skills:inventory-planner": {
       "path": "skills/inventory-planner",
-      "sha256": "9e16c06c22f84933ae94d26b9771e1d8b0d259147b11cad5cb810bc65c9bae53",
+      "sha256": "19bdf932474292f68126d0d2ee38b1f538ca3ccdd1007fe72392ee5298c253c8",
       "version": "0.11.0"
     },
     "commerce-operations-skills:profit-engine": {
       "path": "skills/profit-engine",
-      "sha256": "388bd008053d45d9d424eb3625ee0f4bbf4fe9638f4dae9e4a30116c5cfb382f",
+      "sha256": "89f432005769446868d17365d726d4cbf4ede057ddfeefe72d3004e252d46e2a",
       "version": "0.11.0"
     },
     "enterprise-operations-skills:devops-incident-responder": {
       "path": "skills/devops-incident-responder",
-      "sha256": "bfd86f8fde69a8b5017d39e917124bd0d402e6e6039068ab9052a498a90f8654",
+      "sha256": "c320cd5d9175c9c66c44ae5f17b2a3508eb3461830f2e90d0722b428d61c4b5e",
       "version": "0.11.0"
     },
     "enterprise-operations-skills:enterprise-legal-audit": {
@@ -121,7 +121,7 @@
     },
     "logistics-operations-skills:inventory-policy": {
       "path": "skills/inventory-policy",
-      "sha256": "87517047bcd2b24529e2559331c791aa562deebd4f1a3d6a3f14acbb5eb3a168",
+      "sha256": "e88cb666959a2a7a13cdb82356fd053addb7adb00a9819a6f0d40c788813e2cc",
       "version": "0.11.0"
     },
     "logistics-operations-skills:stablecoin-settlement-audit": {
@@ -131,17 +131,17 @@
     },
     "quant-research-skills:backtest-validation": {
       "path": "skills/backtest-validation",
-      "sha256": "acda5db07ac1980e316183a9b74ae35be123aebd1cef6ded711f7ca8a819964a",
+      "sha256": "b7de16100f3cd3ecd446d56636c5e417b7efa338b4f35292694e56178964230e",
       "version": "0.11.0"
     },
     "quant-research-skills:compliance-audit-trail": {
       "path": "skills/compliance-audit-trail",
-      "sha256": "38d3932f12aadc2ee31562caf15aed73c437fbbaa006be0d018e9baf9d70b217",
+      "sha256": "889a6997e1a3e83188e672069a58457ee23bbe188cea1872173fb4e763fdb29d",
       "version": "0.11.0"
     },
     "quant-research-skills:equity-research-report": {
       "path": "skills/equity-research-report",
-      "sha256": "557996058c992d4be1f759ed8151822f659ccf318723506eeb7e10d142c591ac",
+      "sha256": "eaccbee59bfdb2da4cfcdb42e37bca5cab6b1cd3caff2b5de6e37b7d02c45dbf",
       "version": "0.11.0"
     },
     "quant-research-skills:execution-position": {
@@ -151,37 +151,37 @@
     },
     "quant-research-skills:factor-research": {
       "path": "skills/factor-research",
-      "sha256": "9d93f07a32ed037f43894c2ea6d9ef07aee50edab93c9e969f41b5c7fe28eb3e",
+      "sha256": "df3e31b5247800348539294d999205d53070524a91dfa3de88141272e6667402",
       "version": "0.11.0"
     },
     "quant-research-skills:gamma-exposure": {
       "path": "skills/gamma-exposure",
-      "sha256": "1037d6de56001ac29eba9e681259fa1335418ccf80ead69e277e91a146e166d8",
+      "sha256": "bed089d9a93f90c1865730fbf93504d3eb57b17e7b556a6318118ef4f0c3ffdf",
       "version": "0.11.0"
     },
     "quant-research-skills:multiple-testing-correction": {
       "path": "skills/multiple-testing-correction",
-      "sha256": "90491bf5d3500f9394f583a7a03a856f7aa40211e4c277f14581fe7c0ac446f7",
+      "sha256": "b7f3f0b156f1a7ad3d36521dddeb74c1660a2fa56b976eaeaf61829e5bdb2e34",
       "version": "0.11.0"
     },
     "quant-research-skills:point-in-time-research": {
       "path": "skills/point-in-time-research",
-      "sha256": "63009b2319dc5daeaf7986e6f08c1836da4bc3cf24e0f42c3f4ae4a5e61433ca",
+      "sha256": "e4336d28717506bbe16d8048df7e1e375851684030dfafd3130432e5724a15e8",
       "version": "0.11.0"
     },
     "quant-research-skills:portfolio-optimization": {
       "path": "skills/portfolio-optimization",
-      "sha256": "e3e5f5f6846164336e4d186aa7466026c38661783ee4f42df496d26aff1f62c0",
+      "sha256": "c1a2e84ccca2167d904a7f8324fe03b7a227443f98da74d29805163f29aa51ee",
       "version": "0.11.0"
     },
     "quant-research-skills:risk-assessment": {
       "path": "skills/risk-assessment",
-      "sha256": "4c3a60e782b7c07a822c7ff685d50daf07c3f85072d2df2607f990a2346a936e",
+      "sha256": "add84b233b3b4ff1519397c66c5763375a3aafc66fb24663404d12b8c50c8fd7",
       "version": "0.11.0"
     },
     "quant-research-skills:strategy-generation": {
       "path": "skills/strategy-generation",
-      "sha256": "38cb5fba064ba9f6cfc225b334f18f4d61a9ad5701b2d90b7c0fdda7b4f0a47d",
+      "sha256": "b3753bb563feba4afd08966d9579806d3e79a97b44cb46dcb9cf400eea7b551e",
       "version": "0.11.0"
     },
     "quant-research-skills:supply-chain-knowledge-graph": {
@@ -191,7 +191,7 @@
     },
     "realty-operations-skills:operator-revenue-integrity": {
       "path": "skills/operator-revenue-integrity",
-      "sha256": "fe3ddf4b02e23c87058e482f82f915110cb379d29468e590b14929fbd79d8135",
+      "sha256": "56336089f156d4a06833d8a68d8b45e3b37eacecad0dfb17203f2aad2423d7ac",
       "version": "0.11.0"
     }
   }

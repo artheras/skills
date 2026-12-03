@@ -1,7 +1,7 @@
 # Profit input schema
 
 One JSON object: `{"stores": [...]}`. Each store carries two periods —
-`current` and `prior` — with the same ten cost-bucket keys in each. A bucket
+`current` and `prior` — with the same eleven cost-bucket keys in each. A bucket
 that wasn't supplied is `null`, not `0`.
 
 ```jsonc
@@ -43,7 +43,7 @@ that wasn't supplied is `null`, not `0`.
 }
 ```
 
-## The ten cost buckets
+## The eleven cost buckets
 
 | Bucket | What it captures |
 |---|---|
@@ -61,10 +61,41 @@ that wasn't supplied is `null`, not `0`.
 
 ## Why `null` and `0` are not interchangeable
 
-Every one of these buckets, left out, makes the reported profit look
-**better**, never worse — that's the reason the gate treats a missing bucket
-as a hard "can't compute a real number" rather than a soft "assume it's
-small." `fx_impact` is the one bucket where `0` is a common, entirely valid
-real value (single-currency operations genuinely have no FX impact) — the
-schema still requires it be stated explicitly rather than defaulted, so a
-seller who *should* have an FX exposure doesn't get it silently assumed away.
+The expense buckets are non-negative. `fx_impact` is signed: a positive
+value is a loss/cost; a negative value is a gain. Consequently, a missing FX
+value prevents even a profit upper bound. Missing revenue also prevents a bound
+and marks the store incomplete. Numeric inputs must be finite numbers, not
+booleans or strings. Missing costs remain `null`; an actual zero remains `0`.
+
+## Currency and portfolio totals
+
+Each store declares an uppercase three-letter `currency`. All its revenue and
+cost fields must already be in that currency. `by_currency` always preserves
+separate groups. Complete stores without currency are listed under
+`stores_excluded_currency_missing`; no combined total is emitted when a complete
+store's currency is unknown. Incomplete stores remain separately disclosed.
+
+With multiple currencies and no FX inputs, `total_current_profit` and
+`total_prior_profit` are null. A single-currency total carries its currency.
+To request a converted grand total, supply this optional top-level object:
+
+```json
+{
+  "fx": {
+    "base_currency": "USD",
+    "as_of": "2026-12-03",
+    "source": "Named provider and snapshot/version",
+    "rates": {"RUB": 0.01}
+  }
+}
+```
+
+A rate is **base-currency units per one source-currency unit**; the example is
+illustrative, not a current market quote. Every included foreign currency needs
+a positive finite rate. The base rate is 1. Source and ISO date/timestamp are
+required. The output retains the rates and provenance.
+
+The same snapshot converts both periods, producing a `constant_currency`
+comparison. It is not historical FX attribution and does not replace the store's
+own `fx_impact` cost/gain bucket. For actual period-specific translated P&L,
+normalize and disclose each period's rate basis upstream.

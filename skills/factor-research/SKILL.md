@@ -1,16 +1,17 @@
 ---
 name: factor-research
 description: >-
-  Evaluate whether a cross-sectional factor genuinely predicts returns.
-  Trigger for "这个因子有效吗", "算一下IC", "动量因子在A股还有效吗",
-  "帮我评估这个选股信号", "factor IC", "is this signal predictive",
-  "compare momentum vs value factors", or whenever the user (1) proposes or
-  computes a ranking/score across assets and asks if it works, (2) asks which
-  factor explains recent moves, (3) wants factors screened/ranked before
-  building a strategy, or (4) hands a signal to strategy construction. Fire
-  even for informal phrasing ("这个指标选股靠谱吗"). Do NOT trigger for
-  single-asset technical indicator questions (no cross-section) or for
-  validating a finished strategy’s returns (that is backtest-validation).
+  Evaluate cross-sectional factor predictiveness using rank IC, decay, quantile spreads, and turnover. Includes screening and comparing ranking signals.
+  Trigger for
+  "这个因子有效吗",
+  "算一下IC",
+  "动量因子在A股还有效吗",
+  "帮我评估这个选股信号",
+  "factor IC",
+  "is this signal predictive",
+  "compare momentum vs value factors",
+  "这个指标选股靠谱吗".
+  Use backtest-validation for finished strategy returns. Excludes single-asset indicator explanations.
 ---
 
 # Factor Research

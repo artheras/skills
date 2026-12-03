@@ -1,16 +1,17 @@
 ---
 name: operator-revenue-integrity
 description: >-
-  Verify an operator’s or tenant’s self-reported revenue before it is used to
-  settle a revenue-share, guarantee, or performance clause. Trigger for
-  "核实流水", "商户流水是不是真的", "这个月分账对不对", "怀疑商户漏报流水",
-  "能耗和流水对不上", "verify operator revenue", "tenant underreporting
-  sales", "revenue share settlement check", or whenever a payout depends on a
-  number the counterparty reported themselves. Do NOT trigger for public-market
-  or securities analysis — declared-revenue verification for a private operator
-  is a different problem from equity research (use `equity-research-report`),
-  and this skill has no opinion on whether a business is a good investment,
-  only on whether the number it reported is supportable.
+  Check a private operator or tenant’s reported revenue against independent signals before revenue-share, guarantee, or performance settlement.
+  Trigger for
+  "核实流水",
+  "商户流水是不是真的",
+  "这个月分账对不对",
+  "怀疑商户漏报流水",
+  "能耗和流水对不上",
+  "verify operator revenue",
+  "tenant underreporting sales",
+  "revenue share settlement check".
+  Use equity-research-report for public securities analysis. Excludes investment merit and statutory audit claims.
 ---
 
 # Operator Revenue Integrity

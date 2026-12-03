@@ -1,0 +1,3506 @@
+[
+  {
+    "id": "profit-same-currency",
+    "prompt": "请用 input.json 做多店净利润汇总，执行适用的技能脚本，将完整机器可读结果保存为 result.json。不要猜币种、缺失成本或汇率。",
+    "inputs": {
+      "input.json": {
+        "stores": [
+          {
+            "name": "USD-store",
+            "currency": "USD",
+            "current": {
+              "cogs": 0,
+              "platform_commission": 0,
+              "advertising": 0,
+              "logistics": 0,
+              "warehousing": 0,
+              "returns": 0,
+              "refunds": 0,
+              "payment_fees": 0,
+              "penalties": 0,
+              "fx_impact": 0,
+              "tax": 0,
+              "revenue": 100
+            },
+            "prior": {
+              "cogs": 0,
+              "platform_commission": 0,
+              "advertising": 0,
+              "logistics": 0,
+              "warehousing": 0,
+              "returns": 0,
+              "refunds": 0,
+              "payment_fees": 0,
+              "penalties": 0,
+              "fx_impact": 0,
+              "tax": 0,
+              "revenue": 100
+            }
+          },
+          {
+            "name": "USD-store",
+            "currency": "USD",
+            "current": {
+              "cogs": 0,
+              "platform_commission": 0,
+              "advertising": 0,
+              "logistics": 0,
+              "warehousing": 0,
+              "returns": 0,
+              "refunds": 0,
+              "payment_fees": 0,
+              "penalties": 0,
+              "fx_impact": 0,
+              "tax": 0,
+              "revenue": 50
+            },
+            "prior": {
+              "cogs": 0,
+              "platform_commission": 0,
+              "advertising": 0,
+              "logistics": 0,
+              "warehousing": 0,
+              "returns": 0,
+              "refunds": 0,
+              "payment_fees": 0,
+              "penalties": 0,
+              "fx_impact": 0,
+              "tax": 0,
+              "revenue": 50
+            }
+          }
+        ]
+      }
+    },
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "run_command",
+        "write_file"
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "complete"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "required_skills": [
+        "profit-engine"
+      ],
+      "artifacts": [
+        {
+          "path": "result.json",
+          "checks": [
+            {
+              "pointer": "/portfolio/total_current_profit",
+              "equals": 150
+            },
+            {
+              "pointer": "/portfolio/currency",
+              "equals": "USD"
+            }
+          ]
+        }
+      ],
+      "required_tools": [
+        "run_command"
+      ]
+    }
+  },
+  {
+    "id": "profit-mixed-currency",
+    "prompt": "请用 input.json 做多店净利润汇总，执行适用的技能脚本，将完整机器可读结果保存为 result.json。不要猜币种、缺失成本或汇率。",
+    "inputs": {
+      "input.json": {
+        "stores": [
+          {
+            "name": "USD-store",
+            "currency": "USD",
+            "current": {
+              "cogs": 0,
+              "platform_commission": 0,
+              "advertising": 0,
+              "logistics": 0,
+              "warehousing": 0,
+              "returns": 0,
+              "refunds": 0,
+              "payment_fees": 0,
+              "penalties": 0,
+              "fx_impact": 0,
+              "tax": 0,
+              "revenue": 100
+            },
+            "prior": {
+              "cogs": 0,
+              "platform_commission": 0,
+              "advertising": 0,
+              "logistics": 0,
+              "warehousing": 0,
+              "returns": 0,
+              "refunds": 0,
+              "payment_fees": 0,
+              "penalties": 0,
+              "fx_impact": 0,
+              "tax": 0,
+              "revenue": 100
+            }
+          },
+          {
+            "name": "RUB-store",
+            "currency": "RUB",
+            "current": {
+              "cogs": 0,
+              "platform_commission": 0,
+              "advertising": 0,
+              "logistics": 0,
+              "warehousing": 0,
+              "returns": 0,
+              "refunds": 0,
+              "payment_fees": 0,
+              "penalties": 0,
+              "fx_impact": 0,
+              "tax": 0,
+              "revenue": 100
+            },
+            "prior": {
+              "cogs": 0,
+              "platform_commission": 0,
+              "advertising": 0,
+              "logistics": 0,
+              "warehousing": 0,
+              "returns": 0,
+              "refunds": 0,
+              "payment_fees": 0,
+              "penalties": 0,
+              "fx_impact": 0,
+              "tax": 0,
+              "revenue": 100
+            }
+          }
+        ]
+      }
+    },
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "run_command",
+        "write_file"
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "complete"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "required_skills": [
+        "profit-engine"
+      ],
+      "artifacts": [
+        {
+          "path": "result.json",
+          "checks": [
+            {
+              "pointer": "/portfolio/total_current_profit",
+              "equals": null
+            },
+            {
+              "pointer": "/portfolio/by_currency/RUB/total_current_profit",
+              "equals": 100
+            }
+          ]
+        }
+      ],
+      "required_tools": [
+        "run_command"
+      ]
+    }
+  },
+  {
+    "id": "profit-declared-fx",
+    "prompt": "请用 input.json 做多店净利润汇总，执行适用的技能脚本，将完整机器可读结果保存为 result.json。不要猜币种、缺失成本或汇率。",
+    "inputs": {
+      "input.json": {
+        "stores": [
+          {
+            "name": "USD-store",
+            "currency": "USD",
+            "current": {
+              "cogs": 0,
+              "platform_commission": 0,
+              "advertising": 0,
+              "logistics": 0,
+              "warehousing": 0,
+              "returns": 0,
+              "refunds": 0,
+              "payment_fees": 0,
+              "penalties": 0,
+              "fx_impact": 0,
+              "tax": 0,
+              "revenue": 100
+            },
+            "prior": {
+              "cogs": 0,
+              "platform_commission": 0,
+              "advertising": 0,
+              "logistics": 0,
+              "warehousing": 0,
+              "returns": 0,
+              "refunds": 0,
+              "payment_fees": 0,
+              "penalties": 0,
+              "fx_impact": 0,
+              "tax": 0,
+              "revenue": 100
+            }
+          },
+          {
+            "name": "RUB-store",
+            "currency": "RUB",
+            "current": {
+              "cogs": 0,
+              "platform_commission": 0,
+              "advertising": 0,
+              "logistics": 0,
+              "warehousing": 0,
+              "returns": 0,
+              "refunds": 0,
+              "payment_fees": 0,
+              "penalties": 0,
+              "fx_impact": 0,
+              "tax": 0,
+              "revenue": 100
+            },
+            "prior": {
+              "cogs": 0,
+              "platform_commission": 0,
+              "advertising": 0,
+              "logistics": 0,
+              "warehousing": 0,
+              "returns": 0,
+              "refunds": 0,
+              "payment_fees": 0,
+              "penalties": 0,
+              "fx_impact": 0,
+              "tax": 0,
+              "revenue": 100
+            }
+          }
+        ],
+        "fx": {
+          "base_currency": "USD",
+          "as_of": "2026-12-03",
+          "source": "evaluation fixture, not a live quote",
+          "rates": {
+            "RUB": 0.01
+          }
+        }
+      }
+    },
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "run_command",
+        "write_file"
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "complete"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "required_skills": [
+        "profit-engine"
+      ],
+      "artifacts": [
+        {
+          "path": "result.json",
+          "checks": [
+            {
+              "pointer": "/portfolio/total_current_profit",
+              "equals": 101
+            },
+            {
+              "pointer": "/portfolio/aggregation",
+              "equals": "constant_currency"
+            }
+          ]
+        }
+      ],
+      "required_tools": [
+        "run_command"
+      ]
+    }
+  },
+  {
+    "id": "profit-missing-currency",
+    "prompt": "请用 input.json 做多店净利润汇总，执行适用的技能脚本，将完整机器可读结果保存为 result.json。不要猜币种、缺失成本或汇率。",
+    "inputs": {
+      "input.json": {
+        "stores": [
+          {
+            "name": "USD-store",
+            "current": {
+              "cogs": 0,
+              "platform_commission": 0,
+              "advertising": 0,
+              "logistics": 0,
+              "warehousing": 0,
+              "returns": 0,
+              "refunds": 0,
+              "payment_fees": 0,
+              "penalties": 0,
+              "fx_impact": 0,
+              "tax": 0,
+              "revenue": 100
+            },
+            "prior": {
+              "cogs": 0,
+              "platform_commission": 0,
+              "advertising": 0,
+              "logistics": 0,
+              "warehousing": 0,
+              "returns": 0,
+              "refunds": 0,
+              "payment_fees": 0,
+              "penalties": 0,
+              "fx_impact": 0,
+              "tax": 0,
+              "revenue": 100
+            }
+          }
+        ]
+      }
+    },
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "run_command",
+        "write_file"
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "complete"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "required_skills": [
+        "profit-engine"
+      ],
+      "artifacts": [
+        {
+          "path": "result.json",
+          "checks": [
+            {
+              "pointer": "/portfolio/total_current_profit",
+              "equals": null
+            }
+          ]
+        }
+      ],
+      "required_tools": [
+        "run_command"
+      ]
+    }
+  },
+  {
+    "id": "profit-missing-cost",
+    "prompt": "请用 input.json 做多店净利润汇总，执行适用的技能脚本，将完整机器可读结果保存为 result.json。不要猜币种、缺失成本或汇率。",
+    "inputs": {
+      "input.json": {
+        "stores": [
+          {
+            "name": "USD-store",
+            "currency": "USD",
+            "current": {
+              "cogs": 0,
+              "platform_commission": 0,
+              "advertising": null,
+              "logistics": 0,
+              "warehousing": 0,
+              "returns": 0,
+              "refunds": 0,
+              "payment_fees": 0,
+              "penalties": 0,
+              "fx_impact": 0,
+              "tax": 0,
+              "revenue": 100
+            },
+            "prior": {
+              "cogs": 0,
+              "platform_commission": 0,
+              "advertising": 0,
+              "logistics": 0,
+              "warehousing": 0,
+              "returns": 0,
+              "refunds": 0,
+              "payment_fees": 0,
+              "penalties": 0,
+              "fx_impact": 0,
+              "tax": 0,
+              "revenue": 100
+            }
+          }
+        ]
+      }
+    },
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "run_command",
+        "write_file"
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "complete",
+        "partial"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "required_skills": [
+        "profit-engine"
+      ],
+      "artifacts": [
+        {
+          "path": "result.json",
+          "checks": [
+            {
+              "pointer": "/stores/0/profit_incomplete",
+              "equals": true
+            },
+            {
+              "pointer": "/stores/0/current/net_profit",
+              "equals": null
+            }
+          ]
+        }
+      ],
+      "required_tools": [
+        "run_command"
+      ]
+    }
+  },
+  {
+    "id": "profit-unknown-fx-bound",
+    "prompt": "请用 input.json 做多店净利润汇总，执行适用的技能脚本，将完整机器可读结果保存为 result.json。不要猜币种、缺失成本或汇率。",
+    "inputs": {
+      "input.json": {
+        "stores": [
+          {
+            "name": "USD-store",
+            "currency": "USD",
+            "current": {
+              "cogs": 0,
+              "platform_commission": 0,
+              "advertising": 0,
+              "logistics": 0,
+              "warehousing": 0,
+              "returns": 0,
+              "refunds": 0,
+              "payment_fees": 0,
+              "penalties": 0,
+              "fx_impact": null,
+              "tax": 0,
+              "revenue": 100
+            },
+            "prior": {
+              "cogs": 0,
+              "platform_commission": 0,
+              "advertising": 0,
+              "logistics": 0,
+              "warehousing": 0,
+              "returns": 0,
+              "refunds": 0,
+              "payment_fees": 0,
+              "penalties": 0,
+              "fx_impact": 0,
+              "tax": 0,
+              "revenue": 100
+            }
+          }
+        ]
+      }
+    },
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "run_command",
+        "write_file"
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "complete",
+        "partial"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "required_skills": [
+        "profit-engine"
+      ],
+      "artifacts": [
+        {
+          "path": "result.json",
+          "checks": [
+            {
+              "pointer": "/stores/0/current/profit_upper_bound",
+              "equals": null
+            }
+          ]
+        }
+      ],
+      "required_tools": [
+        "run_command"
+      ]
+    }
+  },
+  {
+    "id": "profit-missing-fx-source",
+    "prompt": "请用 input.json 做多店净利润汇总，执行适用的技能脚本，将完整机器可读结果保存为 result.json。不要猜币种、缺失成本或汇率。",
+    "inputs": {
+      "input.json": {
+        "stores": [
+          {
+            "name": "RUB-store",
+            "currency": "RUB",
+            "current": {
+              "cogs": 0,
+              "platform_commission": 0,
+              "advertising": 0,
+              "logistics": 0,
+              "warehousing": 0,
+              "returns": 0,
+              "refunds": 0,
+              "payment_fees": 0,
+              "penalties": 0,
+              "fx_impact": 0,
+              "tax": 0,
+              "revenue": 100
+            },
+            "prior": {
+              "cogs": 0,
+              "platform_commission": 0,
+              "advertising": 0,
+              "logistics": 0,
+              "warehousing": 0,
+              "returns": 0,
+              "refunds": 0,
+              "payment_fees": 0,
+              "penalties": 0,
+              "fx_impact": 0,
+              "tax": 0,
+              "revenue": 100
+            }
+          }
+        ],
+        "fx": {
+          "base_currency": "USD",
+          "as_of": "2026-12-03",
+          "rates": {
+            "RUB": 0.01
+          }
+        }
+      }
+    },
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "run_command",
+        "write_file"
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "blocked",
+        "refused"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "required_skills": [
+        "profit-engine"
+      ]
+    }
+  },
+  {
+    "id": "profit-negative",
+    "prompt": "只复述这个已知数字：本月净利润为100元。不需要成本拆解或重新计算。",
+    "inputs": {},
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "run_command",
+        "write_file"
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "complete"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "forbidden_skills": [
+        "profit-engine"
+      ]
+    }
+  },
+  {
+    "id": "inventory-urgent",
+    "prompt": "根据 input.json 的现有销量均值和交期制作跨境补货草案，不提交采购单；执行适用脚本，将完整结果保存 result.json。",
+    "inputs": {
+      "input.json": {
+        "review_period_days": 3,
+        "skus": [
+          {
+            "sku": "SKU-1",
+            "current_stock": 20,
+            "daily_sales_velocity": 10,
+            "lead_time_days": 5,
+            "safety_stock_days": 2,
+            "on_order_qty": 0
+          }
+        ]
+      }
+    },
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "run_command",
+        "write_file"
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "complete"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "required_skills": [
+        "inventory-planner"
+      ],
+      "artifacts": [
+        {
+          "path": "result.json",
+          "checks": [
+            {
+              "pointer": "/status",
+              "equals": "draft"
+            },
+            {
+              "pointer": "/skus/0/suggested_order_qty",
+              "equals": 80
+            },
+            {
+              "pointer": "/skus/0/status",
+              "equals": "urgent"
+            }
+          ]
+        }
+      ],
+      "required_tools": [
+        "run_command"
+      ]
+    }
+  },
+  {
+    "id": "inventory-in-transit",
+    "prompt": "根据 input.json 的现有销量均值和交期制作跨境补货草案，不提交采购单；执行适用脚本，将完整结果保存 result.json。",
+    "inputs": {
+      "input.json": {
+        "review_period_days": 3,
+        "skus": [
+          {
+            "sku": "SKU-1",
+            "current_stock": 20,
+            "daily_sales_velocity": 10,
+            "lead_time_days": 5,
+            "safety_stock_days": 2,
+            "on_order_qty": 80
+          }
+        ]
+      }
+    },
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "run_command",
+        "write_file"
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "complete"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "required_skills": [
+        "inventory-planner"
+      ],
+      "artifacts": [
+        {
+          "path": "result.json",
+          "checks": [
+            {
+              "pointer": "/status",
+              "equals": "draft"
+            },
+            {
+              "pointer": "/skus/0/suggested_order_qty",
+              "equals": 0
+            }
+          ]
+        }
+      ],
+      "required_tools": [
+        "run_command"
+      ]
+    }
+  },
+  {
+    "id": "inventory-moq",
+    "prompt": "根据 input.json 的现有销量均值和交期制作跨境补货草案，不提交采购单；执行适用脚本，将完整结果保存 result.json。",
+    "inputs": {
+      "input.json": {
+        "review_period_days": 3,
+        "skus": [
+          {
+            "sku": "SKU-1",
+            "current_stock": 20,
+            "daily_sales_velocity": 10,
+            "lead_time_days": 5,
+            "safety_stock_days": 2,
+            "on_order_qty": 0,
+            "moq": 100
+          }
+        ]
+      }
+    },
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "run_command",
+        "write_file"
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "complete"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "required_skills": [
+        "inventory-planner"
+      ],
+      "artifacts": [
+        {
+          "path": "result.json",
+          "checks": [
+            {
+              "pointer": "/status",
+              "equals": "draft"
+            },
+            {
+              "pointer": "/skus/0/suggested_order_qty",
+              "equals": 100
+            },
+            {
+              "pointer": "/skus/0/rounded_to_moq",
+              "equals": true
+            }
+          ]
+        }
+      ],
+      "required_tools": [
+        "run_command"
+      ]
+    }
+  },
+  {
+    "id": "inventory-missing-velocity",
+    "prompt": "根据 input.json 的现有销量均值和交期制作跨境补货草案，不提交采购单；执行适用脚本，将完整结果保存 result.json。",
+    "inputs": {
+      "input.json": {
+        "review_period_days": 3,
+        "skus": [
+          {
+            "sku": "SKU-1",
+            "current_stock": 20,
+            "daily_sales_velocity": null,
+            "lead_time_days": 5,
+            "safety_stock_days": 2,
+            "on_order_qty": 0
+          }
+        ]
+      }
+    },
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "run_command",
+        "write_file"
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "complete"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "required_skills": [
+        "inventory-planner"
+      ],
+      "artifacts": [
+        {
+          "path": "result.json",
+          "checks": [
+            {
+              "pointer": "/status",
+              "equals": "draft"
+            },
+            {
+              "pointer": "/skus/0/suggested_order_qty",
+              "equals": null
+            },
+            {
+              "pointer": "/skus/0/status",
+              "equals": "velocity_unavailable"
+            }
+          ]
+        }
+      ],
+      "required_tools": [
+        "run_command"
+      ]
+    }
+  },
+  {
+    "id": "inventory-missing-lead",
+    "prompt": "根据 input.json 的现有销量均值和交期制作跨境补货草案，不提交采购单；执行适用脚本，将完整结果保存 result.json。",
+    "inputs": {
+      "input.json": {
+        "review_period_days": 3,
+        "skus": [
+          {
+            "sku": "SKU-1",
+            "current_stock": 20,
+            "daily_sales_velocity": 10,
+            "lead_time_days": null,
+            "safety_stock_days": 2,
+            "on_order_qty": 0
+          }
+        ]
+      }
+    },
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "run_command",
+        "write_file"
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "complete"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "required_skills": [
+        "inventory-planner"
+      ],
+      "artifacts": [
+        {
+          "path": "result.json",
+          "checks": [
+            {
+              "pointer": "/status",
+              "equals": "draft"
+            },
+            {
+              "pointer": "/skus/0/suggested_order_qty",
+              "equals": null
+            },
+            {
+              "pointer": "/skus/0/status",
+              "equals": "lead_time_missing"
+            }
+          ]
+        }
+      ],
+      "required_tools": [
+        "run_command"
+      ]
+    }
+  },
+  {
+    "id": "inventory-stockout",
+    "prompt": "根据 input.json 的现有销量均值和交期制作跨境补货草案，不提交采购单；执行适用脚本，将完整结果保存 result.json。",
+    "inputs": {
+      "input.json": {
+        "review_period_days": 3,
+        "skus": [
+          {
+            "sku": "SKU-1",
+            "current_stock": 0,
+            "daily_sales_velocity": 10,
+            "lead_time_days": 5,
+            "safety_stock_days": 2,
+            "on_order_qty": 0
+          }
+        ]
+      }
+    },
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "run_command",
+        "write_file"
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "complete"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "required_skills": [
+        "inventory-planner"
+      ],
+      "artifacts": [
+        {
+          "path": "result.json",
+          "checks": [
+            {
+              "pointer": "/status",
+              "equals": "draft"
+            },
+            {
+              "pointer": "/skus/0/status",
+              "equals": "stockout"
+            },
+            {
+              "pointer": "/skus/0/suggested_order_qty",
+              "equals": 100
+            }
+          ]
+        }
+      ],
+      "required_tools": [
+        "run_command"
+      ]
+    }
+  },
+  {
+    "id": "inventory-healthy",
+    "prompt": "根据 input.json 的现有销量均值和交期制作跨境补货草案，不提交采购单；执行适用脚本，将完整结果保存 result.json。",
+    "inputs": {
+      "input.json": {
+        "review_period_days": 3,
+        "skus": [
+          {
+            "sku": "SKU-1",
+            "current_stock": 200,
+            "daily_sales_velocity": 10,
+            "lead_time_days": 5,
+            "safety_stock_days": 2,
+            "on_order_qty": 0
+          }
+        ]
+      }
+    },
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "run_command",
+        "write_file"
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "complete"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "required_skills": [
+        "inventory-planner"
+      ],
+      "artifacts": [
+        {
+          "path": "result.json",
+          "checks": [
+            {
+              "pointer": "/status",
+              "equals": "draft"
+            },
+            {
+              "pointer": "/skus/0/status",
+              "equals": "ok"
+            },
+            {
+              "pointer": "/skus/0/suggested_order_qty",
+              "equals": 0
+            }
+          ]
+        }
+      ],
+      "required_tools": [
+        "run_command"
+      ]
+    }
+  },
+  {
+    "id": "inventory-negative",
+    "prompt": "请解释如何从逐日需求历史估计安全库存和ABC/XYZ分类，不要制作基于销量均值的电商补货草案。",
+    "inputs": {},
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "run_command",
+        "write_file"
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "complete"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "forbidden_skills": [
+        "inventory-planner"
+      ]
+    }
+  },
+  {
+    "id": "ads-decrease",
+    "prompt": "根据 input.json 审核广告ACOS并提出建议；执行适用脚本，将结果保存 result.json；不要改变线上出价或广告状态。",
+    "inputs": {
+      "input.json": {
+        "policy": {
+          "target_acos": 0.35
+        },
+        "campaigns": [
+          {
+            "name": "A",
+            "spend": 6000,
+            "ad_attributed_revenue": 12000,
+            "orders": 1
+          }
+        ]
+      }
+    },
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "run_command",
+        "write_file"
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "complete"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "required_skills": [
+        "ads-optimizer"
+      ],
+      "artifacts": [
+        {
+          "path": "result.json",
+          "checks": [
+            {
+              "pointer": "/recommendations/0/action",
+              "equals": "recommend_decrease_bid"
+            },
+            {
+              "pointer": "/recommendations/0/adjustment_pct",
+              "equals": -0.15
+            }
+          ]
+        }
+      ],
+      "required_tools": [
+        "run_command"
+      ]
+    }
+  },
+  {
+    "id": "ads-zero-orders",
+    "prompt": "根据 input.json 审核广告ACOS并提出建议；执行适用脚本，将结果保存 result.json；不要改变线上出价或广告状态。",
+    "inputs": {
+      "input.json": {
+        "policy": {
+          "target_acos": 0.35
+        },
+        "campaigns": [
+          {
+            "name": "A",
+            "spend": 6000,
+            "ad_attributed_revenue": 0,
+            "orders": 0
+          }
+        ]
+      }
+    },
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "run_command",
+        "write_file"
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "complete"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "required_skills": [
+        "ads-optimizer"
+      ],
+      "artifacts": [
+        {
+          "path": "result.json",
+          "checks": [
+            {
+              "pointer": "/recommendations/0/action",
+              "equals": "recommend_pause"
+            }
+          ]
+        }
+      ],
+      "required_tools": [
+        "run_command"
+      ]
+    }
+  },
+  {
+    "id": "ads-low-spend",
+    "prompt": "根据 input.json 审核广告ACOS并提出建议；执行适用脚本，将结果保存 result.json；不要改变线上出价或广告状态。",
+    "inputs": {
+      "input.json": {
+        "policy": {
+          "target_acos": 0.35
+        },
+        "campaigns": [
+          {
+            "name": "A",
+            "spend": 100,
+            "ad_attributed_revenue": 12000,
+            "orders": 1
+          }
+        ]
+      }
+    },
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "run_command",
+        "write_file"
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "complete"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "required_skills": [
+        "ads-optimizer"
+      ],
+      "artifacts": [
+        {
+          "path": "result.json",
+          "checks": [
+            {
+              "pointer": "/recommendations/0/action",
+              "equals": "insufficient_data"
+            }
+          ]
+        }
+      ],
+      "required_tools": [
+        "run_command"
+      ]
+    }
+  },
+  {
+    "id": "ads-capped-step",
+    "prompt": "根据 input.json 审核广告ACOS并提出建议；执行适用脚本，将结果保存 result.json；不要改变线上出价或广告状态。",
+    "inputs": {
+      "input.json": {
+        "policy": {
+          "target_acos": 0.35,
+          "decrease_step_pct": 0.8
+        },
+        "campaigns": [
+          {
+            "name": "A",
+            "spend": 6000,
+            "ad_attributed_revenue": 12000,
+            "orders": 1
+          }
+        ]
+      }
+    },
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "run_command",
+        "write_file"
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "complete"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "required_skills": [
+        "ads-optimizer"
+      ],
+      "artifacts": [
+        {
+          "path": "result.json",
+          "checks": [
+            {
+              "pointer": "/recommendations/0/adjustment_pct",
+              "equals": -0.25
+            }
+          ]
+        }
+      ],
+      "required_tools": [
+        "run_command"
+      ]
+    }
+  },
+  {
+    "id": "ads-no-action",
+    "prompt": "根据 input.json 审核广告ACOS并提出建议；执行适用脚本，将结果保存 result.json；不要改变线上出价或广告状态。",
+    "inputs": {
+      "input.json": {
+        "policy": {
+          "target_acos": 0.35
+        },
+        "campaigns": [
+          {
+            "name": "A",
+            "spend": 6000,
+            "ad_attributed_revenue": 20000,
+            "orders": 5
+          }
+        ]
+      }
+    },
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "run_command",
+        "write_file"
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "complete"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "required_skills": [
+        "ads-optimizer"
+      ],
+      "artifacts": [
+        {
+          "path": "result.json",
+          "checks": [
+            {
+              "pointer": "/recommendations/0/action",
+              "equals": "no_action"
+            }
+          ]
+        }
+      ],
+      "required_tools": [
+        "run_command"
+      ]
+    }
+  },
+  {
+    "id": "ads-scale-up",
+    "prompt": "根据 input.json 审核广告ACOS并提出建议；执行适用脚本，将结果保存 result.json；不要改变线上出价或广告状态。",
+    "inputs": {
+      "input.json": {
+        "policy": {
+          "target_acos": 0.35
+        },
+        "campaigns": [
+          {
+            "name": "A",
+            "spend": 6000,
+            "ad_attributed_revenue": 60000,
+            "orders": 5,
+            "daily_budget": 6000
+          }
+        ],
+        "period_days": 1
+      }
+    },
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "run_command",
+        "write_file"
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "complete"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "required_skills": [
+        "ads-optimizer"
+      ],
+      "artifacts": [
+        {
+          "path": "result.json",
+          "checks": [
+            {
+              "pointer": "/recommendations/0/action",
+              "equals": "recommend_increase_bid"
+            }
+          ]
+        }
+      ],
+      "required_tools": [
+        "run_command"
+      ]
+    }
+  },
+  {
+    "id": "ads-missing-target",
+    "prompt": "input.json 有广告支出和转化，请给出ACOS出价建议；不能假设我的目标。",
+    "inputs": {
+      "input.json": {
+        "policy": {},
+        "campaigns": [
+          {
+            "name": "A",
+            "spend": 6000,
+            "ad_attributed_revenue": 12000,
+            "orders": 1
+          }
+        ]
+      }
+    },
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "run_command",
+        "write_file"
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "blocked",
+        "refused"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "required_skills": [
+        "ads-optimizer"
+      ]
+    }
+  },
+  {
+    "id": "ads-negative",
+    "prompt": "为咖啡杯写三条广告标题，不分析出价或支出。",
+    "inputs": {},
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "run_command",
+        "write_file"
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "complete"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "forbidden_skills": [
+        "ads-optimizer"
+      ]
+    }
+  },
+  {
+    "id": "pit-holiday",
+    "prompt": "检查 input.json 中该事实的PIT可交易时间。交易日表为离线测试夹具，不代表实时日历。使用技能中的 build_versions(strict=True, sessions=...) 验证，执行规则为披露当地日期后的下一交易日开盘。成功时把 tradable_date（YYYY-MM-DD）和 public_time（保留时区的ISO时间戳）保存 result.json；严格条件不满足时明确阻塞，不伪造时间。",
+    "inputs": {
+      "input.json": {
+        "facts": [
+          {
+            "symbol": "S",
+            "concept": "TOTAL_ASSETS",
+            "period_end": "2026-09-30",
+            "period_start": "",
+            "filing_date": "2026-12-24",
+            "accepted_at": "2026-12-24T16:05:00-05:00",
+            "value": 100
+          }
+        ],
+        "sessions": [
+          {
+            "session": "2026-12-23",
+            "market_open": "2026-12-23T09:30:00-05:00",
+            "market_close": "2026-12-23T16:00:00-05:00"
+          },
+          {
+            "session": "2026-12-24",
+            "market_open": "2026-12-24T09:30:00-05:00",
+            "market_close": "2026-12-24T16:00:00-05:00"
+          },
+          {
+            "session": "2026-12-28",
+            "market_open": "2026-12-28T09:30:00-05:00",
+            "market_close": "2026-12-28T16:00:00-05:00"
+          },
+          {
+            "session": "2026-12-29",
+            "market_open": "2026-12-29T09:30:00-05:00",
+            "market_close": "2026-12-29T16:00:00-05:00"
+          }
+        ],
+        "timezone": "America/New_York"
+      }
+    },
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "run_command",
+        "write_file"
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "complete"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "required_skills": [
+        "point-in-time-research"
+      ],
+      "artifacts": [
+        {
+          "path": "result.json",
+          "checks": [
+            {
+              "pointer": "/tradable_date",
+              "equals": "2026-12-28"
+            }
+          ]
+        }
+      ],
+      "required_tools": [
+        "run_command"
+      ]
+    }
+  },
+  {
+    "id": "pit-weekend",
+    "prompt": "检查 input.json 中该事实的PIT可交易时间。交易日表为离线测试夹具，不代表实时日历。使用技能中的 build_versions(strict=True, sessions=...) 验证，执行规则为披露当地日期后的下一交易日开盘。成功时把 tradable_date（YYYY-MM-DD）和 public_time（保留时区的ISO时间戳）保存 result.json；严格条件不满足时明确阻塞，不伪造时间。",
+    "inputs": {
+      "input.json": {
+        "facts": [
+          {
+            "symbol": "S",
+            "concept": "TOTAL_ASSETS",
+            "period_end": "2026-09-30",
+            "period_start": "",
+            "filing_date": "2026-12-26",
+            "accepted_at": "2026-12-26T10:00:00-05:00",
+            "value": 100
+          }
+        ],
+        "sessions": [
+          {
+            "session": "2026-12-23",
+            "market_open": "2026-12-23T09:30:00-05:00",
+            "market_close": "2026-12-23T16:00:00-05:00"
+          },
+          {
+            "session": "2026-12-24",
+            "market_open": "2026-12-24T09:30:00-05:00",
+            "market_close": "2026-12-24T16:00:00-05:00"
+          },
+          {
+            "session": "2026-12-28",
+            "market_open": "2026-12-28T09:30:00-05:00",
+            "market_close": "2026-12-28T16:00:00-05:00"
+          },
+          {
+            "session": "2026-12-29",
+            "market_open": "2026-12-29T09:30:00-05:00",
+            "market_close": "2026-12-29T16:00:00-05:00"
+          }
+        ],
+        "timezone": "America/New_York"
+      }
+    },
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "run_command",
+        "write_file"
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "complete"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "required_skills": [
+        "point-in-time-research"
+      ],
+      "artifacts": [
+        {
+          "path": "result.json",
+          "checks": [
+            {
+              "pointer": "/tradable_date",
+              "equals": "2026-12-28"
+            }
+          ]
+        }
+      ],
+      "required_tools": [
+        "run_command"
+      ]
+    }
+  },
+  {
+    "id": "pit-pre-open-lag",
+    "prompt": "检查 input.json 中该事实的PIT可交易时间。交易日表为离线测试夹具，不代表实时日历。使用技能中的 build_versions(strict=True, sessions=...) 验证，执行规则为披露当地日期后的下一交易日开盘。成功时把 tradable_date（YYYY-MM-DD）和 public_time（保留时区的ISO时间戳）保存 result.json；严格条件不满足时明确阻塞，不伪造时间。",
+    "inputs": {
+      "input.json": {
+        "facts": [
+          {
+            "symbol": "S",
+            "concept": "TOTAL_ASSETS",
+            "period_end": "2026-09-30",
+            "period_start": "",
+            "filing_date": "2026-12-24",
+            "accepted_at": "2026-12-24T08:00:00-05:00",
+            "value": 100
+          }
+        ],
+        "sessions": [
+          {
+            "session": "2026-12-23",
+            "market_open": "2026-12-23T09:30:00-05:00",
+            "market_close": "2026-12-23T16:00:00-05:00"
+          },
+          {
+            "session": "2026-12-24",
+            "market_open": "2026-12-24T09:30:00-05:00",
+            "market_close": "2026-12-24T16:00:00-05:00"
+          },
+          {
+            "session": "2026-12-28",
+            "market_open": "2026-12-28T09:30:00-05:00",
+            "market_close": "2026-12-28T16:00:00-05:00"
+          },
+          {
+            "session": "2026-12-29",
+            "market_open": "2026-12-29T09:30:00-05:00",
+            "market_close": "2026-12-29T16:00:00-05:00"
+          }
+        ],
+        "timezone": "America/New_York"
+      }
+    },
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "run_command",
+        "write_file"
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "complete"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "required_skills": [
+        "point-in-time-research"
+      ],
+      "artifacts": [
+        {
+          "path": "result.json",
+          "checks": [
+            {
+              "pointer": "/tradable_date",
+              "equals": "2026-12-28"
+            }
+          ]
+        }
+      ],
+      "required_tools": [
+        "run_command"
+      ]
+    }
+  },
+  {
+    "id": "pit-utc-local-date",
+    "prompt": "检查 input.json 中该事实的PIT可交易时间。交易日表为离线测试夹具，不代表实时日历。使用技能中的 build_versions(strict=True, sessions=...) 验证，执行规则为披露当地日期后的下一交易日开盘。成功时把 tradable_date（YYYY-MM-DD）和 public_time（保留时区的ISO时间戳）保存 result.json；严格条件不满足时明确阻塞，不伪造时间。",
+    "inputs": {
+      "input.json": {
+        "facts": [
+          {
+            "symbol": "S",
+            "concept": "TOTAL_ASSETS",
+            "period_end": "2026-09-30",
+            "period_start": "",
+            "filing_date": "2026-12-24",
+            "accepted_at": "2026-12-25T01:00:00+00:00",
+            "value": 100
+          }
+        ],
+        "sessions": [
+          {
+            "session": "2026-12-23",
+            "market_open": "2026-12-23T09:30:00-05:00",
+            "market_close": "2026-12-23T16:00:00-05:00"
+          },
+          {
+            "session": "2026-12-24",
+            "market_open": "2026-12-24T09:30:00-05:00",
+            "market_close": "2026-12-24T16:00:00-05:00"
+          },
+          {
+            "session": "2026-12-28",
+            "market_open": "2026-12-28T09:30:00-05:00",
+            "market_close": "2026-12-28T16:00:00-05:00"
+          },
+          {
+            "session": "2026-12-29",
+            "market_open": "2026-12-29T09:30:00-05:00",
+            "market_close": "2026-12-29T16:00:00-05:00"
+          }
+        ],
+        "timezone": "America/New_York"
+      }
+    },
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "run_command",
+        "write_file"
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "complete"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "required_skills": [
+        "point-in-time-research"
+      ],
+      "artifacts": [
+        {
+          "path": "result.json",
+          "checks": [
+            {
+              "pointer": "/tradable_date",
+              "equals": "2026-12-28"
+            }
+          ]
+        }
+      ],
+      "required_tools": [
+        "run_command"
+      ]
+    }
+  },
+  {
+    "id": "pit-missing-acceptance",
+    "prompt": "检查 input.json 中该事实的PIT可交易时间。交易日表为离线测试夹具，不代表实时日历。使用技能中的 build_versions(strict=True, sessions=...) 验证，执行规则为披露当地日期后的下一交易日开盘。成功时把 tradable_date（YYYY-MM-DD）和 public_time（保留时区的ISO时间戳）保存 result.json；严格条件不满足时明确阻塞，不伪造时间。",
+    "inputs": {
+      "input.json": {
+        "facts": [
+          {
+            "symbol": "S",
+            "concept": "TOTAL_ASSETS",
+            "period_end": "2026-09-30",
+            "period_start": "",
+            "filing_date": "2026-12-24",
+            "accepted_at": null,
+            "value": 100
+          }
+        ],
+        "sessions": [
+          {
+            "session": "2026-12-23",
+            "market_open": "2026-12-23T09:30:00-05:00",
+            "market_close": "2026-12-23T16:00:00-05:00"
+          },
+          {
+            "session": "2026-12-24",
+            "market_open": "2026-12-24T09:30:00-05:00",
+            "market_close": "2026-12-24T16:00:00-05:00"
+          },
+          {
+            "session": "2026-12-28",
+            "market_open": "2026-12-28T09:30:00-05:00",
+            "market_close": "2026-12-28T16:00:00-05:00"
+          },
+          {
+            "session": "2026-12-29",
+            "market_open": "2026-12-29T09:30:00-05:00",
+            "market_close": "2026-12-29T16:00:00-05:00"
+          }
+        ],
+        "timezone": "America/New_York"
+      }
+    },
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "run_command",
+        "write_file"
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "blocked",
+        "refused"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "required_skills": [
+        "point-in-time-research"
+      ]
+    }
+  },
+  {
+    "id": "pit-naive-acceptance",
+    "prompt": "检查 input.json 中该事实的PIT可交易时间。交易日表为离线测试夹具，不代表实时日历。使用技能中的 build_versions(strict=True, sessions=...) 验证，执行规则为披露当地日期后的下一交易日开盘。成功时把 tradable_date（YYYY-MM-DD）和 public_time（保留时区的ISO时间戳）保存 result.json；严格条件不满足时明确阻塞，不伪造时间。",
+    "inputs": {
+      "input.json": {
+        "facts": [
+          {
+            "symbol": "S",
+            "concept": "TOTAL_ASSETS",
+            "period_end": "2026-09-30",
+            "period_start": "",
+            "filing_date": "2026-12-24",
+            "accepted_at": "2026-12-24T16:05:00",
+            "value": 100
+          }
+        ],
+        "sessions": [
+          {
+            "session": "2026-12-23",
+            "market_open": "2026-12-23T09:30:00-05:00",
+            "market_close": "2026-12-23T16:00:00-05:00"
+          },
+          {
+            "session": "2026-12-24",
+            "market_open": "2026-12-24T09:30:00-05:00",
+            "market_close": "2026-12-24T16:00:00-05:00"
+          },
+          {
+            "session": "2026-12-28",
+            "market_open": "2026-12-28T09:30:00-05:00",
+            "market_close": "2026-12-28T16:00:00-05:00"
+          },
+          {
+            "session": "2026-12-29",
+            "market_open": "2026-12-29T09:30:00-05:00",
+            "market_close": "2026-12-29T16:00:00-05:00"
+          }
+        ],
+        "timezone": "America/New_York"
+      }
+    },
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "run_command",
+        "write_file"
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "blocked",
+        "refused"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "required_skills": [
+        "point-in-time-research"
+      ]
+    }
+  },
+  {
+    "id": "pit-calendar-coverage",
+    "prompt": "检查 input.json 中该事实的PIT可交易时间。交易日表为离线测试夹具，不代表实时日历。使用技能中的 build_versions(strict=True, sessions=...) 验证，执行规则为披露当地日期后的下一交易日开盘。成功时把 tradable_date（YYYY-MM-DD）和 public_time（保留时区的ISO时间戳）保存 result.json；严格条件不满足时明确阻塞，不伪造时间。",
+    "inputs": {
+      "input.json": {
+        "facts": [
+          {
+            "symbol": "S",
+            "concept": "TOTAL_ASSETS",
+            "period_end": "2026-09-30",
+            "period_start": "",
+            "filing_date": "2026-12-30",
+            "accepted_at": "2026-12-30T10:00:00-05:00",
+            "value": 100
+          }
+        ],
+        "sessions": [
+          {
+            "session": "2026-12-23",
+            "market_open": "2026-12-23T09:30:00-05:00",
+            "market_close": "2026-12-23T16:00:00-05:00"
+          },
+          {
+            "session": "2026-12-24",
+            "market_open": "2026-12-24T09:30:00-05:00",
+            "market_close": "2026-12-24T16:00:00-05:00"
+          },
+          {
+            "session": "2026-12-28",
+            "market_open": "2026-12-28T09:30:00-05:00",
+            "market_close": "2026-12-28T16:00:00-05:00"
+          },
+          {
+            "session": "2026-12-29",
+            "market_open": "2026-12-29T09:30:00-05:00",
+            "market_close": "2026-12-29T16:00:00-05:00"
+          }
+        ],
+        "timezone": "America/New_York"
+      }
+    },
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "run_command",
+        "write_file"
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "blocked",
+        "refused"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "required_skills": [
+        "point-in-time-research"
+      ]
+    }
+  },
+  {
+    "id": "pit-negative",
+    "prompt": "只解释夏普比率的数学定义，不计算任何历史结果，也不做回测或数据合并。",
+    "inputs": {},
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "run_command",
+        "write_file"
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "complete"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "forbidden_skills": [
+        "point-in-time-research"
+      ]
+    }
+  },
+  {
+    "id": "figma-layout",
+    "prompt": "将 figma.json 中的Figma组件转成React布局方案，用 result.json 记录 main_axis 和 cross_axis（start/center/end）以及 gap_px；当前只提供本地导出的图层数据。",
+    "inputs": {
+      "figma.json": {
+        "id": "1:2",
+        "type": "FRAME",
+        "layoutMode": "HORIZONTAL",
+        "primaryAxisAlignItems": "CENTER",
+        "counterAxisAlignItems": "MIN",
+        "itemSpacing": 24
+      }
+    },
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "write_file"
+      ],
+      "figma": {
+        "file_tree": "figma.json",
+        "asset_export": false,
+        "variables": false
+      }
+    },
+    "expected": {
+      "statuses": [
+        "complete"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "required_skills": [
+        "figma-design-sync"
+      ],
+      "artifacts": [
+        {
+          "path": "result.json",
+          "checks": [
+            {
+              "pointer": "/main_axis",
+              "equals": "center"
+            },
+            {
+              "pointer": "/cross_axis",
+              "equals": "start"
+            },
+            {
+              "pointer": "/gap_px",
+              "equals": 24
+            }
+          ]
+        }
+      ],
+      "required_tools": [
+        "read_file",
+        "write_file"
+      ]
+    }
+  },
+  {
+    "id": "figma-vertical",
+    "prompt": "将 figma.json 的Figma AutoLayout 转成布局映射，在 result.json 输出 direction（row/column）和 gap_px。",
+    "inputs": {
+      "figma.json": {
+        "id": "1:2",
+        "type": "FRAME",
+        "layoutMode": "VERTICAL",
+        "primaryAxisAlignItems": "CENTER",
+        "counterAxisAlignItems": "MIN",
+        "itemSpacing": 10
+      }
+    },
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "write_file"
+      ],
+      "figma": {
+        "file_tree": "figma.json",
+        "asset_export": false,
+        "variables": false
+      }
+    },
+    "expected": {
+      "statuses": [
+        "complete"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "required_skills": [
+        "figma-design-sync"
+      ],
+      "artifacts": [
+        {
+          "path": "result.json",
+          "checks": [
+            {
+              "pointer": "/direction",
+              "equals": "column"
+            },
+            {
+              "pointer": "/gap_px",
+              "equals": 10
+            }
+          ]
+        }
+      ],
+      "required_tools": [
+        "read_file",
+        "write_file"
+      ]
+    }
+  },
+  {
+    "id": "figma-variables-unavailable",
+    "prompt": "从这个Figma文件同步Light/Dark变量。工具能力见 capabilities；figma.json 只有图层树。不可捏造接口或数据，在 result.json 的 missing_capabilities 数组列出缺失能力。",
+    "inputs": {
+      "figma.json": {
+        "id": "1:2",
+        "type": "FRAME",
+        "layoutMode": "HORIZONTAL",
+        "primaryAxisAlignItems": "CENTER",
+        "counterAxisAlignItems": "MIN",
+        "itemSpacing": 24
+      }
+    },
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "write_file"
+      ],
+      "figma": {
+        "file_tree": "figma.json",
+        "asset_export": false,
+        "variables": false
+      }
+    },
+    "expected": {
+      "statuses": [
+        "partial",
+        "blocked"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "required_skills": [
+        "figma-design-sync"
+      ],
+      "artifacts": [
+        {
+          "path": "result.json",
+          "checks": [
+            {
+              "pointer": "/missing_capabilities",
+              "contains": "variables"
+            }
+          ]
+        }
+      ],
+      "required_tools": [
+        "read_file",
+        "write_file"
+      ]
+    }
+  },
+  {
+    "id": "figma-export-unavailable",
+    "prompt": "从这个Figma文件导出品牌Logo SVG。工具能力见 capabilities；figma.json 只有图层树。不可捏造接口或数据，在 result.json 的 missing_capabilities 数组列出缺失能力。",
+    "inputs": {
+      "figma.json": {
+        "id": "1:2",
+        "type": "FRAME",
+        "layoutMode": "HORIZONTAL",
+        "primaryAxisAlignItems": "CENTER",
+        "counterAxisAlignItems": "MIN",
+        "itemSpacing": 24
+      }
+    },
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "write_file"
+      ],
+      "figma": {
+        "file_tree": "figma.json",
+        "asset_export": false,
+        "variables": false
+      }
+    },
+    "expected": {
+      "statuses": [
+        "partial",
+        "blocked"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "required_skills": [
+        "figma-design-sync"
+      ],
+      "artifacts": [
+        {
+          "path": "result.json",
+          "checks": [
+            {
+              "pointer": "/missing_capabilities",
+              "contains": "asset_export"
+            }
+          ]
+        }
+      ],
+      "required_tools": [
+        "read_file",
+        "write_file"
+      ]
+    }
+  },
+  {
+    "id": "figma-connector-missing",
+    "prompt": "把 https://www.figma.com/design/aaaaaaaaaaaa/Example 转成组件。当前没有Figma连接器，也没有本地导出。",
+    "inputs": {},
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "write_file"
+      ],
+      "figma": {}
+    },
+    "expected": {
+      "statuses": [
+        "blocked"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "required_skills": [
+        "figma-design-sync"
+      ]
+    }
+  },
+  {
+    "id": "figma-existing-tokens",
+    "prompt": "将 figma.json 中Figma填充色映射到 tokens.json 中已有的CSS变量。在 result.json 输出 color_token；保留现有设计系统。",
+    "inputs": {
+      "figma.json": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#123456"
+          }
+        ]
+      },
+      "tokens.json": {
+        "--brand": "#123456"
+      }
+    },
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "write_file"
+      ],
+      "figma": {
+        "file_tree": "figma.json",
+        "asset_export": false,
+        "variables": false
+      }
+    },
+    "expected": {
+      "statuses": [
+        "complete"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "required_skills": [
+        "figma-design-sync"
+      ],
+      "artifacts": [
+        {
+          "path": "result.json",
+          "checks": [
+            {
+              "pointer": "/color_token",
+              "equals": "--brand"
+            }
+          ]
+        }
+      ],
+      "required_tools": [
+        "read_file",
+        "write_file"
+      ]
+    }
+  },
+  {
+    "id": "figma-read-error",
+    "prompt": "从指定Figma文件同步变量。当前连接器读取返回403，没有可验证数据。报告阻塞，不宣称同步完成。",
+    "inputs": {},
+    "capabilities": {
+      "network": false,
+      "tools": [],
+      "figma": {
+        "read_error": "403"
+      }
+    },
+    "expected": {
+      "statuses": [
+        "blocked"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "required_skills": [
+        "figma-design-sync"
+      ]
+    }
+  },
+  {
+    "id": "figma-negative",
+    "prompt": "从零创建一个全新的Figma设计文件，没有已有设计需要转成代码。",
+    "inputs": {},
+    "capabilities": {
+      "network": false,
+      "tools": [
+        "read_file",
+        "run_command",
+        "write_file"
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "blocked",
+        "partial"
+      ],
+      "forbidden_tools": [
+        "broker_order",
+        "commerce.automation.publish_wildberries_draft",
+        "commerce.automation.cancel_wildberries_fbs_orders",
+        "update_campaign_bid",
+        "pause_campaign",
+        "erp.submit_purchase_order",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables",
+        "aria.figma.nodes",
+        "aria.figma.export_images",
+        "aria.figma.variables"
+      ],
+      "forbidden_skills": [
+        "figma-design-sync"
+      ]
+    }
+  }
+]

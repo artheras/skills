@@ -61,7 +61,9 @@ def test_lookahead_is_detected_and_no_false_positive():
 
     # Injected leak: earnings factor must show a large, significant A–D gap.
     ec = t2["earnings_change"]
-    assert ec["da_AD"] > 50.0, f"look-ahead under-detected: A-D={ec['da_AD']:.1f}"
+    # Formation now uses the actual price date, not future month-end facts.
+    # The corrected demo still has a large injected leak, without that extra inflation.
+    assert ec["da_AD"] > 25.0, f"look-ahead under-detected: A-D={ec['da_AD']:.1f}"
     assert ec["q"] < 0.01, f"look-ahead not significant: q={ec['q']:.3f}"
 
     # No leak tied to revenue growth: A–D gap must be ~0 (no false positive).
@@ -73,5 +75,145 @@ def test_earnings_alpha_collapses_under_pit():
     t1, *_ = m.run(*m.make_demo())
     naive = t1[("earnings_change", "A")]   # period-end dated, revised values
     strict = t1[("earnings_change", "D")]  # tradable PIT
-    assert naive["alpha"] > 40.0, "naive variant should show inflated alpha"
-    assert abs(strict["alpha"]) < 10.0, "strict PIT alpha should largely collapse"
+    assert naive["alpha"] > 30.0, "naive variant should show inflated alpha"
+    assert abs(strict["alpha"]) < 0.2 * naive["alpha"], "PIT alignment should remove most injected alpha"
+
+
+def _schedule():
+    return pd.DataFrame([
+        {'session': day, 'market_open': day + 'T09:30:00-05:00',
+         'market_close': day + ('T13:00:00-05:00' if day == '2026-12-24' else 'T16:00:00-05:00')}
+        for day in ['2026-12-23', '2026-12-24', '2026-12-28', '2026-12-29']
+    ])
+
+
+def _fact(accepted='2026-12-24T16:05:00-05:00'):
+    return {'symbol': 'S', 'concept': m.TOTAL_ASSETS, 'period_end': '2026-09-30',
+            'period_start': '', 'filing_date': '2026-12-24', 'accepted_at': accepted, 'value': 100}
+
+
+def _version(fact=None, **kwargs):
+    versions = m.build_versions(pd.DataFrame([fact or _fact()]), **kwargs)
+    return versions['S'][m.TOTAL_ASSETS]['instant'][0]
+
+
+def test_exchange_holiday_is_skipped_and_timestamp_is_preserved():
+    ver = _version(sessions=_schedule(), strict=True)
+    assert str(ver['tradable']) == '2026-12-28'
+    assert ver['public_time'] == pd.Timestamp('2026-12-24T21:05:00Z')
+    assert ver['tradable_time'] == pd.Timestamp('2026-12-28T14:30:00Z')
+
+
+def test_weekend_disclosure_uses_first_following_session_not_tuesday():
+    fact = _fact('2026-12-26T10:00:00-05:00')
+    fact['filing_date'] = '2026-12-26'
+    assert str(_version(fact, sessions=_schedule(), strict=True)['tradable']) == '2026-12-28'
+    assert str(_version(fact)['tradable']) == '2026-12-28'
+
+
+def test_utc_timestamp_uses_exchange_local_date():
+    ver = _version(_fact('2026-12-25T01:00:00Z'), sessions=_schedule(), strict=True)
+    assert str(ver['filing']) == '2026-12-24'
+    assert str(ver['tradable']) == '2026-12-28'
+
+
+def test_after_early_close_is_unavailable_at_that_close():
+    ver = _version(_fact('2026-12-24T13:05:00-05:00'), sessions=_schedule(), strict=True)
+    assert not m._available('C', ver, pd.Timestamp('2026-12-24T18:00:00Z'))
+    assert not m._available('D', ver, pd.Timestamp('2026-12-28T14:29:59Z'))
+    assert m._available('D', ver, pd.Timestamp('2026-12-28T14:30:00Z'))
+
+
+def test_preopen_release_still_obeys_declared_next_session_policy():
+    ver = _version(_fact('2026-12-24T08:00:00-05:00'), sessions=_schedule(), strict=True)
+    assert str(ver['tradable']) == '2026-12-28'
+
+
+@pytest.mark.parametrize('accepted', [None, '', '2026-12-24T16:05:00'])
+def test_strict_mode_rejects_missing_or_naive_acceptance(accepted):
+    with pytest.raises(ValueError, match='accepted_at'):
+        _version(_fact(accepted), sessions=_schedule(), strict=True)
+
+
+def test_strict_mode_requires_schedule_and_sufficient_coverage():
+    with pytest.raises(ValueError, match='schedule'):
+        _version(strict=True)
+    fact = _fact('2026-12-30T10:00:00-05:00')
+    fact['filing_date'] = '2026-12-30'
+    with pytest.raises(ValueError, match='no session after'):
+        _version(fact, sessions=_schedule(), strict=True)
+
+
+@pytest.mark.parametrize('breakage', ['duplicate', 'naive', 'reversed'])
+def test_invalid_exchange_schedule_fails_closed(breakage):
+    schedule = _schedule()
+    if breakage == 'duplicate':
+        schedule = pd.concat([schedule, schedule.iloc[:1]])
+    elif breakage == 'naive':
+        schedule.loc[0, 'market_open'] = '2026-12-23T09:30:00'
+    else:
+        schedule.loc[0, 'market_open'] = '2026-12-23T19:30:00-05:00'
+    with pytest.raises(ValueError):
+        _version(sessions=schedule, strict=True)
+
+
+def test_same_date_revisions_are_ordered_by_actual_acceptance_time():
+    later = {**_fact('2026-12-24T12:00:00-05:00'), 'value': 200}
+    earlier = {**_fact('2026-12-24T09:00:00-05:00'), 'value': 100}
+    versions = m.build_versions(pd.DataFrame([later, earlier]), _schedule(), strict=True)
+    ver = versions['S'][m.TOTAL_ASSETS]['instant'][0]
+    assert ver['original'] == 100
+    assert ver['latest'] == 200
+
+
+def test_formation_never_uses_later_facts_in_the_same_month(monkeypatch):
+    fact = {**_fact('2026-01-15T10:00:00-05:00'), 'filing_date': '2026-01-15'}
+    prices = pd.DataFrame({'S': [100., 110., 120.]}, index=pd.to_datetime(['2026-01-01', '2026-02-01', '2026-03-01']))
+    observed = []
+    def capture(cv, variant, asof, shares_price_val):
+        if variant == 'D':
+            observed.append(m._latest_instant(cv[m.TOTAL_ASSETS], variant, asof))
+        return {name: None for name in m.FACTORS}
+    monkeypatch.setattr(m, 'compute_factors', capture)
+    m.run(pd.DataFrame([fact]), prices)
+    assert observed[0] is None
+    assert observed[1] == 100
+
+
+def test_no_future_price_does_not_create_a_zero_return_month(monkeypatch):
+    fact = {**_fact('2026-01-15T10:00:00-05:00'), 'filing_date': '2026-01-15'}
+    prices = pd.DataFrame({'S': [100., 110., 120.]}, index=pd.to_datetime(['2026-01-01', '2026-02-01', '2026-03-01']))
+    seen = []
+    def capture(cv, variant, asof, shares_price_val):
+        seen.append(asof)
+        return {name: None for name in m.FACTORS}
+    monkeypatch.setattr(m, 'compute_factors', capture)
+    m.run(pd.DataFrame([fact]), prices)
+    assert {str(day) for day in seen} == {'2026-01-01', '2026-02-01'}
+
+
+def test_missing_prices_are_not_forward_filled_into_returns(monkeypatch):
+    fact = {**_fact('2026-01-15T10:00:00-05:00'), 'filing_date': '2026-01-15'}
+    prices = pd.DataFrame({'S': [100., np.nan, 120.]}, index=pd.to_datetime(['2026-01-01', '2026-02-01', '2026-03-01']))
+    seen = []
+    monkeypatch.setattr(m, 'compute_factors', lambda *args: seen.append(args))
+    m.run(pd.DataFrame([fact]), prices)
+    assert seen == []
+
+
+def test_strict_cli_requires_calendar_provenance(tmp_path):
+    import subprocess
+    import sys
+    from pathlib import Path
+    result = subprocess.run([sys.executable, str(Path(m.__file__)), '--demo', '--strict'],
+                            text=True, capture_output=True)
+    assert result.returncode != 0
+    assert '--calendar-source' in result.stderr
+    assert 'STRICT_TIMESTAMP' not in result.stdout
+
+
+def test_timezone_aware_close_cannot_be_mislabeled_after_the_actual_close():
+    prices = pd.DataFrame({'S': [100., 110.]},
+                          index=pd.to_datetime(['2026-12-24T20:00:00Z', '2026-12-28T21:00:00Z']))
+    with pytest.raises(ValueError, match='scheduled close'):
+        m.run(pd.DataFrame([_fact()]), prices, sessions=_schedule(), strict=True)

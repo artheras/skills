@@ -102,3 +102,81 @@ def test_portfolio_excludes_incomplete_stores_from_totals():
 def test_empty_store_list_does_not_crash():
     report = evaluate({"stores": []})
     assert report["stores"] == []
+
+
+import pytest
+
+
+def _simple_store(currency='USD'):
+    period = _period(100, 0, 0, 0, 0, 0, returns=0, refunds=0, payment_fees=0,
+                     penalties=0, fx_impact=0, tax=0)
+    return {'name': currency + '-store', 'currency': currency, 'current': period.copy(), 'prior': period.copy()}
+
+
+def test_mixed_currencies_are_not_added():
+    report = evaluate({'stores': [_simple_store('USD'), _simple_store('RUB')]})
+    assert report['portfolio']['total_current_profit'] is None
+    assert report['portfolio']['by_currency']['USD']['total_current_profit'] == 100
+    assert report['portfolio']['by_currency']['RUB']['total_current_profit'] == 100
+
+
+def test_declared_fx_has_reproducible_constant_currency_basis():
+    report = evaluate({'stores': [_simple_store('USD'), _simple_store('RUB')],
+                       'fx': {'base_currency': 'USD', 'as_of': '2026-12-03',
+                              'source': 'test snapshot', 'rates': {'RUB': 0.01}}})
+    portfolio = report['portfolio']
+    assert portfolio['total_current_profit'] == 101
+    assert portfolio['total_prior_profit'] == 101
+    assert portfolio['currency'] == 'USD'
+    assert portfolio['fx']['rates'] == {'USD': 1, 'RUB': 0.01}
+    assert portfolio['aggregation'] == 'constant_currency'
+
+
+@pytest.mark.parametrize('patch', [{'source': ''}, {'as_of': 'not-a-date'}, {'rates': {}},
+                                  {'rates': {'RUB': 0}}, {'rates': {'RUB': float('nan')}},
+                                  {'rates': {'RUB': True}}, {'rates': {'RUB': -1}}])
+def test_invalid_or_unattributed_fx_is_rejected(patch):
+    fx = {'base_currency': 'USD', 'as_of': '2026-12-03', 'source': 'test', 'rates': {'RUB': .01}}
+    with pytest.raises(ValueError):
+        evaluate({'stores': [_simple_store('RUB')], 'fx': {**fx, **patch}})
+
+
+def test_missing_currency_never_joins_a_known_total():
+    unknown = _simple_store()
+    unknown.pop('currency')
+    report = evaluate({'stores': [_simple_store('RUB'), unknown]})
+    assert report['portfolio']['total_current_profit'] is None
+    assert report['portfolio']['stores_excluded_currency_missing'] == ['USD-store']
+
+
+def test_missing_revenue_is_incomplete_without_a_crash():
+    store = _simple_store()
+    store['current'].pop('revenue')
+    result = evaluate_store(store)
+    assert result['profit_incomplete']
+    assert result['current']['net_profit'] is None
+    assert any(f['code'] == 'revenue_missing' for f in result['flags'])
+
+
+def test_unknown_fx_gain_cannot_be_called_a_profit_upper_bound():
+    store = _simple_store()
+    store['current']['fx_impact'] = None
+    incomplete = evaluate_store(store)
+    assert incomplete['current']['profit_upper_bound'] is None
+    store['current']['fx_impact'] = -20
+    assert evaluate_store(store)['current']['net_profit'] == 120
+
+
+@pytest.mark.parametrize('value', [True, float('nan'), float('inf'), '100', -1])
+def test_invalid_costs_are_rejected(value):
+    store = _simple_store()
+    store['current']['advertising'] = value
+    with pytest.raises(ValueError):
+        evaluate_store(store)
+
+
+def test_fx_timestamp_accepts_utc_z_suffix():
+    report = evaluate({'stores': [_simple_store('RUB')],
+                       'fx': {'base_currency': 'USD', 'as_of': '2026-12-03T08:00:00Z',
+                              'source': 'test', 'rates': {'RUB': .01}}})
+    assert report['portfolio']['total_current_profit'] == 1

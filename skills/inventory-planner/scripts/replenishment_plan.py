@@ -75,12 +75,44 @@ def plan_sku(sku_input: dict, review_period_days: float) -> dict:
     on_order = sku_input.get("on_order_qty")
     if on_order is None:
         on_order = 0
-        flags.append("on_order_unconfirmed — treated as 0; confirm no shipment is already in transit")
+        if sku_input.get("inbound_shipments") is None:
+            flags.append("on_order_unconfirmed — treated as 0; confirm no shipment is already in transit")
     elif not isinstance(on_order, (int, float)) or on_order < 0:
         on_order = 0
         flags.append("on_order_qty invalid — treated as 0")
 
-    days_of_cover = current_stock / velocity
+    reserved = sku_input.get("reserved_stock", 0)
+    if isinstance(reserved, bool) or not isinstance(reserved, (int, float)) or not math.isfinite(reserved) or reserved < 0:
+        raise ValueError("reserved_stock must be non-negative and finite")
+    available_stock = max(0, current_stock - reserved)
+    shipments = sku_input.get("inbound_shipments")
+    if shipments is not None:
+        if not isinstance(shipments, list):
+            raise ValueError("inbound_shipments must be a list")
+        horizon = lead_time + safety_days + review_period_days
+        arrivals = []
+        for shipment in shipments:
+            if not isinstance(shipment, dict):
+                raise ValueError("Each inbound shipment must be an object")
+            qty, received, eta = (shipment.get(k, 0) for k in ("qty", "received_qty", "eta_days"))
+            if "eta_days" not in shipment or "qty" not in shipment or any(
+                isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or v < 0
+                for v in (qty, received, eta)) or received > qty:
+                raise ValueError("Inbound shipments require valid qty/received_qty/eta_days")
+            if eta <= horizon and qty > received:
+                arrivals.append((eta, qty - received))
+        on_order = sum(qty for _, qty in arrivals)
+        running, previous = available_stock, 0
+        for eta, qty in sorted(arrivals):
+            running -= velocity * (eta - previous)
+            if running < 0 and "stockout_before_inbound" not in flags:
+                flags.append("stockout_before_inbound")
+            running += qty
+            previous = eta
+    elif on_order > 0:
+        flags.append("inbound_eta_unconfirmed — quantity does not prove arrival before stockout")
+
+    days_of_cover = available_stock / velocity
     reorder_point_days = lead_time + safety_days
 
     if days_of_cover <= 0:
@@ -96,7 +128,7 @@ def plan_sku(sku_input: dict, review_period_days: float) -> dict:
     rounded_to_moq = False
     if status in ("stockout", "urgent", "reorder_now"):
         target_cover_days = reorder_point_days + review_period_days
-        needed_units = target_cover_days * velocity - current_stock - on_order
+        needed_units = target_cover_days * velocity - available_stock - on_order
         suggested_qty = max(0, math.ceil(needed_units))
         moq = sku_input.get("moq")
         if isinstance(moq, (int, float)) and moq > 0 and 0 < suggested_qty < moq:
@@ -108,7 +140,7 @@ def plan_sku(sku_input: dict, review_period_days: float) -> dict:
         "status": status,
         "days_of_cover": round(days_of_cover, 1),
         "reorder_point_days": round(reorder_point_days, 1),
-        "current_stock": current_stock,
+        "current_stock": current_stock, "available_stock": available_stock, "reserved_stock": reserved,
         "daily_sales_velocity": velocity,
         "on_order_qty": on_order,
         "suggested_order_qty": suggested_qty,

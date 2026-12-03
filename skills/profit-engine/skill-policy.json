@@ -8,12 +8,18 @@
     "ads.get_ads_metrics",
     "logistics.get_shipping_costs",
     "finance.get_payment_fees",
-    "finance.get_fx_rates"
+    "finance.get_fx_rates",
+    "finance.reconcile_orders"
   ],
-  "permissions": ["read-only"],
+  "permissions": [
+    "read-only"
+  ],
   "scripts": {
-    "execution": "none",
+    "execution": "approval",
     "network": false,
     "workspace_write": false
-  }
+  },
+  "required_tools": [
+    "run_command"
+  ]
 }

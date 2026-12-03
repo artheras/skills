@@ -318,3 +318,42 @@ def test_byte_order_mark_is_caught(tmp_path):
     path.write_bytes(b"\xef\xbb\xbf" + path.read_bytes())
     failures = validate(root)
     assert any("must start with" in f for f in failures)
+
+
+def test_required_tool_must_be_allowed(tmp_path):
+    root = _catalog(tmp_path)
+    path = root / 'skills/demo-skill/skill-policy.json'
+    path.write_text(json.dumps({'allowed_tools': ['read_file'], 'required_tools': ['aria.figma.read_file']}))
+    assert any('required tool' in f and 'allowed_tools' in f for f in validate(root))
+
+
+def test_required_tools_contract_passes_when_tools_are_available(tmp_path):
+    root = _catalog(tmp_path)
+    path = root / 'skills/demo-skill/skill-policy.json'
+    path.write_text(json.dumps({'allowed_tools': ['aria.figma.read_file'], 'required_tools': ['aria.figma.read_file']}))
+    assert validate(root) == []
+
+
+def test_broken_reference_link_is_caught(tmp_path):
+    root = _catalog(tmp_path)
+    _write_skill_md(root, '# Demo\nRead [schema](references/missing.md).')
+    assert any('broken local link' in f for f in validate(root))
+
+
+def test_valid_local_and_external_links_and_fenced_examples_pass(tmp_path):
+    root = _catalog(tmp_path)
+    folder = root / 'skills/demo-skill'
+    (folder / 'references').mkdir()
+    (folder / 'references/schema.md').write_text('# Schema')
+    _write_skill_md(root, '# Demo\n[schema](references/schema.md#fields)\n'
+                   '[web](https://example.com/missing)\n[anchor](#demo)\n'
+                   '```markdown\n[example](missing.md)\n```')
+    assert validate(root) == []
+
+
+def test_reference_files_are_also_checked(tmp_path):
+    root = _catalog(tmp_path)
+    folder = root / 'skills/demo-skill/references'
+    folder.mkdir()
+    (folder / 'schema.md').write_text('[missing](other.md)')
+    assert any('references/schema.md' in f and 'broken local link' in f for f in validate(root))

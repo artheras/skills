@@ -41,6 +41,7 @@
     "generate_image", "edit_image"
   ],
   "mcp": [
+    "aria.figma.read_file", "aria.figma.comments",
     "research_report_assess",
     "research_run_create", "research_run_get", "research_run_transition",
     "research_run_attach_artifact", "research_run_record_quality",
@@ -74,6 +75,7 @@
     "erp.get_returns_refunds",
     "logistics.get_shipping_costs",
     "finance.get_payment_fees",
-    "finance.get_fx_rates"
+    "finance.get_fx_rates",
+    "finance.reconcile_orders"
   ]
 }

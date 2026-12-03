@@ -8,10 +8,16 @@
     "erp.get_supplier_lead_time",
     "erp.draft_replenishment_order"
   ],
-  "permissions": ["read-only", "workspace-write"],
+  "permissions": [
+    "read-only",
+    "workspace-write"
+  ],
   "scripts": {
-    "execution": "none",
+    "execution": "approval",
     "network": false,
     "workspace_write": false
-  }
+  },
+  "required_tools": [
+    "run_command"
+  ]
 }

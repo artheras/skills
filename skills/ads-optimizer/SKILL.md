@@ -51,7 +51,10 @@ no way to call one even if instructed to.
 
 1. **Gather campaign metrics** — spend, ad-attributed revenue, orders, and
    (if available) daily budget, for the period being reviewed. See
-   `references/ads-schema.md`.
+   `references/ads-schema.md`. Record `period_days` before comparing cumulative
+   spend with a daily budget. An explicitly open attribution window is
+   insufficient data; never pause a campaign because its delayed conversions
+   have not arrived.
 2. **Refuse to score a campaign with too little spend to mean anything** —
    `insufficient_data`, no recommendation, not a guessed one.
 3. **Run `python scripts/ads_bid_optimizer.py INPUT.json`** (or `--demo`). It

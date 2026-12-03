@@ -1,10 +1,21 @@
 {
   "schema_version": "aria.skill-policy.v1",
-  "allowed_tools": ["read_file", "run_command", "backtest_strategy", "calculate_factors"],
-  "permissions": ["read-only", "workspace-write"],
+  "allowed_tools": [
+    "read_file",
+    "run_command",
+    "backtest_strategy",
+    "calculate_factors"
+  ],
+  "permissions": [
+    "read-only",
+    "workspace-write"
+  ],
   "scripts": {
     "execution": "approval",
     "network": false,
     "workspace_write": true
-  }
+  },
+  "required_tools": [
+    "run_command"
+  ]
 }

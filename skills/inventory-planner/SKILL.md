@@ -1,15 +1,17 @@
 ---
 name: inventory-planner
 description: >-
-  Turn current stock, sales velocity, and supplier lead time into a
-  replenishment recommendation — which SKUs to reorder, how much, and how
-  urgently — never an actual purchase order. Trigger for "电商备货表",
-  "跨境补货计划", "哪些 SKU 要断货了", "这批要提前多久下单", "restock plan",
-  "when should I reorder this SKU", "how much inventory should I order",
-  "which products are about to stock out". Do NOT trigger for a one-off
-  ERP health check with no forecasting involved (use
-  `logistics-warehouse-audit` for that) or for placing/sending a purchase
-  order to a supplier — this skill only ever produces a draft plan.
+  Draft e-commerce replenishment quantities from current stock, average sales velocity, lead time, MOQ, and in-transit stock.
+  Trigger for
+  "电商备货表",
+  "跨境补货计划",
+  "哪些 SKU 要断货了",
+  "这批要提前多久下单",
+  "restock plan",
+  "when should I reorder this SKU",
+  "how much inventory should I order",
+  "which products are about to stock out".
+  Use inventory-policy for statistical safety stock and ABC/XYZ from demand history; logistics-warehouse-audit for ERP health. Never submit orders.
 ---
 
 # Inventory & Replenishment Planner
