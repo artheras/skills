@@ -1,6 +1,6 @@
 # Aria Skills
 
-[![test](https://github.com/artherahq/skills/actions/workflows/test.yml/badge.svg)](https://github.com/artherahq/skills/actions/workflows/test.yml)
+[![test](https://github.com/artheras/skills/actions/workflows/test.yml/badge.svg)](https://github.com/artheras/skills/actions/workflows/test.yml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
 **Executable, policy-gated Agent Skills** for **Claude Code, Codex, Cursor, and Aria Code** — covering **UI/Product Design Engineering**, **Quantitative Research**, **Cross-Border E-Commerce**, **Enterprise Ops**, and **3PL Logistics**.
@@ -14,19 +14,29 @@ Unlike plain-text prompt collections, most skills in this catalog ship **runnabl
 ### 1. Run a bundled verification gate in 5 seconds (no API key required)
 
 ```bash
-git clone https://github.com/artherahq/skills aria-skills
+git clone https://github.com/artheras/skills aria-skills
 cd aria-skills
 python skills/point-in-time-research/scripts/information_set_compare.py --demo
 ```
 
-> Demonstrates look-ahead bias detection: shows an earnings factor's naive ~72% alpha collapsing to ~0% under strict point-in-time alignment.
+> Sample output — catches look-ahead bias where naive period-end dating (`A`) fakes 72.01% alpha while strict point-in-time alignment (`D`) drops to 0.93%:
+>
+> ```text
+> factor             V   rankIC   alpha%      t  Sharpe   turn
+> earnings_change    A    0.313    72.01  11.26    3.96   0.55
+> earnings_change    D   -0.016     0.93   0.20    0.04   0.53
+> ```
 
 ### 2. Install in your Agent Runtime
 
-- **Claude Code / Agent-Skills Marketplace**:
-  Add `artherahq/skills` as a marketplace plugin source (uses `.claude-plugin/marketplace.json` and `.claude-plugin/skills.lock.json`).
-- **Any Agent-Skills-compatible CLI / Editor (Codex, Cursor, Copilot)**:
-  Copy any folder from `skills/<skill-name>/` into your project or global skills directory (every skill follows the open `SKILL.md` spec in [spec/](spec)).
+- **One-command installer (Claude Code / Codex / Cursor / Aria Code)** — verifies `.claude-plugin/skills.lock.json` before copying:
+  ```bash
+  python scripts/install_skill.py --all --target claude   # or: codex, cursor, aria
+  # or install a single skill:
+  python scripts/install_skill.py ui-design-system --target claude
+  ```
+- **Claude Code Marketplace**:
+  Add `artheras/skills` as a marketplace plugin source (uses `.claude-plugin/marketplace.json` and `.claude-plugin/skills.lock.json`).
 - **Aria Code**:
   Clone as `aria-skills` next to `aria-code` (auto-discovered), or point `ARIA_SKILLS_PATH` at the `skills/` subdirectory:
   ```bash
@@ -124,7 +134,7 @@ python scripts/build_skill_lock.py --check
 ## Repository Layout
 
 ```text
-skills/                      # repository root (artherahq/skills)
+skills/                      # repository root (artheras/skills)
 ├── .claude-plugin/
 │   ├── marketplace.json     # installable marketplace metadata
 │   └── skills.lock.json     # versioned content-integrity lock
