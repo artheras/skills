@@ -11,6 +11,15 @@ The table distinguishes implemented installation support from runtime requiremen
 | Cursor | `~/.cursor/skills`, or `--dest` | Requires a client version with skills support and the needed tools | Host permissions; custom policy JSON is declarative unless an adapter enforces it | Installer and offline utility tests; live agent behavior unverified |
 | Aria Code | `$ARIA_SKILLS_PATH`, or `--dest` | Catalog tool names; current tool registry and aliases must match | Skill tool allowlist filtering is implemented; verify the host's script/network controls separately | Catalog/lock checks and local script tests; live agent behavior unverified |
 
+## Direct project integration
+
+The optional `aria_skills` package bundles the catalog and lock. Its Python API
+loads verified instructions/policies and runs named bundled helpers after host
+approval; `aria-skills` provides the same local CLI. This requires no hosted
+execution endpoint or cloud account. The calling project still supplies its
+agent, tool mappings, credentials and permission enforcement. See
+[local deployment and project reuse](local-use.md).
+
 ## Capability levels
 
 - **Local computation/gates:** the bundled Python helper can run on supplied

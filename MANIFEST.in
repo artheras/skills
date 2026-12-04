@@ -1,0 +1,8 @@
+recursive-include skills *
+recursive-include .claude-plugin *.json
+recursive-include aria_skills *.py
+include LICENSE README.md setup.py
+prune skills/**/__pycache__
+prune skills/**/.pytest_cache
+global-exclude *.pyc .DS_Store
+include scripts/install_skill.py scripts/build_skill_lock.py
