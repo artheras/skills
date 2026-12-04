@@ -196,12 +196,12 @@ def test_cli_install_reuses_existing_installer_and_preserves_existing_files(tmp_
         "--dest",
         str(dest),
     ]
-    first = subprocess.run(command, capture_output=True, text=True)
+    first = subprocess.run(command, capture_output=True, text=True, cwd=ROOT)
     assert first.returncode == 0, first.stderr
     assert (dest / "profit-engine" / "SKILL.md").is_file()
     note = dest / "profit-engine" / "my-notes.txt"
     note.write_text("keep me")
-    second = subprocess.run(command, capture_output=True, text=True)
+    second = subprocess.run(command, capture_output=True, text=True, cwd=ROOT)
     assert second.returncode != 0 and note.read_text() == "keep me"
 
 
