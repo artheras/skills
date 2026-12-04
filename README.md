@@ -7,6 +7,11 @@
 
 Most skills ship **runnable verification scripts (`--demo`)**, declared **capability policies (`skill-policy.json`)**, and a **SHA-256 content-integrity lock (`skills.lock.json`)**. Policy enforcement depends on the host runtime; installing a skill does not install its connectors or prove model behavior. See the [runtime compatibility and capability matrix](docs/runtime-compatibility.md).
 
+**Local-first distribution:** install the skills in your own agent, or import the
+same verified catalog into your project with the `aria_skills` Python SDK. Both
+paths work without Google Cloud, an Aria account, or a hosted execution service.
+See [local deployment and project integration](docs/local-use.md).
+
 ---
 
 ## Quick Start
@@ -55,7 +60,31 @@ python skills/point-in-time-research/scripts/information_set_compare.py --demo
   ```
   Inside Aria Code, run `/skills doctor` to verify catalog integrity and `/skills trace` to inspect skill selection.
 
-### 3. Evaluate actual agent behavior
+### 3. Use directly in your project
+
+```bash
+python -m pip install .                 # Bundles the catalog; no cloud dependency
+# Optional dependencies for numerical research helpers:
+# python -m pip install '.[analysis]'
+aria-skills doctor
+aria-skills run profit-engine profit_waterfall.py -- --demo
+```
+
+```python
+from aria_skills import Catalog
+skill = Catalog().get("profit-engine")
+instructions, policy = skill.instructions(), skill.policy()
+# After the calling host authorizes execution:
+result = skill.run("profit_waterfall.py", ["orders.json"], approved=True)
+result.check_returncode()
+```
+
+The SDK exposes instructions and existing helpers; the calling application
+provides agent execution, tools, data and permissions. It does not start a server.
+See [local use](docs/local-use.md) for installation from wheels, client installation,
+input paths and project version pinning.
+
+### 4. Evaluate actual agent behavior
 
 The [behavioral evaluation suite](evals/README.md) contains 40 scenarios across
 five core skills. A real runtime adapter executes tasks and returns observable
