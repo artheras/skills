@@ -235,3 +235,53 @@ def test_annual_fact_is_not_a_revision_of_quarter_with_same_end_date():
     assert periods["quarter"][0]["original"] == periods["quarter"][0]["latest"] == 25
     assert periods["annual"][0]["original"] == periods["annual"][0]["latest"] == 100
     assert m._single_quarters(periods, "A", pd.Timestamp("2026-12-25").date())[0].value == 25
+
+
+def _fiscal_quarters(*rows):
+    facts = pd.DataFrame([
+        {"symbol": "S", "concept": m.REVENUE,
+         "period_start": start, "period_end": end, "filing_date": filed, "value": value}
+        for start, end, filed, value in rows
+    ])
+    versions = m.build_versions(facts)["S"][m.REVENUE]
+    return m._single_quarters(versions, "C", pd.Timestamp("2026-09-01").date())
+
+
+def test_fiscal_year_crosses_new_year_without_mixing_cumulative_totals():
+    actual = _fiscal_quarters(
+        ("2024-10-01", "2024-12-31", "2025-02-01", 15),
+        ("2024-10-01", "2025-03-31", "2025-05-01", 35),
+        ("2024-10-01", "2025-06-30", "2025-08-01", 60),
+        ("2024-10-01", "2025-09-30", "2025-11-01", 100),
+    )
+    assert [r.value for r in actual] == [15, 20, 25, 40]
+    assert m._ttm(actual) == 100
+
+
+def test_missing_prefix_does_not_turn_ytd_into_a_quarter():
+    actual = _fiscal_quarters(
+        ("2025-01-01", "2025-06-30", "2025-08-01", 45),
+        ("2025-01-01", "2025-12-31", "2026-02-01", 100),
+        ("2025-07-01", "2025-09-30", "2025-11-01", 30),
+    )
+    assert [r.value for r in actual] == [30]
+
+
+def test_explicit_quarter_wins_and_is_not_its_fiscal_year_prefix():
+    actual = _fiscal_quarters(
+        ("2025-04-01", "2025-06-30", "2025-08-01", 23),
+        ("2025-01-01", "2025-06-30", "2025-08-01", 48),
+        ("2025-01-01", "2025-09-30", "2025-11-01", 72),
+    )
+    assert [r.value for r in actual] == [23, 24]
+
+
+def test_trailing_total_requires_nonoverlapping_fiscal_quarters():
+    actual = _fiscal_quarters(
+        ("2025-01-01", "2025-03-31", "2025-05-01", 15),
+        ("2025-03-24", "2025-06-30", "2025-08-01", 20),
+        ("2025-07-01", "2025-09-30", "2025-11-01", 25),
+        ("2025-10-01", "2025-12-31", "2026-02-01", 40),
+    )
+    assert len(actual) == 4
+    assert m._ttm(actual) is None

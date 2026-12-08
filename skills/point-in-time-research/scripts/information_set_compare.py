@@ -42,6 +42,7 @@ import argparse
 import math
 import sys
 from collections import defaultdict, namedtuple
+from datetime import timedelta
 
 import numpy as np
 import pandas as pd
@@ -50,7 +51,7 @@ REVENUE, NET_INCOME, CFO = "REVENUE", "NET_INCOME", "OPERATING_CASH_FLOW"
 TOTAL_ASSETS, SHARES = "TOTAL_ASSETS", "SHARES"
 FACTORS = ["earnings_change", "revenue_growth", "profitability", "accruals", "value_composite"]
 VARIANTS = ["A", "B", "C", "D"]
-QV = namedtuple("QV", "event_time value")
+QV = namedtuple("QV", "event_time value period_start", defaults=[None])
 
 
 # ───────────────────────── versions: original vs latest ─────────────────────────
@@ -166,35 +167,33 @@ def _available(variant, ver, asof):
 
 # ───────────────────────── quarterly reconstruction ─────────────────────────
 def reconstruct_quarterly(annual, ytd, quarter):
-    """Continuous single-quarter series via cumulative differencing (explicit quarters win)."""
-    explicit = {r.event_time: r.value for r in quarter if r.value is not None}
-    result = dict(explicit)
-    by_fy = defaultdict(lambda: {"q": [], "ytd": [], "annual": []})
-    for r in quarter:
-        by_fy[(r.event_time.year if r.event_time else 0)]["q"].append(r)
-    # group cumulatives by fiscal year via period_start year is unavailable here; approximate by end-year
-    for r in ytd:
-        by_fy[r.event_time.year]["ytd"].append(r)
-    for r in annual:
-        by_fy[r.event_time.year]["annual"].append(r)
-    for fy, g in by_fy.items():
-        cum = []
-        qs = sorted([r for r in g["q"] if r.value is not None], key=lambda r: r.event_time)
-        if qs:
-            cum.append((qs[0].event_time, qs[0].value))
-        cum += [(r.event_time, r.value) for r in g["ytd"] if r.value is not None]
-        cum += [(r.event_time, r.value) for r in g["annual"] if r.value is not None]
-        seen, ordered = set(), []
-        for t, v in sorted(cum):
-            if t not in seen:
-                seen.add(t); ordered.append((t, v))
-        prev = None
-        for t, v in ordered:
-            single = v if prev is None else v - prev
-            if t not in result:
-                result[t] = single
-            prev = v
-    return [QV(t, result[t]) for t in sorted(result)]
+    """Subtract only adjacent cumulative prefixes sharing a fiscal-year start."""
+    explicit = defaultdict(set)
+    prefixes = defaultdict(dict)
+    derived = defaultdict(set)
+    for row in quarter:
+        if row.value is not None:
+            explicit[row.event_time].add(row)
+            # A discrete quarter is a candidate 3-month prefix only under its
+            # own start date; a Q2 starting in April cannot seed a FY in January.
+            if row.period_start is not None:
+                prefixes[row.period_start][row.event_time] = row
+    for row in [*ytd, *annual]:
+        if row.value is not None and row.period_start is not None:
+            prefixes[row.period_start][row.event_time] = row
+    for rows in prefixes.values():
+        ordered = sorted(rows.values(), key=lambda row: row.event_time)
+        for prior, current in zip(ordered, ordered[1:]):
+            if 80 <= (current.event_time - prior.event_time).days <= 105:
+                start = prior.event_time + timedelta(days=1)
+                derived[current.event_time].add(QV(current.event_time, current.value - prior.value, start))
+
+    result = []
+    for end in sorted(explicit.keys() | derived.keys()):
+        candidates = explicit.get(end) or derived[end]
+        if len(candidates) == 1:
+            result.append(next(iter(candidates)))
+    return result
 
 
 def _admissible(concept_vers, variant, asof):
@@ -202,7 +201,7 @@ def _admissible(concept_vers, variant, asof):
     for ptype, lst in concept_vers.items():
         for ver in lst:
             if _available(variant, ver, asof):
-                recs.append((ptype, QV(ver["period_end"], _value(variant, ver))))
+                recs.append((ptype, QV(ver["period_end"], _value(variant, ver), ver["period_start"])))
     return recs
 
 
@@ -233,6 +232,8 @@ def _ttm(qv, lag=0):
         return None
     for a, b in zip(w, w[1:]):
         if not (80 <= (b.event_time - a.event_time).days <= 105):
+            return None
+        if b.period_start is not None and b.period_start != a.event_time + timedelta(days=1):
             return None
     return float(sum(vals))
 

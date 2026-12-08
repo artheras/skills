@@ -102,8 +102,11 @@ variant and the paired differences A–B, B–C, C–D, A–D.
 ## 4. Factor construction (per formation date, per variant)
 
 - Income-statement flows (revenue, net income, operating cash flow): reconstruct
-  continuous single quarters via cumulative differencing (Q4 = annual − 9-month
-  YTD), then form TTM as the sum of the last four *contiguous* quarters. Refuse to
+  single quarters via cumulative differencing (Q4 = annual − 9-month YTD).
+  Subtract only adjacent cumulative periods sharing the same fiscal start,
+  including non-calendar fiscal years; explicitly reported quarters win. Do not
+  turn a standalone 6-, 9-, or 12-month total into a quarter. Form TTM from the
+  last four *contiguous*, nonoverlapping quarters. Refuse to
   bridge gaps — report missing rather than fabricate a TTM across a hole.
 - Balance-sheet instants (assets, shares, equity): take the most recent
   admissible value.
