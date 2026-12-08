@@ -166,7 +166,7 @@
     },
     "quant-research-skills:point-in-time-research": {
       "path": "skills/point-in-time-research",
-      "sha256": "e4336d28717506bbe16d8048df7e1e375851684030dfafd3130432e5724a15e8",
+      "sha256": "8bc1e817ea894c1c4cdddb9f5a36b508bc2043f992f95add65b6f307b994e9a5",
       "version": "0.11.0"
     },
     "quant-research-skills:portfolio-optimization": {

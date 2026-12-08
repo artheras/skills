@@ -85,7 +85,7 @@ def build_versions(facts: pd.DataFrame, sessions=None, *, strict=False, timezone
     schedule = session_schedule(sessions, timezone)
     if strict and schedule is None:
         raise ValueError("Strict PIT requires an exchange session schedule")
-    facts = facts.copy()
+    facts = facts.dropna(subset=["symbol", "concept", "period_end", "filing_date", "value"]).copy()
     public_times = []
     for row in facts.to_dict("records"):
         accepted = row.get("accepted_at")
@@ -99,13 +99,19 @@ def build_versions(facts: pd.DataFrame, sessions=None, *, strict=False, timezone
                 raise ValueError("accepted_at must include an explicit timezone")
         public_times.append(public.tz_convert("UTC"))
     facts["_public_time"] = public_times
-    facts = facts.dropna(subset=["symbol", "concept", "period_end", "filing_date", "value"])
-    for (sym, concept, pend), g in facts.groupby(["symbol", "concept", "period_end"], sort=False):
+    # A quarter and its fiscal year may have the same end date and concept.
+    # Only facts with the same start AND end are alternate filed versions.
+    facts["_period_end"] = facts["period_end"].map(lambda value: pd.Timestamp(value).date())
+    if "period_start" in facts:
+        facts["_period_start"] = facts["period_start"].map(
+            lambda value: None if pd.isna(value) or not str(value).strip() else pd.Timestamp(value).date()
+        )
+    else:
+        facts["_period_start"] = None
+    keys = ["symbol", "concept", "_period_end", "_period_start"]
+    for (sym, concept, pend_d, pstart), g in facts.groupby(keys, sort=False, dropna=False):
         g = g.sort_values("_public_time", kind="stable")
-        pstart = g["period_start"].iloc[0] if "period_start" in g else None
-        pstart = (None if pstart is None or (not isinstance(pstart, str) and pd.isna(pstart))
-                  or str(pstart).strip() == "" else pd.Timestamp(pstart).date())
-        pend_d = pd.Timestamp(pend).date()
+        pstart = None if pd.isna(pstart) else pstart
         public = g["_public_time"].iloc[0]
         filing = public.tz_convert(timezone).date()
         if schedule is not None:

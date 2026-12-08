@@ -217,3 +217,21 @@ def test_timezone_aware_close_cannot_be_mislabeled_after_the_actual_close():
                           index=pd.to_datetime(['2026-12-24T20:00:00Z', '2026-12-28T21:00:00Z']))
     with pytest.raises(ValueError, match='scheduled close'):
         m.run(pd.DataFrame([_fact()]), prices, sessions=_schedule(), strict=True)
+
+
+def test_annual_fact_is_not_a_revision_of_quarter_with_same_end_date():
+    quarter = {
+        **_fact("2026-12-24T09:00:00-05:00"), "concept": m.REVENUE,
+        "period_start": "2026-07-01", "value": 25,
+    }
+    annual = {
+        **quarter, "period_start": "2025-10-01", "value": 100,
+        "accepted_at": "2026-12-24T12:00:00-05:00",
+    }
+
+    # Both facts have the same date and concept, but cover different periods.
+    versions = m.build_versions(pd.DataFrame([annual, quarter]), _schedule(), strict=True)
+    periods = versions["S"][m.REVENUE]
+    assert periods["quarter"][0]["original"] == periods["quarter"][0]["latest"] == 25
+    assert periods["annual"][0]["original"] == periods["annual"][0]["latest"] == 100
+    assert m._single_quarters(periods, "A", pd.Timestamp("2026-12-25").date())[0].value == 25
