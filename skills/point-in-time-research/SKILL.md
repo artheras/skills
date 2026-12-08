@@ -116,6 +116,11 @@ even for pre-open releases. Price labels must represent actual formation closes;
 never use month-end facts for an earlier price. Without strict inputs the output
 is `SIMPLIFIED_NOT_STRICT_PIT`, not verified acceptance-time alignment. The helper
 still uses frozen original values, not a complete bitemporal revision database.
+For flow facts, provide the actual fiscal `period_start` and `period_end`.
+Exact quarters take precedence; cumulative facts are differenced only against
+the immediately preceding cumulative period with the same fiscal start.
+Missing or overlapping quarters leave trailing-twelve-month factors unavailable,
+even when an annual or year-to-date figure is present.
 Resolve script paths from the loaded skill directory, not the project directory.
 
 ## The validation gauntlet
