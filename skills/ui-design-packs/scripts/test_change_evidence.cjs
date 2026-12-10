@@ -27,3 +27,12 @@ test("retry is scoped and recorded evidence is required before handoff", () => {
   assert.deepEqual(last.evidence.checks.map(outcome), ["passed", "not_run"]);
   assert.equal(last.stage, "handoff");
 });
+
+test("validate reports bad fields without accepting unsupported status claims", () => {
+  const { validate } = globalThis.AriaChangeEvidence;
+  const model = snapshot("reviewable").evidence;
+  assert.deepEqual(validate(model), []);
+  assert.deepEqual(validate({ state: "ready", revision: "r2", changes: [null], checks: [] }), ["changes.0.title"]);
+  assert.deepEqual(validate({ ...model, checks: [{ title: "Unfounded", status: "passed" }] }), ["checks.0.source"]);
+  assert.deepEqual(validate({ ...model, revision: "" }), ["revision"]);
+});

@@ -10,6 +10,27 @@
     if ((check?.status === "passed" || check?.status === "failed") && hasText(check.source)) return check.status;
     return "unavailable";
   }
+  function validate(model) {
+    if (model?.state === "unavailable") return [];
+    if (model?.state !== "ready") return ["state"];
+    const errors = [];
+    if (!hasText(model.revision)) errors.push("revision");
+    if (!Array.isArray(model.changes)) errors.push("changes");
+    else model.changes.forEach((change, index) => {
+      if (!hasText(change?.title)) errors.push("changes." + index + ".title");
+      for (const key of ["before", "after"]) {
+        if (change?.[key] !== undefined && typeof change[key] !== "string") errors.push("changes." + index + "." + key);
+      }
+    });
+    if (!Array.isArray(model.checks)) errors.push("checks");
+    else model.checks.forEach((check, index) => {
+      if (!hasText(check?.title)) errors.push("checks." + index + ".title");
+      if (!labels.has(check?.status)) errors.push("checks." + index + ".status");
+      if (check?.detail !== undefined && typeof check.detail !== "string") errors.push("checks." + index + ".detail");
+      if ((check?.status === "passed" || check?.status === "failed") && !hasText(check.source)) errors.push("checks." + index + ".source");
+    });
+    return errors;
+  }
   function render(root, model) {
     const doc = root.ownerDocument;
     const el = (tag, text, cls) => {
@@ -22,7 +43,7 @@
     const title = el("h2", "Change & evidence");
     title.tabIndex = -1;
     panel.append(title);
-    if (model?.state !== "ready") {
+    if (model?.state !== "ready" || validate(model).some(key => !/^checks[.][0-9]+[.]source$/.test(key))) {
       panel.append(el("p", "Evidence unavailable. No previous details are shown."));
       root.replaceChildren(panel);
       return title;
@@ -64,5 +85,5 @@
     root.replaceChildren(panel);
     return title;
   }
-  globalThis.AriaChangeEvidence = Object.freeze({ outcome, render });
+  globalThis.AriaChangeEvidence = Object.freeze({ outcome, validate, render });
 })();

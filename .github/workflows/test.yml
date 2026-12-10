@@ -737,4 +737,5 @@ jobs:
           node --check ../assets/task-progress/progress.js
           node --check ../assets/task-progress/preview.js
           node --check ../assets/change-evidence/preview.js
+          node --check ../assets/review-workspace/workspace.js
           node --test test_progress_fixture.cjs test_change_evidence.cjs

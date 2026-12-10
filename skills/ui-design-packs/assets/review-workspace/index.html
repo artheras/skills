@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review workspace | Aria Design Packs</title>
+<link rel="stylesheet" href="../task-progress/progress.css">
+<link rel="stylesheet" href="../change-evidence/evidence.css">
+<link rel="stylesheet" href="../decision-review/review.css">
+<link rel="stylesheet" href="workspace.css">
+</head><body>
+<a class="skip" href="#main">Skip to review</a>
+<div class="app">
+  <aside class="rail">
+    <div class="identity"><span class="mark" aria-hidden="true">A</span><div><strong>Aria</strong><span>Review workspace</span></div></div>
+    <p class="rail-label">Sample project</p>
+    <p class="project-name">Workspace settings</p>
+    <nav aria-label="Review sections">
+      <a href="#main">Overview</a>
+      <a href="#evidence">Change &amp; evidence</a>
+      <a href="#progress">Task progress</a>
+      <a href="#handoff">Handoff</a>
+    </nav>
+    <a class="library" href="../index.html">Design library</a>
+  </aside>
+  <main id="main">
+    <header>
+      <div class="meta"><span>WORKSPACE SETTINGS / REVIEW 04</span><span class="sample">Offline sample</span></div>
+      <h1>Clarify the draft action</h1>
+      <p>Make it clear that the next click opens a review, not a submission.</p>
+      <div class="toolbar">
+        <p id="status" role="status"></p>
+        <div class="actions"><button id="reset" type="button">Reset to failed sample</button><button id="next" class="primary" type="button" hidden></button></div>
+      </div>
+    </header>
+    <div class="workspace">
+      <section id="evidence" aria-label="Change and evidence"></section>
+      <div class="support">
+        <section id="progress" aria-label="Task progress"></section>
+        <section id="handoff" aria-label="Handoff"></section>
+      </div>
+    </div>
+    <footer>Review changes locally. This example never sends or submits anything.</footer>
+    <noscript><p>Enable JavaScript to open the offline workspace preview.</p></noscript>
+  </main>
+</div>
+<script src="../task-progress/progress.js" defer></script>
+<script src="../change-evidence/evidence.js" defer></script>
+<script src="../change-evidence/fixture.js" defer></script>
+<script src="../decision-review/review.js" defer></script>
+<script src="workspace.js" defer></script>
+</body></html>
