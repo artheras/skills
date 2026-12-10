@@ -1,0 +1,23 @@
+/* Override these local variables to inherit the host product's tokens. */
+.aria-decision {
+  --review-paper: #fffefa;
+  --review-ink: #20293a;
+  --review-line: #dedbd3;
+  --review-muted: #4f5c69;
+  --review-focus: #274e80;
+  padding: clamp(1rem, 4vw, 1.75rem);
+  background: var(--review-paper);
+  color: var(--review-ink);
+  border: 1px solid var(--review-line);
+  border-radius: .75rem;
+  overflow-wrap: anywhere;
+}
+.aria-decision h2 { margin: 0; line-height: 1.15; font-size: clamp(1.35rem, 5vw, 2rem); letter-spacing: -.025em; }
+.aria-decision-state { margin: .6rem 0 1rem; color: var(--review-muted); }
+.aria-decision dl { margin: 0; }
+.aria-decision-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: .3rem 1rem; border-top: 1px solid var(--review-line); padding: .85rem 0; }
+.aria-decision dt { color: var(--review-muted); }
+.aria-decision dd { margin: 0; font-weight: 650; }
+.aria-decision button { font: inherit; color: var(--review-focus); background: transparent; border: 0; padding: .65rem .1rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.aria-decision :focus-visible { outline: 2px solid var(--review-focus); outline-offset: 3px; }
+@media (max-width: 36rem) { .aria-decision-row { grid-template-columns: 1fr; } }
