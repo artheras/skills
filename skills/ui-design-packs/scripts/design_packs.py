@@ -32,24 +32,33 @@ def references(surface=None):
 
 
 
+def component_catalog(component_id=None):
+    data = json.loads((ASSETS / "components.json").read_text(encoding="utf-8"))
+    if data.get("schema_version") != "aria.ui-components.v1":
+        raise ValueError("Unsupported component catalog")
+    components = []
+    for entry in data["components"]:
+        if component_id not in (None, entry["id"]):
+            continue
+        files = {}
+        for key, path in entry["assets"].items():
+            resource = (ASSETS / path).resolve()
+            if not resource.is_relative_to(ASSETS.resolve()) or not resource.is_file():
+                raise ValueError(f"Incomplete component: {entry['id']} ({key})")
+            files[key] = str(resource)
+        components.append({**entry, "assets": files})
+    if component_id is not None and len(components) != 1:
+        raise ValueError(f"Unknown component: {component_id}. Run components for available IDs.")
+    return {**data, "components": components}
+
+
 def reference_entry(item):
     entry = {**item, "preview_fragment": f"#{item['id']}"}
     if item["id"] == "review-before-commit":
-        folder = ASSETS / "decision-review"
-        files = {
-            "preview_html": folder / "index.html",
-            "component": folder / "review.js",
-            "stylesheet": folder / "review.css",
-            "integration_guide": folder / "integration.md",
-        }
-        if not all(path.is_file() for path in (*files.values(), folder / "preview.js")):
-            raise ValueError("Incomplete decision review component")
-        entry["implementation"] = {
-            "target": "web",
-            "license": "Apache-2.0",
-            "assets": {key: str(path) for key, path in files.items()},
-        }
+        component = component_catalog("decision-review")["components"][0]
+        entry["implementation"] = {key: component[key] for key in ("target", "license", "assets")}
     return entry
+
 
 def catalog():
     data = json.loads((ASSETS / "packs.json").read_text(encoding="utf-8"))
@@ -93,12 +102,14 @@ def main(argv=None):
     list_command.add_argument("--target", choices=TARGETS)
     reference_search = commands.add_parser("references")
     reference_search.add_argument("--surface", choices=SURFACES)
+    component_search = commands.add_parser("components")
+    component_search.add_argument("--id")
     select = commands.add_parser("resolve")
     select.add_argument("id")
     select.add_argument("--target", required=True, choices=TARGETS)
     args = parser.parse_args(argv)
     if bool(args.command) == args.demo:
-        parser.error("Choose list, references, resolve, or --demo")
+        parser.error("Choose list, references, components, resolve, or --demo")
     try:
         data = catalog()
         packs = data["packs"]
@@ -114,6 +125,8 @@ def main(argv=None):
             }
         elif args.command == "references":
             result = references(args.surface)
+        elif args.command == "components":
+            result = component_catalog(args.id)
         else:
             result = {
                 "schema_version": data["schema_version"],

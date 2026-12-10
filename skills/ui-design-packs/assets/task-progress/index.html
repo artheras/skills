@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task Progress | Aria Design Packs</title>
+<link rel="stylesheet" href="progress.css">
+<style>
+ *{box-sizing:border-box}
+ body{max-width:52rem;margin:auto;padding:clamp(1rem,5vw,3.75rem);background:#f3f0ea;color:#20293a;font:1rem/1.55 system-ui,sans-serif}
+ h1{font:500 clamp(2.6rem,8vw,5rem)/.99 Georgia,serif;letter-spacing:-.055em;margin:.55rem 0 1rem}
+ .kicker{font:700 .72rem/1.35 ui-monospace,monospace;letter-spacing:.08em;color:#4a596b;text-transform:uppercase}
+ a{color:#274e80;text-underline-offset:.24em}
+ header{margin:1.4rem 0}
+ header p{max-width:48ch}
+ nav,.controls{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem}
+ .controls{margin:1.1rem 0}
+ button{font:inherit;padding:.55rem .75rem;color:#274e80;background:#fffefa;border:1px solid #aeb8c3;border-radius:.35rem;cursor:pointer}
+ button[aria-pressed=true]{background:#dce7f2}
+ :is(a,button):focus-visible{outline:2px solid #274e80;outline-offset:3px}
+ [hidden]{display:none!important}
+ #announcement{min-height:1.5rem;color:#43536a}
+</style></head><body>
+<nav aria-label="Design materials"><a href="../index.html">Design library</a><a href="../decision-review/index.html">Decision Review</a></nav>
+<header><p class="kicker">Aria design packs / Workflow component</p><h1>Task progress</h1><p>Retry one failed step without re-running the rest. A result is not marked verified until a separate check succeeds.</p></header>
+<main>
+<p class="kicker">Synthetic example · no real task runs</p>
+<div class="controls"><button id="switch" type="button" aria-pressed="false">Reading layout</button><button id="reset" type="button">Reset sample</button></div>
+<div id="steps"></div>
+<div class="controls"><button id="advance" type="button" hidden></button></div>
+<p id="announcement" role="status"></p>
+<noscript><p>Enable JavaScript to try the offline example.</p></noscript>
+</main>
+<script src="progress.js" defer></script><script src="fixture.js" defer></script><script src="preview.js" defer></script>
+</body></html>
