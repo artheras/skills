@@ -26,3 +26,13 @@
 .pack-workbench summary { cursor: pointer; padding: .45rem 0; font-weight: 650; }
 .pack-workbench details p { color: var(--ink); }
 .pack-workbench :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 36rem) {
+  .pack-workbench .overview { gap: .45rem; }
+  .pack-workbench .overview p { flex-basis: 4.9rem; padding: .4rem .5rem; font-size: .8rem; }
+  .pack-workbench table { table-layout: fixed; font-size: .82rem; }
+  .pack-workbench :is(th, td) { padding: .5rem .26rem; overflow-wrap: anywhere; }
+  .pack-workbench thead th { font-size: .72rem; }
+  .pack-workbench thead th:first-child { width: 30%; }
+  .pack-workbench thead th:last-child { width: 25%; }
+  .pack-workbench .status { font-size: .72rem; padding: .12rem .24rem; }
+}
