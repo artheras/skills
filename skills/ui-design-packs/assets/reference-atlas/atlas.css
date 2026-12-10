@@ -1,0 +1,38 @@
+:root {
+  color: #17273c; background: #f3f0ea; font-family: system-ui, sans-serif;
+  line-height: 1.55; color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.shell { max-width: 66rem; padding: 0 clamp(1rem, 4vw, 3.5rem); margin: auto; }
+.top { border-bottom: 1px solid #d9d6cd; padding-block: 1.2rem; }
+.top .shell { display:flex; gap: .5rem 2rem; align-items: baseline; flex-wrap: wrap; justify-content: space-between; }
+a { color: #164c75; text-underline-offset: .2em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid #1c638a; outline-offset: 4px; }
+.label { color: #40566a; font: 700 .72rem/1.35 ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; }
+.hero { padding-block: clamp(2rem, 6vw, 5rem) 2.25rem; }
+.hero h1 { font: 500 clamp(2.7rem, 9vw, 6rem)/.99 Georgia, serif; letter-spacing: -.065em; margin: .55rem 0 1rem; max-width: 12ch; }
+.hero p { max-width: 45ch; margin: 0; }
+nav { display: flex; flex-wrap: wrap; gap: .6rem 1.25rem; }
+article { border-top: 1px solid #d9d6cd; padding-block: 2rem 2.5rem; scroll-margin-top: 1rem; }
+article h2 { font: 500 clamp(1.6rem, 4vw, 2.65rem)/1.13 Georgia, serif; margin: .3rem 0 .75rem; }
+article p { max-width: 70ch; }
+.compare { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; margin-block: 1.15rem; }
+figure { min-width: 0; margin: 0; border: 1px solid #d9d6cd; background: #fcfaf6; border-radius: .7rem; }
+figure.good { background: #ebf0f4; border-color: #b9c7d3; }
+figcaption { padding: .75rem 1rem; border-bottom: 1px solid #d9d6cd; }
+figure .mock { padding: 1rem; min-height: 9rem; overflow-wrap: anywhere; }
+.mock strong { display: block; line-height: 1.3; }
+.mock .muted { font-size: .8rem; color: #40566a; }
+.mock code, .mock .demo-action { display: block; width: fit-content; padding: .32rem .5rem; margin-top: .45rem; border-radius: .25rem; background: #dbe3eb; }
+.mock .demo-action { background: #1d364e; color: white; font-weight: 650; font-size: .83rem; }
+.mock .row { display: flex; align-items: start; justify-content: space-between; gap: .65rem; }
+.mock .stack > * { display: block; margin-block: .25rem; }
+.mock .pushy { font-weight: 750; text-transform: uppercase; }
+.mock dl { margin: .3rem 0; }
+.mock dt { font-size: .77rem; color: #40566a; }
+.mock dd { margin: 0; font-weight: 650; }
+details { max-width: 70ch; }
+summary { cursor: pointer; width: fit-content; font-weight: 650; }
+footer { border-top: 1px solid #d9d6cd; padding-block: 1.4rem; }
+@media (max-width: 36rem) { .compare { grid-template-columns: 1fr; } }

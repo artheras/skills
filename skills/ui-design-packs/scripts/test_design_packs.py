@@ -35,7 +35,7 @@ def test_gallery_and_all_resources_work_offline(tmp_path):
     gallery = Path(catalog["gallery"])
     assert set(References(gallery).targets) == {
         p["id"] + "/index.html" for p in catalog["packs"]
-    }
+    } | {"reference-atlas/index.html"}
     for item in catalog["packs"]:
         selected = run("resolve", item["id"], "--target", item["target"], cwd=tmp_path)
         assert selected.returncode == 0, selected.stderr
@@ -88,3 +88,37 @@ def test_catalog_host_resolves_verified_assets():
     )
     assert result.returncode == 0, result.stderr
     assert len(json.loads(result.stdout)["resolved"]) == 3
+
+
+@pytest.mark.parametrize("surface", ["workspace", "website", "workflow", "native"])
+def test_reference_atlas_is_filterable_and_bundled(surface, tmp_path):
+    result = run("references", "--surface", surface, cwd=tmp_path)
+    assert result.returncode == 0, result.stderr
+    atlas = json.loads(result.stdout)
+    assert atlas["schema_version"] == "aria.design-reference-atlas.v1"
+    (pattern,) = atlas["patterns"]
+    assert pattern["surface"] == surface
+    preview = Path(atlas["preview_html"])
+    rendered = preview.read_text(encoding="utf-8")
+    assert pattern["source"]["url"] in References(preview).targets
+    assert f'id="{pattern["id"]}"' in rendered
+    assert pattern["preview_fragment"] == f'#{pattern["id"]}'
+    assert pattern["use_when"] and pattern["avoid_when"]
+    assert len(pattern["apply"]) == len(pattern["verify"]) == 2
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_reference_atlas_only_links_to_unbundled_sources():
+    atlas = json.loads(run("references").stdout)
+    preview = Path(atlas["preview_html"])
+    parser = References(preview)
+    observed = {url for url in parser.targets if url.startswith("https://")}
+    assert observed == {p["source"]["url"] for p in atlas["patterns"]}
+    assert len(observed) == 4
+    assert all(url in {"atlas.css", "../index.html"} or url.startswith("#")
+               for url in parser.targets if url not in observed)
+
+
+def test_reference_atlas_rejects_unknown_surfaces():
+    result = run("references", "--surface", "unknown")
+    assert result.returncode == 2 and not result.stdout
