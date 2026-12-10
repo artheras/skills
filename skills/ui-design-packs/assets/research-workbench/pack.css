@@ -67,8 +67,6 @@
 .pack-workbench .review-priority h2 { font-size: clamp(1.25rem, 3vw, 1.9rem); line-height: 1.2; letter-spacing: -.025em; padding: .25rem 0; }
 .pack-workbench .review-kicker { color: var(--muted); font-size: .72rem; font-weight: 720; letter-spacing: .085em; text-transform: uppercase; }
 .pack-workbench .review-priority .review-kicker { color: var(--difference-fg); }
-.pack-workbench .review-priority-values { color: var(--muted); font-size: .88rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.pack-workbench .review-priority-values strong { color: var(--ink); }
 .pack-workbench .review-priority-action { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .7rem; }
 .pack-workbench .review-delta { color: var(--difference-fg); font-weight: 750; font-variant-numeric: tabular-nums; }
 .pack-workbench .review-inspect { font: 680 .83rem/1.3 system-ui,sans-serif; color: var(--surface); background: var(--accent); border: 1px solid transparent; border-radius: .4rem; cursor: pointer; padding: .55rem .85rem; min-height: 44px; }
@@ -124,4 +122,17 @@
   .pack-workbench .review-brief { background: white; padding-inline: 0; }
   .pack-workbench .brief-note-title .status { color: #151515; background: none; border: 1px solid #666; }
   .pack-workbench .brief-lead, .pack-workbench .brief-notes li { break-inside: avoid; }
+}
+
+.pack-workbench .review-comparison { display: flex; flex-wrap: wrap; gap: .35rem 1.3rem; margin: .4rem 0 0; padding: 0; }
+.pack-workbench .review-comparison dt, .pack-workbench .review-source-reference dt { color: var(--muted); font-size: .72rem; font-weight: 600; }
+.pack-workbench .review-comparison dd { margin: .1rem 0 0; font-size: 1.1rem; font-weight: 730; line-height: 1.3; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.pack-workbench .review-source-reference { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin: .45rem 0; padding: .55rem .7rem; background: var(--canvas); border-inline-start: 2px solid var(--line); font: .83rem/1.4 system-ui, sans-serif; }
+.pack-workbench .review-source-reference dd { margin: .12rem 0 0; color: var(--ink); overflow-wrap: anywhere; }
+.pack-workbench .review-row-note .review-source-note { line-height: 1.55; }
+.pack-workbench .review-row-note a { padding-block: .4rem; text-underline-offset: .2em; }
+.pack-workbench .review-row-summary:hover { background: var(--canvas); }
+@media (max-width: 39rem) {
+  .pack-workbench .review-comparison { gap: .35rem .85rem; }
+  .pack-workbench .review-inspect { min-width: 100%; text-align: center; }
 }

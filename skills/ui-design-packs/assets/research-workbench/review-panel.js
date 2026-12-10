@@ -34,6 +34,28 @@
       if (classes) node.className = classes;
       return node;
     };
+    function addEvidence(container, row) {
+      if (row.sourceReference && typeof row.sourceReference === "object") {
+        const metadata = el("dl", undefined, "review-source-reference");
+        for (const [key, label] of [["label", "Source"], ["filedOn", "Filed"], ["location", "Location"]]) {
+          const value = row.sourceReference[key];
+          if (typeof value !== "string" || !value.trim()) continue;
+          const field = el("div");
+          field.append(el("dt", label), el("dd", value));
+          metadata.append(field);
+        }
+        if (metadata.childElementCount) container.append(metadata);
+      }
+      container.append(el("p", row.evidence || "No source note was supplied.", "review-source-note"));
+      const href = sourceLink(row.sourceUrl);
+      if (!href) return;
+      const anchor = el("a", "Open original source");
+      anchor.href = href;
+      anchor.target = "_blank";
+      anchor.rel = "noopener noreferrer";
+      container.append(anchor);
+    }
+
     const panel = el("section", undefined, "sheet review-panel");
     if (model.state !== "ready") {
       if (!Object.hasOwn(states, model.state)) throw new TypeError("Unknown review state");
@@ -86,16 +108,10 @@
         const heading = el("div", undefined, "brief-note-title");
         heading.append(el("h4", row.label), el("span", title, "status " + variant));
         item.append(heading, el("p", "Reported: " + (row.reported ?? "Not supplied")
-          + " · Source: " + (row.source ?? "Not supplied"), "brief-values"),
-          el("p", row.evidence || "No source note was supplied.", "brief-evidence"));
-        const href = sourceLink(row.sourceUrl);
-        if (href) {
-          const anchor = el("a", "Open original source");
-          anchor.href = href;
-          anchor.target = "_blank";
-          anchor.rel = "noopener noreferrer";
-          item.append(anchor);
-        }
+          + " · Source: " + (row.source ?? "Not supplied"), "brief-values"));
+        const evidence = el("div", undefined, "brief-evidence");
+        addEvidence(evidence, row);
+        item.append(evidence);
         notes.append(item);
       }
       brief.append(notes);
@@ -135,15 +151,8 @@
       const outcome = el("span", title, "status " + variant);
       summary.append(heading, values, outcome);
       const note = el("div", undefined, "review-row-note");
-      note.append(el("p", "Evidence", "review-kicker"), el("p", row.evidence || "No source note was supplied."));
-      const href = sourceLink(row.sourceUrl);
-      if (href) {
-        const anchor = el("a", "Open original source");
-        anchor.href = href;
-        anchor.target = "_blank";
-        anchor.rel = "noopener noreferrer";
-        note.append(anchor);
-      }
+      note.append(el("p", "Evidence", "review-kicker"));
+      addEvidence(note, row);
       disclosure.append(summary, note);
       const item = el("li");
       item.append(disclosure);
@@ -165,16 +174,16 @@
       el("p", groups[0].length === 1 ? "Priority difference" : "First difference to review", "review-kicker"),
       el("h2", row.label)
     );
-    const values = el("p", undefined, "review-priority-values");
-    values.append(
-      doc.createTextNode("Reported "), el("strong", row.reported ?? "Not supplied"),
-      doc.createTextNode(" · Source "), el("strong", row.source ?? "Not supplied")
-    );
+    const values = el("dl", undefined, "review-comparison");
+    const columns = [["Reported", row.reported ?? "Not supplied"], ["Source", row.source ?? "Not supplied"]];
+    if (typeof row.delta === "string" && row.delta.trim()) columns.push(["Difference", row.delta]);
+    for (const [label, value] of columns) {
+      const cell = el("div", undefined, label === "Difference" ? "review-delta" : undefined);
+      cell.append(el("dt", label), el("dd", value));
+      values.append(cell);
+    }
     focus.append(values);
     const actions = el("div", undefined, "review-priority-action");
-    if (typeof row.delta === "string" && row.delta.trim()) {
-      actions.append(el("p", row.delta, "review-delta"));
-    }
     const open = el("button", "Inspect evidence", "review-inspect");
     open.type = "button";
     open.addEventListener("click", () => {

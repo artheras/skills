@@ -20,6 +20,10 @@ the same data before choosing. Sample values are examples, not defaults.
   identical when comparing directions. Use one data fixture, including a
   confirmed discrepancy, a missing source and long labels. A missing source
   must never read as a discrepancy or an approved result.
+- Keep comparison labels visibly attached to each value. Distinguish
+  a source name or filing location from the analyst’s evidence note; leave
+  unknown metadata absent, and keep the original-source link visible when
+  one was supplied.
 - Decide what the first screen asks the user to do. Inspect evidence in a
   terminal; read it inline in a brief. If the design needs more decoration
   to tell the user what matters, fix hierarchy and reading order first.

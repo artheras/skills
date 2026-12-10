@@ -24,7 +24,9 @@ so pass a dedicated child rather than a container with other app controls.
   `label` (string), `status` (one of `matches`, `difference`,
   `not_verifiable`, `invalid_claim`), and optional display strings
   `reported`, `source`, `evidence`, `delta` (signed and unit-labelled),
-  and `sourceUrl` (absolute HTTPS). The first supplied difference is featured
+  and `sourceUrl` (absolute HTTPS). Optional `sourceReference` takes
+  display strings `label`, `filedOn` and `location`; never invent missing
+  fields. This is provenance supplied by the host, not independent verification. The first supplied difference is featured
   with a shortcut to its evidence; within each outcome, input order is kept.
   Convert values and units upstream; this component never calculates claims.
 - For `loading`, `empty`, `error`, `forbidden` or `approval-required`, pass
