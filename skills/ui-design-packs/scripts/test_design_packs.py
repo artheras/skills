@@ -115,10 +115,27 @@ def test_reference_atlas_only_links_to_unbundled_sources():
     observed = {url for url in parser.targets if url.startswith("https://")}
     assert observed == {p["source"]["url"] for p in atlas["patterns"]}
     assert len(observed) == 4
-    assert all(url in {"atlas.css", "../index.html"} or url.startswith("#")
+    assert all(url in {"atlas.css", "../index.html", "../decision-review/index.html"} or url.startswith("#")
                for url in parser.targets if url not in observed)
 
 
 def test_reference_atlas_rejects_unknown_surfaces():
     result = run("references", "--surface", "unknown")
     assert result.returncode == 2 and not result.stdout
+
+
+def test_workflow_reference_resolves_original_component(tmp_path):
+    atlas = json.loads(run("references", "--surface", "workflow", cwd=tmp_path).stdout)
+    (pattern,) = atlas["patterns"]
+    implementation = pattern["implementation"]
+    assert implementation["target"] == "web"
+    assert implementation["license"] == "Apache-2.0"
+    assets = {name: Path(path) for name, path in implementation["assets"].items()}
+    assert all(path.is_file() for path in assets.values())
+    index = assets["preview_html"]
+    assert set(References(index).targets) == {
+        "review.css", "review.js", "preview.js",
+        "../reference-atlas/index.html#review-before-commit",
+    }
+    assert all((index.parent / link.split("#")[0]).is_file()
+               for link in References(index).targets)

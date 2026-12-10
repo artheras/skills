@@ -24,12 +24,32 @@ def references(surface=None):
         **data,
         "preview_html": str(preview),
         "patterns": [
-            {**item, "preview_fragment": f"#{item['id']}"}
+            reference_entry(item)
             for item in data["patterns"]
             if surface in (None, item["surface"])
         ],
     }
 
+
+
+def reference_entry(item):
+    entry = {**item, "preview_fragment": f"#{item['id']}"}
+    if item["id"] == "review-before-commit":
+        folder = ASSETS / "decision-review"
+        files = {
+            "preview_html": folder / "index.html",
+            "component": folder / "review.js",
+            "stylesheet": folder / "review.css",
+            "integration_guide": folder / "integration.md",
+        }
+        if not all(path.is_file() for path in (*files.values(), folder / "preview.js")):
+            raise ValueError("Incomplete decision review component")
+        entry["implementation"] = {
+            "target": "web",
+            "license": "Apache-2.0",
+            "assets": {key: str(path) for key, path in files.items()},
+        }
+    return entry
 
 def catalog():
     data = json.loads((ASSETS / "packs.json").read_text(encoding="utf-8"))
