@@ -41,3 +41,11 @@ so pass a dedicated child rather than a container with other app controls.
 Example: call `AriaReviewPanel.render(document.querySelector("#my-review"),
 {state: "ready", rows: [{label: "Gross margin", reported: "47.00%",
 source: "46.21%", status: "difference", evidence: "Sample filing, p. 12"}]})`.
+
+
+## Presentation
+
+Pass `presentation: "terminal"` (default) for a working queue or
+`presentation: "brief"` for a reading and print view. Both use the same
+`rows`, source links and states. Choose based on the task, not the viewport or
+theme. The [art direction guide](art-direction.md) explains how to adapt and review each.

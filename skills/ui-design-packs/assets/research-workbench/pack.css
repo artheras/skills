@@ -102,3 +102,26 @@
   .pack-workbench .review-row-summary .status { grid-row: 1; grid-column: 2; }
   .pack-workbench .review-values { grid-row: 2; grid-column: 1 / -1; }
 }
+
+.pack-workbench:has(.review-brief) { max-width: 53rem; }
+.pack-workbench:has(.review-brief) .mast { border-top: 1px solid var(--line); padding-top: .65rem; }
+.pack-workbench:has(.review-brief) h1 { font: 500 clamp(2rem, 6vw, 3.65rem)/1.06 Georgia, serif; letter-spacing: -.045em; }
+.pack-workbench .review-brief { margin: 1.25rem 0 0; padding: clamp(1rem, 4vw, 2rem); background: var(--surface); border-block: 1px solid var(--line); overflow-wrap: anywhere; }
+.pack-workbench .brief-lead { padding-bottom: 1.25rem; margin-bottom: 1.2rem; border-bottom: 1px solid var(--line); }
+.pack-workbench .brief-lead h2 { font: 500 clamp(1.55rem, 4vw, 2.5rem)/1.16 Georgia, serif; padding: .3rem 0 .5rem; letter-spacing: -.032em; }
+.pack-workbench .brief-comparison, .pack-workbench .brief-values { font-variant-numeric: tabular-nums; }
+.pack-workbench .brief-summary { margin-top: .45rem; color: var(--muted); font-size: .82rem; }
+.pack-workbench .brief-notes { padding-inline-start: 1.25rem; margin-block: .5rem 0; }
+.pack-workbench .brief-notes li { border-bottom: 1px solid var(--line); padding: .75rem 0; }
+.pack-workbench .brief-notes li:last-child { border-bottom: 0; }
+.pack-workbench .brief-note-title { display: flex; flex-wrap: wrap; gap: .3rem .7rem; align-items: center; }
+.pack-workbench .brief-note-title h4 { margin: 0; font-size: .98rem; }
+.pack-workbench .brief-values { margin-top: .21rem; color: var(--muted); font-size: .82rem; }
+.pack-workbench .brief-evidence { margin-top: .27rem; max-width: 62ch; font: 1rem/1.6 Georgia, serif; }
+.pack-workbench .brief-notes a { display: inline-block; color: var(--accent); font-size: .82rem; margin-top: .3rem; }
+@media print {
+  .pack-workbench:has(.review-brief) { color-scheme: light; --ink: #151515; --muted: #343434; --line: #666; --accent: #111; background: white; margin: 0; padding: 0; max-width: none; }
+  .pack-workbench .review-brief { background: white; padding-inline: 0; }
+  .pack-workbench .brief-note-title .status { color: #151515; background: none; border: 1px solid #666; }
+  .pack-workbench .brief-lead, .pack-workbench .brief-notes li { break-inside: avoid; }
+}

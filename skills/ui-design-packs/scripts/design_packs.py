@@ -33,6 +33,7 @@ def resolve(packs, pack_id, target):
                 assets.update(
                     component=folder / "review-panel.js",
                     integration_guide=folder / "integration.md",
+                    art_direction=folder / "art-direction.md",
                 )
             if any(not path.is_file() for path in assets.values()):
                 raise ValueError(f"Incomplete bundled pack: {pack_id}")

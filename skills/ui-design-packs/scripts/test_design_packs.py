@@ -52,6 +52,8 @@ def test_gallery_and_all_resources_work_offline(tmp_path):
         if pack["id"] == "research-workbench":
             assert Path(pack["assets"]["component"]) == preview.with_name("review-panel.js")
             assert Path(pack["assets"]["integration_guide"]).is_file()
+            assert Path(pack["assets"]["art_direction"]).is_file()
+            assert [direction["id"] for direction in pack["directions"]] == ["terminal", "brief"]
             assert set(pack["states"]) == {
                 "ready", "loading", "empty", "error", "forbidden", "approval-required"
             }

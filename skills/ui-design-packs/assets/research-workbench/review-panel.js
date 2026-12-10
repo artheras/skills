@@ -53,6 +53,58 @@
     const groups = ["difference", "not_verifiable", "invalid_claim", "matches"].map(
       status => rows.filter(row => row.status === status)
     );
+    if (model.presentation === "brief") {
+      const brief = el("article", undefined, "review-brief");
+      const lead = el("header", undefined, "brief-lead");
+      const first = groups[0][0];
+      lead.append(
+        el("p", "01 / Key finding", "review-kicker"),
+        el("h2", first ? first.label : "No confirmed differences in this review"),
+      );
+      if (first) {
+        const comparison = el("p", undefined, "brief-comparison");
+        comparison.append(
+          doc.createTextNode("Reported "), el("strong", first.reported ?? "Not supplied"),
+          doc.createTextNode(" · Source "), el("strong", first.source ?? "Not supplied")
+        );
+        if (typeof first.delta === "string" && first.delta.trim()) {
+          comparison.append(doc.createTextNode(" · Difference "), el("strong", first.delta));
+        }
+        lead.append(comparison);
+      }
+      lead.append(el("p", [
+        rows.length + " reviewed",
+        groups[0].length + " with differences",
+        groups[1].length + " need evidence",
+        groups[2].length + " invalid"
+      ].join(" · "), "brief-summary"));
+      brief.append(lead, el("h3", "02 / Evidence and exceptions", "review-kicker"));
+      const notes = el("ol", undefined, "brief-notes");
+      for (const row of groups.flat()) {
+        const item = el("li");
+        const [title, variant] = outcomes[row.status];
+        const heading = el("div", undefined, "brief-note-title");
+        heading.append(el("h4", row.label), el("span", title, "status " + variant));
+        item.append(heading, el("p", "Reported: " + (row.reported ?? "Not supplied")
+          + " · Source: " + (row.source ?? "Not supplied"), "brief-values"),
+          el("p", row.evidence || "No source note was supplied.", "brief-evidence"));
+        const href = sourceLink(row.sourceUrl);
+        if (href) {
+          const anchor = el("a", "Open original source");
+          anchor.href = href;
+          anchor.target = "_blank";
+          anchor.rel = "noopener noreferrer";
+          item.append(anchor);
+        }
+        notes.append(item);
+      }
+      brief.append(notes);
+      root.replaceChildren(brief);
+      return;
+    }
+    if (model.presentation !== undefined && model.presentation !== "terminal") {
+      throw new TypeError("Unknown review presentation");
+    }
     const overview = el("section", undefined, "review-totals");
     overview.setAttribute("aria-label", "Review summary");
     for (const [total, label] of [

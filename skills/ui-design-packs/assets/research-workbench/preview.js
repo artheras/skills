@@ -1,4 +1,5 @@
 const selector = document.getElementById("state");
+const direction = document.getElementById("direction");
 const theme = document.getElementById("theme");
 const workbench = document.querySelector(".pack-workbench");
 const preview = document.getElementById("review-preview");
@@ -16,10 +17,11 @@ const sampleRows = [
 ];
 
 function showState() {
-  AriaReviewPanel.render(preview, {state: selector.value, rows: sampleRows});
-  statusMessage.textContent = "Preview: " + selector.selectedOptions[0].textContent;
+  AriaReviewPanel.render(preview, {state: selector.value, rows: sampleRows, presentation: direction.value});
+  statusMessage.textContent = "Preview: " + direction.selectedOptions[0].textContent + " · " + selector.selectedOptions[0].textContent;
 }
 
+direction.addEventListener("change", showState);
 selector.addEventListener("change", showState);
 theme.addEventListener("change", () => { workbench.dataset.theme = theme.value; });
 showState();
