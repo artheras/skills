@@ -16,6 +16,7 @@
         "component": "task-progress/progress.js",
         "stylesheet": "task-progress/progress.css",
         "integration_guide": "task-progress/integration.md",
+        "type_declarations": "contracts.d.ts",
         "fixture": "task-progress/fixture.js",
         "preview_logic": "task-progress/preview.js"
       }
@@ -34,6 +35,7 @@
         "component": "decision-review/review.js",
         "stylesheet": "decision-review/review.css",
         "integration_guide": "decision-review/integration.md",
+        "type_declarations": "contracts.d.ts",
         "preview_logic": "decision-review/preview.js"
       }
     },
@@ -60,6 +62,8 @@
         "component": "change-evidence/evidence.js",
         "stylesheet": "change-evidence/evidence.css",
         "integration_guide": "change-evidence/integration.md",
+        "type_declarations": "contracts.d.ts",
+        "workspace_preview": "review-workspace/index.html",
         "fixture": "change-evidence/fixture.js",
         "preview_logic": "change-evidence/preview.js"
       }

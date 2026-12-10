@@ -35,7 +35,7 @@ def test_gallery_and_all_resources_work_offline(tmp_path):
     gallery = Path(catalog["gallery"])
     assert set(References(gallery).targets) == {
         p["id"] + "/index.html" for p in catalog["packs"]
-    } | {"reference-atlas/index.html", "task-progress/index.html", "change-evidence/index.html"}
+    } | {"reference-atlas/index.html", "task-progress/index.html", "change-evidence/index.html", "review-workspace/index.html"}
     for item in catalog["packs"]:
         selected = run("resolve", item["id"], "--target", item["target"], cwd=tmp_path)
         assert selected.returncode == 0, selected.stderr
@@ -179,3 +179,15 @@ def test_change_evidence_assets_and_composed_preview(tmp_path):
     targets = References(preview).targets
     assert len(targets) == 9
     assert all((preview.parent / path).is_file() for path in targets)
+
+
+def test_review_workspace_and_type_declarations_are_bundled():
+    data = json.loads(run("components").stdout)
+    entries = {entry["id"]: entry for entry in data["components"]}
+    declarations = {Path(entry["assets"]["type_declarations"]) for entry in entries.values()}
+    assert len(declarations) == 1
+    (schema,) = declarations
+    assert "AriaEvidenceModel" in schema.read_text(encoding="utf-8")
+    workspace = Path(entries["change-evidence"]["assets"]["workspace_preview"])
+    assert all((workspace.parent / target.split("#")[0]).is_file()
+               for target in References(workspace).targets if not target.startswith("#"))
