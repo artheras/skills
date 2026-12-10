@@ -46,7 +46,7 @@ def catalog(tmp_path):
 
 def test_catalog_and_current_lock_agree_without_cloud_environment(monkeypatch):
     monkeypatch.delenv("ARIA_SKILLS_ROOT", raising=False)
-    assert Catalog().verify()["verified_skills"] == 38
+    assert Catalog().verify()["verified_skills"] == 39
     assert Catalog().verify()["cloud_required"] is False
     assert "profit-engine" in {item.name for item in Catalog().list()}
 
@@ -157,7 +157,7 @@ def test_symlink_resource_is_rejected(catalog, tmp_path):
 def test_environment_selects_explicit_catalog(monkeypatch, catalog):
     monkeypatch.setenv("ARIA_SKILLS_ROOT", str(catalog.root))
     assert len(Catalog().list()) == 2
-    assert Catalog(ROOT).verify()["verified_skills"] == 38
+    assert Catalog(ROOT).verify()["verified_skills"] == 39
 
 
 def test_cli_preserves_script_arguments_and_exit_status(catalog, tmp_path, capsys):

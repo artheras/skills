@@ -1,0 +1,29 @@
+{
+  "schema_version": "aria.ui-design-packs.v1",
+  "packs": [
+    {
+      "id": "research-workbench",
+      "version": "1.0.0",
+      "name": "Research Workbench",
+      "target": "web",
+      "description": "An institutional data review surface with explicit exceptions and expandable evidence.",
+      "components": ["review summary", "status-labelled table", "evidence disclosure"]
+    },
+    {
+      "id": "product-launch",
+      "version": "1.0.0",
+      "name": "Product Launch",
+      "target": "web",
+      "description": "An editorial landing page with one primary action and a focused feature story.",
+      "components": ["product hero", "primary action", "feature grid"]
+    },
+    {
+      "id": "editorial-report",
+      "version": "1.0.0",
+      "name": "Editorial Report",
+      "target": "html-report",
+      "description": "A print-ready HTML document with an executive finding, evidence notes, and numbered sections.",
+      "components": ["report masthead", "key finding", "source notes"]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+.pack-workbench {
+  --canvas: #f0f4f8; --surface: #fff; --ink: #122339; --muted: #495d73;
+  --line: #cbd7e3; --accent: #17477a; --radius: .8rem; --pad: clamp(1rem, 4vw, 3.5rem);
+  max-width: 70rem; margin: 1rem auto; padding: var(--pad); box-sizing: border-box;
+  background: var(--canvas); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif;
+}
+.pack-workbench .mast { border-top: 3px solid var(--accent); padding-top: 1rem; }
+.pack-workbench :is(h1, h2, p) { margin: 0; }
+.pack-workbench h1 { font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: -.055em; line-height: 1.1; }
+.pack-workbench h2 { font-size: 1.15rem; padding-bottom: .8rem; }
+.pack-workbench .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .1em; font-size: .75rem; font-weight: 750; margin-bottom: .65rem; }
+.pack-workbench .lede { color: var(--muted); margin-top: .65rem; }
+.pack-workbench .overview { display: flex; flex-wrap: wrap; gap: .9rem; margin: 1.65rem 0; }
+.pack-workbench .overview p { flex: 1 1 9rem; padding: .7rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--muted); }
+.pack-workbench .overview strong { display: block; color: var(--ink); font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.pack-workbench .sheet { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(.75rem, 3vw, 1.35rem); min-width: 0; }
+.pack-workbench .table-scroll { overflow-x: auto; }
+.pack-workbench table { width: 100%; border-collapse: collapse; text-align: left; }
+.pack-workbench :is(th, td) { border-bottom: 1px solid var(--line); padding: .65rem .5rem; }
+.pack-workbench thead { color: var(--muted); font-size: .85rem; }
+.pack-workbench :is(th, td):is(:nth-child(2), :nth-child(3)) { text-align: right; font-variant-numeric: tabular-nums; }
+.pack-workbench .status { display: inline-block; border-radius: .3rem; background: #e7eef7; color: #173f6b; padding: .15rem .4rem; font-size: .8rem; font-weight: 650; }
+.pack-workbench .exception { background: #f8e8df; color: #7f2e0d; }
+.pack-workbench .pending { background: #f5ecd5; color: #644600; }
+.pack-workbench details { margin-top: .8rem; color: var(--accent); }
+.pack-workbench summary { cursor: pointer; padding: .45rem 0; font-weight: 650; }
+.pack-workbench details p { color: var(--ink); }
+.pack-workbench :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

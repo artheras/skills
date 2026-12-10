@@ -59,6 +59,7 @@ jobs:
           cd "$RUNNER_TEMP"
           unset ARIA_SKILLS_ROOT
           "$RUNNER_TEMP/skills-runtime/bin/aria-skills" doctor
+          "$RUNNER_TEMP/skills-runtime/bin/aria-skills" run ui-design-packs design_packs.py -- --demo
           "$RUNNER_TEMP/skills-runtime/bin/aria-skills" run profit-engine profit_waterfall.py -- --demo
           "$RUNNER_TEMP/skills-runtime/bin/aria-skills" install profit-engine --dest "$RUNNER_TEMP/agent-skills"
 
@@ -708,3 +709,18 @@ jobs:
           python-version: "3.12"
       - name: Syntax check
         run: python -m py_compile supply_chain_mapper.py
+
+  ui-design-packs:
+    name: UI design pack catalog and resources
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: skills/ui-design-packs/scripts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install --quiet pytest
+      - run: python -W error::RuntimeWarning design_packs.py --demo
+      - run: pytest -q test_design_packs.py

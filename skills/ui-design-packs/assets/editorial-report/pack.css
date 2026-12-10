@@ -1,0 +1,21 @@
+.pack-report {
+  --paper: #fffefa; --ink: #1a2939; --muted: #485a6d; --line: #cbd4de;
+  --accent: #254e78; --highlight: #ebf1f7; --pad: clamp(1.1rem, 5vw, 4rem);
+  max-width: 46rem; margin: 1rem auto; box-sizing: border-box; padding: var(--pad);
+  border: 1px solid var(--line); background: var(--paper); color: var(--ink); font: 1rem/1.65 Georgia,serif;
+}
+.pack-report .mast { border-top: 3px solid var(--accent); border-bottom: 1px solid var(--line); padding: .7rem 0 1rem; }
+.pack-report .eyebrow { font: 750 .75rem/1.4 system-ui,sans-serif; color: var(--accent); letter-spacing: .12em; text-transform: uppercase; }
+.pack-report h1 { letter-spacing: -.04em; font-size: clamp(2.1rem, 6vw, 3.6rem); line-height: 1.06; margin: .15em 0; }
+.pack-report h2 { margin: 0; font: 720 1rem/1.4 system-ui,sans-serif; }
+.pack-report p { margin: .45em 0 0; }
+.pack-report .lede, .pack-report footer { color: var(--muted); font: .9rem/1.5 system-ui,sans-serif; }
+.pack-report section { margin: 1.5rem 0; }
+.pack-report .finding { background: var(--highlight); border-left: 3px solid var(--accent); padding: .8rem 1rem; }
+.pack-report .finding p { font-size: 1.2rem; }
+.pack-report footer { border-top: 1px solid var(--line); padding-top: .8rem; }
+@media print {
+  .pack-report { border: 0; max-width: none; padding: 0; margin: 0; background: white; }
+  .pack-report :is(.finding, footer) { break-inside: avoid; }
+  .pack-report :is(h1, h2) { break-after: avoid; }
+}
