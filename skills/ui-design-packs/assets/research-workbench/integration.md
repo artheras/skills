@@ -23,7 +23,9 @@ so pass a dedicated child rather than a container with other app controls.
 - `{state: "ready", rows: [...]}` requires at least one row. Each row uses
   `label` (string), `status` (one of `matches`, `difference`,
   `not_verifiable`, `invalid_claim`), and optional display strings
-  `reported`, `source`, `evidence`, and `sourceUrl` (absolute HTTPS).
+  `reported`, `source`, `evidence`, `delta` (signed and unit-labelled),
+  and `sourceUrl` (absolute HTTPS). The first supplied difference is featured
+  with a shortcut to its evidence; within each outcome, input order is kept.
   Convert values and units upstream; this component never calculates claims.
 - For `loading`, `empty`, `error`, `forbidden` or `approval-required`, pass
   only `state`. The panel removes prior review rows and source links. Drop

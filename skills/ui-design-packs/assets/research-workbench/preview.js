@@ -5,7 +5,7 @@ const preview = document.getElementById("review-preview");
 const statusMessage = document.getElementById("state-announcement");
 
 const sampleRows = [
-  {label: "Gross margin", reported: "47.00%", source: "46.21%", status: "difference",
+  {label: "Gross margin", reported: "47.00%", source: "46.21%", delta: "−0.79 pp", status: "difference",
     evidence: "Sample filing, p. 12. Difference: −0.79 percentage points."},
   {label: "Revenue", reported: "$390m", source: "$390m", status: "matches",
     evidence: "Sample filing, p. 12. Current period, in USD millions."},

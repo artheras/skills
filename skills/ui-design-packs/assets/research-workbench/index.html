@@ -2,8 +2,12 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Research Workbench | Aria Design Packs</title><link id="pack-style" rel="stylesheet" href="pack.css">
 <style>
-.preview-tools{display:flex;flex-wrap:wrap;gap:.75rem 1.15rem;align-items:center;max-width:70rem;margin:1rem auto;padding:0 1rem;font:14px system-ui,sans-serif}
-.preview-tools :is(button,select){font:inherit;padding:.4em .6em}
+body{margin:0;background:#e9edf2}
+body:has(.pack-workbench[data-theme="dark"]){background:#0d1521}
+.preview-tools{display:flex;flex-wrap:wrap;gap:.55rem .85rem;align-items:center;max-width:68rem;margin:.65rem auto;padding:.55rem 1rem;font:13px system-ui,sans-serif;color:#34465a}
+body:has(.pack-workbench[data-theme="dark"]) .preview-tools{color:#d2deeb}
+.preview-tools a{color:inherit;font-weight:650;text-underline-offset:3px}
+.preview-tools :is(button,select){font:inherit;padding:.42em .6em;border:1px solid #adbace;border-radius:.35rem;background:#f7f9fc;color:#18283b}
 .preview-tools label{display:flex;align-items:center;gap:.45em}
 .preview-tools :focus-visible{outline:2px solid #17477a;outline-offset:2px}
 .preview-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -24,7 +28,7 @@
 </nav>
 <p class="preview-announcement" id="state-announcement" role="status"></p>
 <main class="pack-workbench" data-theme="light">
-  <header class="mast"><p class="eyebrow">Research operations / UI preview</p><h1>Finance claim review</h1><p class="lede">Check each claim against the supplied source before sharing the report. This preview uses sample data.</p></header>
+  <header class="mast"><p class="eyebrow">RESEARCH DESK / SAMPLE REPORT</p><h1>Claim review</h1><p class="lede">Compare reported figures with their source.</p></header>
   <div id="review-preview"><noscript>This interactive preview requires JavaScript.</noscript></div>
 </main>
 </body></html>

@@ -50,44 +50,40 @@
       row => row && Object.hasOwn(outcomes, row.status) && typeof row.label === "string"
     )) throw new TypeError("Ready review requires rows with known claim statuses");
 
-    const overview = el("section", undefined, "overview");
+    const groups = ["difference", "not_verifiable", "invalid_claim", "matches"].map(
+      status => rows.filter(row => row.status === status)
+    );
+    const overview = el("section", undefined, "review-totals");
     overview.setAttribute("aria-label", "Review summary");
-    for (const [label, total] of [
-      ["Claims reviewed", rows.length],
-      ["Differences", rows.filter(row => row.status === "difference").length],
-      ["Need evidence", rows.filter(row => row.status === "not_verifiable").length],
+    for (const [total, label] of [
+      [rows.length, "reviewed"],
+      [groups[0].length, "with differences"],
+      [groups[1].length, "need evidence"],
     ]) {
-      const card = el("p", undefined);
-      card.append(el("strong", String(total)), doc.createTextNode(label));
-      overview.append(card);
+      const stat = el("p");
+      stat.append(el("strong", String(total)), doc.createTextNode(" " + label));
+      overview.append(stat);
     }
 
-    panel.append(el("h2", "Claims and evidence"));
-    const region = el("div", undefined, "table-scroll");
-    region.setAttribute("role", "region");
-    region.setAttribute("aria-label", "Review claims");
-    region.tabIndex = 0;
-    const table = el("table");
-    const head = table.createTHead().insertRow();
-    for (const heading of ["Claim", "Reported", "Source", "Status"]) {
-      const th = el("th", heading);
-      th.scope = "col";
-      head.append(th);
-    }
-    const tbody = table.createTBody();
-    const evidence = el("div", undefined, "review-evidence");
-    evidence.append(el("h3", "Source notes"));
-    for (const row of rows) {
-      const tr = tbody.insertRow();
-      const label = el("th", row.label);
-      label.scope = "row";
+    panel.append(el("h2", "Review queue"));
+    const queue = el("ul", undefined, "review-queue");
+    queue.setAttribute("role", "list");
+    let firstDifference;
+    for (const row of groups.flat()) {
       const [title, variant] = outcomes[row.status];
-      const outcome = el("td");
-      outcome.append(el("span", title, "status " + variant));
-      tr.append(label, el("td", row.reported ?? "Not supplied"), el("td", row.source ?? "Not supplied"), outcome);
-
-      const note = el("details");
-      note.append(el("summary", row.label), el("p", row.evidence || "No source note was supplied."));
+      const disclosure = el("details", undefined, "review-row");
+      const summary = el("summary", undefined, "review-row-summary");
+      const values = el("span", undefined, "review-values");
+      for (const [field, value] of [["Reported", row.reported], ["Source", row.source]]) {
+        const pair = el("span");
+        pair.append(el("span", field, "review-value-label"), el("span", value ?? "Not supplied", "review-value"));
+        values.append(pair);
+      }
+      const heading = el("span", row.label, "review-label");
+      const outcome = el("span", title, "status " + variant);
+      summary.append(heading, values, outcome);
+      const note = el("div", undefined, "review-row-note");
+      note.append(el("p", "Evidence", "review-kicker"), el("p", row.evidence || "No source note was supplied."));
       const href = sourceLink(row.sourceUrl);
       if (href) {
         const anchor = el("a", "Open original source");
@@ -96,11 +92,47 @@
         anchor.rel = "noopener noreferrer";
         note.append(anchor);
       }
-      evidence.append(note);
+      disclosure.append(summary, note);
+      const item = el("li");
+      item.append(disclosure);
+      queue.append(item);
+      if (!firstDifference && row.status === "difference") {
+        firstDifference = {row, disclosure, summary};
+      }
     }
-    region.append(table);
-    panel.append(region, evidence);
-    root.replaceChildren(overview, panel);
+    panel.append(queue);
+
+    if (!firstDifference) {
+      root.replaceChildren(overview, panel);
+      return;
+    }
+    const {row, disclosure, summary} = firstDifference;
+    const priority = el("section", undefined, "review-priority");
+    const focus = el("div", undefined, "review-priority-copy");
+    focus.append(
+      el("p", groups[0].length === 1 ? "Priority difference" : "First difference to review", "review-kicker"),
+      el("h2", row.label)
+    );
+    const values = el("p", undefined, "review-priority-values");
+    values.append(
+      doc.createTextNode("Reported "), el("strong", row.reported ?? "Not supplied"),
+      doc.createTextNode(" · Source "), el("strong", row.source ?? "Not supplied")
+    );
+    focus.append(values);
+    const actions = el("div", undefined, "review-priority-action");
+    if (typeof row.delta === "string" && row.delta.trim()) {
+      actions.append(el("p", row.delta, "review-delta"));
+    }
+    const open = el("button", "Inspect evidence", "review-inspect");
+    open.type = "button";
+    open.addEventListener("click", () => {
+      disclosure.open = true;
+      summary.focus();
+      summary.scrollIntoView({block: "nearest"});
+    });
+    actions.append(open);
+    priority.append(focus, actions);
+    root.replaceChildren(priority, overview, panel);
   }
 
   globalThis.AriaReviewPanel = Object.freeze({render});
