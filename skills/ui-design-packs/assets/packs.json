@@ -3,11 +3,12 @@
   "packs": [
     {
       "id": "research-workbench",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "name": "Research Workbench",
       "target": "web",
       "description": "An institutional data review surface with explicit exceptions and expandable evidence.",
-      "components": ["review summary", "status-labelled table", "evidence disclosure"]
+      "components": ["review summary", "status-labelled table", "evidence disclosure", "review state panel", "light and dark tokens"],
+      "states": ["ready", "loading", "empty", "error", "forbidden", "approval-required"]
     },
     {
       "id": "product-launch",

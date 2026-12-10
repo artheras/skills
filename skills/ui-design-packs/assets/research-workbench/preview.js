@@ -1,0 +1,25 @@
+const selector = document.getElementById("state");
+const theme = document.getElementById("theme");
+const workbench = document.querySelector(".pack-workbench");
+const preview = document.getElementById("review-preview");
+const statusMessage = document.getElementById("state-announcement");
+
+const sampleRows = [
+  {label: "Gross margin", reported: "47.00%", source: "46.21%", status: "difference",
+    evidence: "Sample filing, p. 12. Difference: −0.79 percentage points."},
+  {label: "Revenue", reported: "$390m", source: "$390m", status: "matches",
+    evidence: "Sample filing, p. 12. Current period, in USD millions."},
+  {label: "Operating cash flow", reported: "$74m", status: "not_verifiable",
+    evidence: "The supplied excerpt does not contain this line. No conclusion was reached."},
+  {label: "R&D expense", status: "invalid_claim",
+    evidence: "The sample claim omitted the reporting period and was not evaluated."},
+];
+
+function showState() {
+  AriaReviewPanel.render(preview, {state: selector.value, rows: sampleRows});
+  statusMessage.textContent = "Preview: " + selector.selectedOptions[0].textContent;
+}
+
+selector.addEventListener("change", showState);
+theme.addEventListener("change", () => { workbench.dataset.theme = theme.value; });
+showState();

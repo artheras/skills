@@ -49,6 +49,14 @@ def test_gallery_and_all_resources_work_offline(tmp_path):
         )
         for link in References(preview).targets:
             assert link.startswith("#") or (preview.parent / link).resolve().is_file()
+        if pack["id"] == "research-workbench":
+            assert Path(pack["assets"]["component"]) == preview.with_name("review-panel.js")
+            assert Path(pack["assets"]["integration_guide"]).is_file()
+            assert set(pack["states"]) == {
+                "ready", "loading", "empty", "error", "forbidden", "approval-required"
+            }
+        else:
+            assert "component" not in pack["assets"]
     assert list(tmp_path.iterdir()) == []
 
 

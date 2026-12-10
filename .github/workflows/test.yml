@@ -724,3 +724,7 @@ jobs:
       - run: pip install --quiet pytest
       - run: python -W error::RuntimeWarning design_packs.py --demo
       - run: pytest -q test_design_packs.py
+      - name: Check browser assets parse
+        run: |
+          node --check ../assets/research-workbench/review-panel.js
+          node --check ../assets/research-workbench/preview.js
