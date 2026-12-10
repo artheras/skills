@@ -1,0 +1,38 @@
+.aria-progress {
+  --progress-surface: #fffefa;
+  --progress-ink: #20293a;
+  --progress-muted: #4a596b;
+  --progress-line: #dedbd3;
+  --progress-focus: #274e80;
+  --progress-accent: #17436f;
+  --progress-negative: #822c30;
+  --progress-positive: #235445;
+  color: var(--progress-ink);
+  background: var(--progress-surface);
+  border: 1px solid var(--progress-line);
+  border-radius: .8rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  overflow-wrap: anywhere;
+}
+.aria-progress h2 { margin: 0 0 1rem; font-size: 1.4rem; }
+.aria-progress-list { padding: 0; margin: 0; list-style-type: decimal; list-style-position: inside; }
+.aria-progress-step { position:relative; display:grid; min-width:0; grid-template-columns:minmax(0,1fr) minmax(6.2rem,auto); gap:.3rem .85rem; align-items:start; padding:.9rem 0; border-top:1px solid var(--progress-line); }
+.aria-progress-body { min-width:0; }
+.aria-progress-step h3, .aria-progress-step p { margin:0; }
+.aria-progress-step h3 { font-size:1rem; line-height:1.4; }
+.aria-progress-step .aria-progress-detail { margin-top:.3rem; color:var(--progress-muted); font-size:.9rem; }
+.aria-progress-label { justify-self:start; padding:.17rem .45rem; border:1px solid var(--progress-line); border-radius:.35rem; font-size:.78rem; font-weight:650; color:var(--progress-muted); }
+.aria-progress-step[data-status=running] .aria-progress-label { color:var(--progress-accent); }
+.aria-progress-step[data-status=failed] .aria-progress-label { color:var(--progress-negative); }
+.aria-progress-step[data-status=verified] .aria-progress-label { color:var(--progress-positive); }
+.aria-progress-retry { grid-column:1/-1; justify-self:start; padding:.4rem .6rem; font:inherit; font-weight:650; background:transparent; border:1px solid currentColor; border-radius:.3rem; color:var(--progress-accent); cursor:pointer; }
+.aria-progress-retry:disabled { opacity:.65; cursor:default; }
+.aria-progress :focus-visible { outline:2px solid var(--progress-focus); outline-offset:3px; }
+.aria-progress[data-variant=brief] { border-radius:0; border-inline:0; }
+.aria-progress[data-variant=brief] h2 { font:500 2.1rem/1 Georgia,serif; }
+.aria-progress[data-variant=brief] .aria-progress-step { display:grid; grid-template-columns:minmax(0,1fr); padding:1.1rem 0; gap:.6rem; }
+.aria-progress[data-variant=brief] .aria-progress-label { grid-row:1; }
+@media(max-width:34rem) {
+  .aria-progress-step { grid-template-columns:minmax(0,1fr); }
+  .aria-progress-label { grid-row:1; }
+}

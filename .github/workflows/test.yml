@@ -62,6 +62,7 @@ jobs:
           "$RUNNER_TEMP/skills-runtime/bin/aria-skills" run ui-design-packs design_packs.py -- --demo
           "$RUNNER_TEMP/skills-runtime/bin/aria-skills" run ui-design-packs design_packs.py -- references --surface website
           "$RUNNER_TEMP/skills-runtime/bin/aria-skills" run ui-design-packs design_packs.py -- references --surface workflow
+          "$RUNNER_TEMP/skills-runtime/bin/aria-skills" run ui-design-packs design_packs.py -- components --id task-progress
           "$RUNNER_TEMP/skills-runtime/bin/aria-skills" run profit-engine profit_waterfall.py -- --demo
           "$RUNNER_TEMP/skills-runtime/bin/aria-skills" install profit-engine --dest "$RUNNER_TEMP/agent-skills"
 
@@ -732,3 +733,6 @@ jobs:
           node --check ../assets/research-workbench/preview.js
           node --check ../assets/decision-review/review.js
           node --check ../assets/decision-review/preview.js
+          node --check ../assets/task-progress/progress.js
+          node --check ../assets/task-progress/preview.js
+          node --test test_progress_fixture.cjs

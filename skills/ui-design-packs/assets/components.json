@@ -1,0 +1,41 @@
+{
+  "schema_version": "aria.ui-components.v1",
+  "components": [
+    {
+      "id": "task-progress",
+      "version": "1.0.0",
+      "target": "web",
+      "license": "Apache-2.0",
+      "dependencies": [],
+      "use_when": "A workflow has distinct execution and verification states and can retry individual steps.",
+      "avoid_when": "The host can only restart the entire workflow or cannot identify which step failed.",
+      "states": ["queued", "running", "failed", "unverified", "verified", "unknown"],
+      "variants": ["compact", "brief"],
+      "assets": {
+        "preview_html": "task-progress/index.html",
+        "component": "task-progress/progress.js",
+        "stylesheet": "task-progress/progress.css",
+        "integration_guide": "task-progress/integration.md",
+        "fixture": "task-progress/fixture.js",
+        "preview_logic": "task-progress/preview.js"
+      }
+    },
+    {
+      "id": "decision-review",
+      "version": "1.0.0",
+      "target": "web",
+      "license": "Apache-2.0",
+      "dependencies": [],
+      "use_when": "A consequential action benefits from reviewing what will happen and where.",
+      "avoid_when": "The action is a reversible inline edit or ordinary navigation.",
+      "states": ["draft", "stale", "unavailable"],
+      "assets": {
+        "preview_html": "decision-review/index.html",
+        "component": "decision-review/review.js",
+        "stylesheet": "decision-review/review.css",
+        "integration_guide": "decision-review/integration.md",
+        "preview_logic": "decision-review/preview.js"
+      }
+    }
+  ]
+}
