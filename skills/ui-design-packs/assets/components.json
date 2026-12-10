@@ -36,6 +36,33 @@
         "integration_guide": "decision-review/integration.md",
         "preview_logic": "decision-review/preview.js"
       }
+    },
+    {
+      "id": "change-evidence",
+      "version": "1.0.0",
+      "target": "web",
+      "license": "Apache-2.0",
+      "dependencies": [],
+      "preview_dependencies": [
+        "task-progress",
+        "decision-review"
+      ],
+      "use_when": "Reviewing a change and its per-check evidence before handing off work.",
+      "avoid_when": "There is no change to inspect or the host cannot scope the evidence to the current revision.",
+      "states": [
+        "passed",
+        "failed",
+        "not_run",
+        "unavailable"
+      ],
+      "assets": {
+        "preview_html": "change-evidence/index.html",
+        "component": "change-evidence/evidence.js",
+        "stylesheet": "change-evidence/evidence.css",
+        "integration_guide": "change-evidence/integration.md",
+        "fixture": "change-evidence/fixture.js",
+        "preview_logic": "change-evidence/preview.js"
+      }
     }
   ]
 }

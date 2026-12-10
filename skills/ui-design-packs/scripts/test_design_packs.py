@@ -35,7 +35,7 @@ def test_gallery_and_all_resources_work_offline(tmp_path):
     gallery = Path(catalog["gallery"])
     assert set(References(gallery).targets) == {
         p["id"] + "/index.html" for p in catalog["packs"]
-    } | {"reference-atlas/index.html", "task-progress/index.html"}
+    } | {"reference-atlas/index.html", "task-progress/index.html", "change-evidence/index.html"}
     for item in catalog["packs"]:
         selected = run("resolve", item["id"], "--target", item["target"], cwd=tmp_path)
         assert selected.returncode == 0, selected.stderr
@@ -146,7 +146,7 @@ def test_component_registry_has_self_contained_sources(tmp_path):
     assert result.returncode == 0, result.stderr
     data = json.loads(result.stdout)
     assert data["schema_version"] == "aria.ui-components.v1"
-    assert {c["id"] for c in data["components"]} == {"task-progress", "decision-review"}
+    assert {c["id"] for c in data["components"]} == {"task-progress", "decision-review", "change-evidence"}
     selected = json.loads(run("components", "--id", "task-progress", cwd=tmp_path).stdout)
     (component,) = selected["components"]
     assert component["dependencies"] == []
@@ -166,3 +166,16 @@ def test_component_registry_has_self_contained_sources(tmp_path):
 def test_component_registry_rejects_unknown_ids():
     result = run("components", "--id", "../task-progress")
     assert result.returncode == 2 and not result.stdout
+
+
+def test_change_evidence_assets_and_composed_preview(tmp_path):
+    result = run("components", "--id", "change-evidence", cwd=tmp_path)
+    assert result.returncode == 0, result.stderr
+    (entry,) = json.loads(result.stdout)["components"]
+    assert entry["dependencies"] == []
+    assert entry["preview_dependencies"] == ["task-progress", "decision-review"]
+    assert set(entry["states"]) == {"passed", "failed", "not_run", "unavailable"}
+    preview = Path(entry["assets"]["preview_html"])
+    targets = References(preview).targets
+    assert len(targets) == 9
+    assert all((preview.parent / path).is_file() for path in targets)
