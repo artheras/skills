@@ -9,6 +9,26 @@ import sys
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 TARGETS = ("web", "html-report")
+ATLAS = ASSETS / "reference-atlas"
+SURFACES = ("workspace", "website", "workflow", "native")
+
+
+def references(surface=None):
+    data = json.loads((ATLAS / "patterns.json").read_text(encoding="utf-8"))
+    if data.get("schema_version") != "aria.design-reference-atlas.v1":
+        raise ValueError("Unsupported reference atlas catalog")
+    preview = ATLAS / "index.html"
+    if not preview.is_file():
+        raise ValueError("Incomplete reference atlas")
+    return {
+        **data,
+        "preview_html": str(preview),
+        "patterns": [
+            {**item, "preview_fragment": f"#{item['id']}"}
+            for item in data["patterns"]
+            if surface in (None, item["surface"])
+        ],
+    }
 
 
 def catalog():
@@ -51,12 +71,14 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command")
     list_command = commands.add_parser("list")
     list_command.add_argument("--target", choices=TARGETS)
+    reference_search = commands.add_parser("references")
+    reference_search.add_argument("--surface", choices=SURFACES)
     select = commands.add_parser("resolve")
     select.add_argument("id")
     select.add_argument("--target", required=True, choices=TARGETS)
     args = parser.parse_args(argv)
     if bool(args.command) == args.demo:
-        parser.error("Choose list, resolve, or --demo")
+        parser.error("Choose list, references, resolve, or --demo")
     try:
         data = catalog()
         packs = data["packs"]
@@ -70,6 +92,8 @@ def main(argv=None):
                 "gallery": str(ASSETS / "index.html"),
                 "packs": [p for p in packs if args.target in (None, p["target"])],
             }
+        elif args.command == "references":
+            result = references(args.surface)
         else:
             result = {
                 "schema_version": data["schema_version"],

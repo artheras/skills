@@ -1,0 +1,51 @@
+{
+  "schema_version": "aria.design-reference-atlas.v1",
+  "license": "Apache-2.0",
+  "source_policy": "Sources are external references for study, not bundled assets or a grant of rights. All examples and implementation guidance here are original.",
+  "patterns": [
+    {
+      "id": "quiet-navigation",
+      "surface": "workspace",
+      "title": "Quiet navigation, clear work",
+      "source": {"name": "Linear design refresh", "url": "https://linear.app/now/behind-the-latest-design-refresh"},
+      "observation": "Linear reduces the prominence of navigation once the user reaches the work and distinguishes location from view controls.",
+      "use_when": "A persistent sidebar competes with a dense workspace such as change review, issues, or operations.",
+      "avoid_when": "Finding the destination is itself the task, as in first-run setup or navigation search.",
+      "apply": ["Keep the active destination identifiable without accenting every item.", "Give the current task one prominent action. Keep filter and view controls secondary but keyboard reachable."],
+      "verify": ["With the same data as before, ask a reviewer to find the blocker and next action.", "Check that active location remains clear without color, and that focus is visible at narrow widths."]
+    },
+    {
+      "id": "proof-before-pitch",
+      "surface": "website",
+      "title": "Show the product at work",
+      "source": {"name": "Stripe Payments", "url": "https://stripe.com/payments"},
+      "observation": "The Stripe Payments page pairs developer-oriented explanations with code examples and a route to documentation.",
+      "use_when": "A product page makes a promise that a concrete input, output, or interaction can demonstrate.",
+      "avoid_when": "The example requires secrets, private customer data, or unverified performance claims.",
+      "apply": ["Pair one clear promise with a readable example from the actual product and one primary next step.", "Label fixtures as examples. Preserve the project's working install, signup, or demo route."],
+      "verify": ["Check that a new reader can say what the product did and where to try it.", "Run the example on the stated version; check the primary link and ensure the evidence fits on narrow screens."]
+    },
+    {
+      "id": "review-before-commit",
+      "surface": "workflow",
+      "title": "Make the decision reviewable",
+      "source": {"name": "GOV.UK Check answers", "url": "https://design-system.service.gov.uk/patterns/check-answers/"},
+      "observation": "GOV.UK provides a summary before submission, with routes to edit previously entered answers.",
+      "use_when": "A final action creates an external or costly change and the user needs to check the scope.",
+      "avoid_when": "The action is low risk and already easily reversible; do not add a confirmation step to navigation or ordinary edits.",
+      "apply": ["Summarize destination, action, and consequence immediately before the real confirmation.", "Let the user edit a specific section without losing their other inputs. The host remains responsible for authorization."],
+      "verify": ["Edit one field, return, and confirm the summary updates without resetting fields.", "Verify that users can distinguish review from committed state and that nothing commits on opening this view."]
+    },
+    {
+      "id": "large-type-reflow",
+      "surface": "native",
+      "title": "Reflow instead of shrinking",
+      "source": {"name": "Apple Human Interface Guidelines: Typography", "url": "https://developer.apple.com/design/human-interface-guidelines/typography"},
+      "observation": "Apple recommends supporting larger system text sizes and considering stacked layouts for readability.",
+      "use_when": "A compact row contains long titles, translated text, or actions that may collide with larger type.",
+      "avoid_when": "Do not treat the web illustration as a native component or replace system behavior with fixed font sizes.",
+      "apply": ["Keep native text styles and let secondary details and actions move beneath the title as space contracts.", "Preserve readable labels and focus order; do not hide the only action or truncate information essential to the task."],
+      "verify": ["Test longest real translated labels, native accessibility text sizes and narrow widths on the actual app.", "On web, test text zoom and keyboard order without horizontal overflow."]
+    }
+  ]
+}

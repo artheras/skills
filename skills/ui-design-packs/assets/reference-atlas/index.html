@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reference Atlas | Aria Design Packs</title>
+<link rel="stylesheet" href="atlas.css">
+</head>
+<body>
+<header class="top"><div class="shell"><span class="label">Aria Skills / Field notes 01–04</span><a href="../index.html">All design packs</a></div></header>
+<main class="shell">
+<header class="hero"><p class="label">Design reference atlas</p><h1>Learn the decision, not the decoration.</h1><p>Four original before-and-after studies for real projects. Choose by the task, keep the project's identity, and test the result.</p></header>
+<nav aria-label="Study by surface"><a href="#quiet-navigation">Workspace</a> <a href="#proof-before-pitch">Website</a> <a href="#review-before-commit">Workflow</a> <a href="#large-type-reflow">Native</a></nav>
+<p class="label">Illustrations use synthetic data. Controls drawn in the studies are not interactive.</p>
+<article id="quiet-navigation">
+<p class="label">01 / workspace</p>
+<h2>Quiet navigation, clear work</h2>
+<p>Linear reduces the prominence of navigation once the user reaches the work and distinguishes location from view controls. <a href="https://linear.app/now/behind-the-latest-design-refresh">Linear design refresh</a>.</p>
+<div class="compare">
+<figure><figcaption><span class="label">Before</span><br>Every label asks for attention</figcaption><div class="mock"><div class="pushy">Projects · Runs · Settings</div><strong>Checkout redesign</strong><div class="pushy">Failed check · Filters · Share</div></div></figure>
+<figure class="good"><figcaption><span class="label">After</span><br>The blocker owns the emphasis</figcaption><div class="mock"><div class="muted">Projects / Checkout redesign</div><strong>Checkout check failed</strong><div class="muted">1 check needs attention</div><span class="demo-action">View failed check</span></div></figure>
+</div>
+<p><strong>Use when:</strong> A persistent sidebar competes with a dense workspace such as change review, issues, or operations.</p>
+<details><summary>When to skip and what to verify</summary><p>Finding the destination is itself the task, as in first-run setup or navigation search.</p><ul><li>With the same data as before, ask a reviewer to find the blocker and next action.</li><li>Check that active location remains clear without color, and that focus is visible at narrow widths.</li></ul></details>
+</article>
+<article id="proof-before-pitch">
+<p class="label">02 / website</p>
+<h2>Show the product at work</h2>
+<p>The Stripe Payments page pairs developer-oriented explanations with code examples and a route to documentation. <a href="https://stripe.com/payments">Stripe Payments</a>.</p>
+<div class="compare">
+<figure><figcaption><span class="label">Before</span><br>A promise without a demonstration</figcaption><div class="mock"><strong>Build at the speed of thought.</strong><div class="muted">Smarter work. Limitless possibilities.</div></div></figure>
+<figure class="good"><figcaption><span class="label">After</span><br>Show an input and its result</figcaption><div class="mock"><strong>See what changed before you ship.</strong><code>Sample: checkout layout</code><div class="muted">2 files changed · 6 checks passed (fixture)</div><span class="demo-action">Open sample review</span></div></figure>
+</div>
+<p><strong>Use when:</strong> A product page makes a promise that a concrete input, output, or interaction can demonstrate.</p>
+<details><summary>When to skip and what to verify</summary><p>The example requires secrets, private customer data, or unverified performance claims.</p><ul><li>Check that a new reader can say what the product did and where to try it.</li><li>Run the example on the stated version; check the primary link and ensure the evidence fits on narrow screens.</li></ul></details>
+</article>
+<article id="review-before-commit">
+<p class="label">03 / workflow</p>
+<h2>Make the decision reviewable</h2>
+<p>GOV.UK provides a summary before submission, with routes to edit previously entered answers. <a href="https://design-system.service.gov.uk/patterns/check-answers/">GOV.UK Check answers</a>.</p>
+<div class="compare">
+<figure><figcaption><span class="label">Before</span><br>A confirmation without context</figcaption><div class="mock"><strong>Ready to continue?</strong><div class="muted">Please make sure everything is correct.</div><span class="demo-action">Confirm</span></div></figure>
+<figure class="good"><figcaption><span class="label">After</span><br>Name the action and the destination</figcaption><div class="mock"><strong>Send 1 draft for review</strong><dl><dt>Destination</dt><dd>Design team queue</dd></dl><div class="muted">Change destination · Draft is not yet sent</div></div></figure>
+</div>
+<p><strong>Use when:</strong> A final action creates an external or costly change and the user needs to check the scope.</p>
+<details><summary>When to skip and what to verify</summary><p>The action is low risk and already easily reversible; do not add a confirmation step to navigation or ordinary edits.</p><ul><li>Edit one field, return, and confirm the summary updates without resetting fields.</li><li>Verify that users can distinguish review from committed state and that nothing commits on opening this view.</li></ul></details>
+</article>
+<article id="large-type-reflow">
+<p class="label">04 / native</p>
+<h2>Reflow instead of shrinking</h2>
+<p>Apple recommends supporting larger system text sizes and considering stacked layouts for readability. <a href="https://developer.apple.com/design/human-interface-guidelines/typography">Apple Human Interface Guidelines: Typography</a>.</p>
+<div class="compare">
+<figure><figcaption><span class="label">Before</span><br>A rigid row clips the important text</figcaption><div class="mock"><div class="row"><strong>Accessibility preferen…</strong><span class="muted">Manage</span></div><div class="muted">Text size, voice and…</div></div></figure>
+<figure class="good"><figcaption><span class="label">After</span><br>A stacked row keeps the details</figcaption><div class="mock"><div class="stack"><strong>Accessibility preferences</strong><span class="muted">Text size, voice and motion</span><span class="demo-action">Manage preferences</span></div></div></figure>
+</div>
+<p><strong>Use when:</strong> A compact row contains long titles, translated text, or actions that may collide with larger type.</p>
+<details><summary>When to skip and what to verify</summary><p>Do not treat the web illustration as a native component or replace system behavior with fixed font sizes.</p><ul><li>Test longest real translated labels, native accessibility text sizes and narrow widths on the actual app.</li><li>On web, test text zoom and keyboard order without horizontal overflow.</li></ul></details>
+</article>
+</main>
+<footer class="shell"><p>Original examples · Apache-2.0 · Sources are for reference, not bundled assets.</p></footer>
+</body>
+</html>
