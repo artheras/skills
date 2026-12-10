@@ -67,6 +67,36 @@
         "fixture": "change-evidence/fixture.js",
         "preview_logic": "change-evidence/preview.js"
       }
+    },
+    {
+      "id": "browse-detail",
+      "version": "1.0.0",
+      "target": "web",
+      "license": "Apache-2.0",
+      "dependencies": [],
+      "use_when": "A bounded, authorized collection needs local search and read-only details without losing the return position.",
+      "avoid_when": "The data is server-paginated or a record action needs authorization or approval.",
+      "states": [
+        "results",
+        "detail",
+        "first-use",
+        "no-match"
+      ],
+      "variants": [
+        "project-board",
+        "resource-library"
+      ],
+      "assets": {
+        "preview_html": "browse-detail/index.html",
+        "component": "browse-detail/browse.js",
+        "stylesheet": "browse-detail/browse.css",
+        "preview_logic": "browse-detail/preview.js",
+        "preview_stylesheet": "browse-detail/preview.css",
+        "integration_guide": "browse-detail/integration.md",
+        "type_declarations": "contracts.d.ts",
+        "first_use_svg": "browse-detail/first-use.svg",
+        "no_match_svg": "browse-detail/no-match.svg"
+      }
     }
   ]
 }

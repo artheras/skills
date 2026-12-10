@@ -23,3 +23,28 @@ declare const AriaChangeEvidence: {
   validate(model: unknown): string[];
   render(root: Element, model: AriaEvidenceModel): HTMLHeadingElement;
 };
+
+interface AriaBrowseRow {
+  id: string;
+  code: string;
+  title: string;
+  subtitle: string;
+  category: string;
+  tone?: "" | "ready" | "review";
+  description: string;
+  facts: ReadonlyArray<readonly [label: string, value: string]>;
+  noteLabel: string;
+  note: string;
+}
+interface AriaBrowseModel {
+  noun: string;
+  placeholder: string;
+  filters: readonly string[];
+  firstTitle: string;
+  firstHelp: string;
+  rows: readonly AriaBrowseRow[];
+}
+declare const AriaBrowseDetail: {
+  mount(container: HTMLElement, model: AriaBrowseModel, assets?: {firstUse?: string; noMatch?: string}): void;
+  selectRows<Row extends AriaBrowseRow>(rows: readonly Row[], query: string, filter: string): Row[];
+};
