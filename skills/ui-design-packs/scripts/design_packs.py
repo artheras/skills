@@ -1,0 +1,86 @@
+"""Discover bundled design assets without accessing or changing a user project."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import sys
+
+ASSETS = Path(__file__).resolve().parents[1] / "assets"
+TARGETS = ("web", "html-report")
+
+
+def catalog():
+    data = json.loads((ASSETS / "packs.json").read_text(encoding="utf-8"))
+    if data.get("schema_version") != "aria.ui-design-packs.v1":
+        raise ValueError("Unsupported design pack catalog")
+    return data
+
+
+def resolve(packs, pack_id, target):
+    for pack in packs:
+        if pack["id"] == pack_id:
+            if pack["target"] != target:
+                raise ValueError(f"{pack_id} supports {pack['target']}, not {target}")
+            folder = ASSETS / pack["id"]
+            assets = {
+                "preview_html": folder / "index.html",
+                "stylesheet": folder / "pack.css",
+                "preview_controls": ASSETS / "compare.js",
+            }
+            if pack_id == "research-workbench":
+                assets.update(
+                    component=folder / "review-panel.js",
+                    integration_guide=folder / "integration.md",
+                    art_direction=folder / "art-direction.md",
+                )
+            if any(not path.is_file() for path in assets.values()):
+                raise ValueError(f"Incomplete bundled pack: {pack_id}")
+            return {
+                **pack,
+                "license": "Apache-2.0",
+                "assets": {name: str(path) for name, path in assets.items()},
+            }
+    raise ValueError(f"Unknown design pack: {pack_id}. Run list for available IDs.")
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--demo", action="store_true")
+    commands = parser.add_subparsers(dest="command")
+    list_command = commands.add_parser("list")
+    list_command.add_argument("--target", choices=TARGETS)
+    select = commands.add_parser("resolve")
+    select.add_argument("id")
+    select.add_argument("--target", required=True, choices=TARGETS)
+    args = parser.parse_args(argv)
+    if bool(args.command) == args.demo:
+        parser.error("Choose list, resolve, or --demo")
+    try:
+        data = catalog()
+        packs = data["packs"]
+        if args.demo:
+            if not packs or len({pack["id"] for pack in packs}) != len(packs):
+                raise ValueError("Expected nonempty catalog with unique IDs")
+            result = {"resolved": [resolve(packs, p["id"], p["target"]) for p in packs]}
+        elif args.command == "list":
+            result = {
+                **data,
+                "gallery": str(ASSETS / "index.html"),
+                "packs": [p for p in packs if args.target in (None, p["target"])],
+            }
+        else:
+            result = {
+                "schema_version": data["schema_version"],
+                "pack": resolve(packs, args.id, args.target),
+            }
+        print(json.dumps(result, ensure_ascii=False))
+        return 0
+    except (ValueError, OSError, KeyError) as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -59,6 +59,11 @@
       "sha256": "471cd49877f23acf2dad0f0ecaa852e3b6cacd29999ccbe2a22cf6b2ae0646e2",
       "version": "0.11.0"
     },
+    "app-engineering-skills:ui-design-packs": {
+      "path": "skills/ui-design-packs",
+      "sha256": "ff8266ae239e5c656defaafa609714072d70efe4b4e3203c4e12704597ecfb19",
+      "version": "0.11.0"
+    },
     "app-engineering-skills:ui-design-system": {
       "path": "skills/ui-design-system",
       "sha256": "19c056cfed9b06c32901c1524309a1c4baa7bb27c094aba037caaf322e6cb9c1",

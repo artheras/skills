@@ -109,6 +109,7 @@ for routing adjacent workflows without rerunning unchanged upstream checks.
 |---|---|---|
 | [`industry-design-direction`](skills/industry-design-direction) | Choose industry-authentic direction from 95 industry profiles, 57 styles, 96 WCAG-verified palettes, and 57 font pairings. | `scripts/verify_contrast.py` |
 | [`ui-design-system`](skills/ui-design-system) | Freeze palette/type/radius/spacing into `design-tokens.json` and lint SwiftUI/CSS/RN/Flutter for token drift. | `scripts/design_tokens.py --demo`, `scripts/design_lint.py --demo` |
+| [`ui-design-packs`](skills/ui-design-packs) | Preview and reuse original HTML/CSS packs for data workbenches, launch pages, and printable reports. | `scripts/design_packs.py --demo` |
 | [`trading-ui-patterns`](skills/trading-ui-patterns) | X, TradingView, and Trading212 component conventions; catches US vs. CN/TW red/green direction flips. | `scripts/pattern_audit.py --demo` |
 | [`terminal-software-design`](skills/terminal-software-design) | Density, tabular alignment, keyboard-first UX, and Electron theme-boundary discipline for terminals and IDEs. | Reference-only |
 | [`conversational-ui-restraint`](skills/conversational-ui-restraint) | Restraint-first chat/copilot UI: content-over-chrome, progressive disclosure, and coding-agent diff conventions. | Reference-only |

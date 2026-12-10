@@ -1,0 +1,20 @@
+.pack-launch {
+  --canvas: #fcf8ef; --surface: #fffef9; --ink: #192e29; --muted: #496158;
+  --line: #cdd8ce; --accent: #235446; --pad: clamp(1.25rem, 6vw, 5rem);
+  max-width: 72rem; margin: 1rem auto; padding: 0 var(--pad) var(--pad);
+  box-sizing: border-box; background: var(--canvas); color: var(--ink); font: 1rem/1.55 system-ui,sans-serif;
+}
+.pack-launch .nav { display: flex; justify-content: space-between; gap: 1rem; align-items: center; border-bottom: 1px solid var(--line); padding: 1.1rem 0; }
+.pack-launch .nav a { color: var(--accent); }
+.pack-launch .hero { padding: clamp(2.3rem, 8vw, 6rem) 0; }
+.pack-launch .eyebrow, .pack-launch .tiles span { font-weight: 750; color: var(--accent); text-transform: uppercase; letter-spacing: .11em; font-size: .73rem; }
+.pack-launch h1 { font: 500 clamp(2.65rem, 7vw, 6rem)/.99 Georgia, serif; letter-spacing: -.055em; max-width: 12ch; margin: .23em 0; overflow-wrap: anywhere; }
+.pack-launch .lede { color: var(--muted); max-width: 33rem; }
+.pack-launch .primary { display: inline-block; background: var(--accent); color: var(--surface); border-radius: .3rem; padding: .8rem 1.1rem; font-weight: 650; margin-top: .55rem; }
+.pack-launch .features { border-top: 1px solid var(--line); padding-top: 1rem; }
+.pack-launch .features h2 { font: 500 1.8rem Georgia, serif; }
+.pack-launch .tiles { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(12rem,100%),1fr)); gap: .8rem; }
+.pack-launch .tiles article { border: 1px solid var(--line); padding: 1.1rem; background: var(--surface); }
+.pack-launch .tiles h3 { margin: .35em 0; }
+.pack-launch .tiles p { margin: 0; color: var(--muted); }
+.pack-launch :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

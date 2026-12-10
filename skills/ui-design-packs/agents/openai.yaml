@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI Design Packs"
+  short_description: "Preview and reuse design packs in your own projects"
+  default_prompt: "Use $ui-design-packs to preview design directions and adapt my chosen pack to my project."

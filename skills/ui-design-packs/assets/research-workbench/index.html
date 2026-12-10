@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research Workbench | Aria Design Packs</title><link id="pack-style" rel="stylesheet" href="pack.css">
+<style>
+body{margin:0;background:#e9edf2}
+body:has(.pack-workbench[data-theme="dark"]){background:#0d1521}
+.preview-tools{display:flex;flex-wrap:wrap;gap:.55rem .85rem;align-items:center;max-width:68rem;margin:.65rem auto;padding:.55rem 1rem;font:13px system-ui,sans-serif;color:#34465a}
+body:has(.pack-workbench[data-theme="dark"]) .preview-tools{color:#d2deeb}
+.preview-tools a{color:inherit;font-weight:650;text-underline-offset:3px}
+.preview-tools :is(button,select){font:inherit;padding:.42em .6em;border:1px solid #adbace;border-radius:.35rem;background:#f7f9fc;color:#18283b}
+.preview-tools label{display:flex;align-items:center;gap:.45em}
+.preview-tools :focus-visible{outline:2px solid #17477a;outline-offset:2px}
+.preview-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media print{.preview-tools{display:none}}
+</style>
+<script src="../compare.js" defer></script>
+<script src="review-panel.js" defer></script>
+<script src="preview.js" defer></script></head><body>
+<nav class="preview-tools" aria-label="Preview controls">
+  <a href="../index.html">Design packs</a>
+  <label>Scenario <select id="state">
+    <option value="ready">Review results</option><option value="loading">Loading</option>
+    <option value="empty">Empty</option><option value="error">Load error</option>
+    <option value="forbidden">No access</option><option value="approval-required">Awaiting approval</option>
+  </select></label>
+  <label>Direction <select id="direction"><option value="terminal">Institutional terminal</option><option value="brief">Editorial brief</option></select></label>
+  <label>Theme <select id="theme"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+  <button id="compare" type="button" aria-pressed="true">Pack style</button>
+</nav>
+<p class="preview-announcement" id="state-announcement" role="status"></p>
+<main class="pack-workbench" data-theme="light">
+  <header class="mast"><p class="eyebrow">RESEARCH DESK / SAMPLE REPORT</p><h1>Claim review</h1><p class="lede">Compare reported figures with their source.</p></header>
+  <div id="review-preview"><noscript>This interactive preview requires JavaScript.</noscript></div>
+</main>
+</body></html>
