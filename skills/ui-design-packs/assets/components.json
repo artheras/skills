@@ -157,6 +157,37 @@
         "integration_guide": "form-save/integration.md",
         "type_declarations": "contracts.d.ts"
       }
+    },
+    {
+      "id": "material-objects",
+      "version": "1.0.0",
+      "target": "web",
+      "license": "Apache-2.0",
+      "dependencies": [],
+      "use_when": "A single product illustration benefits from physical material contrast or needs an editable source mesh.",
+      "avoid_when": "3D would obscure a task, imply unbuilt product hardware, or add runtime weight for a static image.",
+      "states": [
+        "slate",
+        "porcelain"
+      ],
+      "variants": [
+        "studio",
+        "low-angle"
+      ],
+      "assets": {
+        "preview_html": "material-objects/index.html",
+        "stylesheet": "material-objects/studio.css",
+        "preview_logic": "material-objects/studio.js",
+        "integration_guide": "material-objects/integration.md",
+        "slate_glb": "material-objects/slate.glb",
+        "porcelain_glb": "material-objects/porcelain.glb",
+        "slate_studio_png": "material-objects/slate-studio.png",
+        "slate_profile_png": "material-objects/slate-profile.png",
+        "porcelain_studio_png": "material-objects/porcelain-studio.png",
+        "porcelain_profile_png": "material-objects/porcelain-profile.png",
+        "model_source": "material-objects/relay-source.mjs",
+        "render_recipe": "material-objects/render-recipe.html.txt"
+      }
     }
   ]
 }

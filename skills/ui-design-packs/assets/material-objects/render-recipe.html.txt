@@ -1,0 +1,54 @@
+<!doctype html><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import {GLTFExporter} from "three/addons/exporters/GLTFExporter.js";
+import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
+import {relay} from "./relay-source.mjs";
+
+const renderer = new THREE.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(768,768);
+renderer.setClearColor(0,0);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.96;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+const pmrem = new THREE.PMREMGenerator(renderer);
+const scene = new THREE.Scene();
+const room=new RoomEnvironment();
+scene.environment = pmrem.fromScene(room,.03).texture;
+scene.environmentIntensity = .79;
+room.dispose();
+function light(color,intensity,x,y,z,shadow = false){
+ const l=new THREE.DirectionalLight(color,intensity);
+ l.position.set(x,y,z);
+ l.castShadow=shadow;
+ if(shadow){
+   l.shadow.mapSize.set(2048,2048);
+   Object.assign(l.shadow.camera,{left:-2,right:2,top:2,bottom:-2,near:.1,far:15});
+   l.shadow.normalBias=.018;
+   l.shadow.bias=-.00015;
+ }
+ scene.add(l);
+}
+light(0xffeed8,2.25,-3,6,5,true);
+light(0xe2edff,1.35,4,2,-4);
+scene.add(new THREE.HemisphereLight(0xf5f8ff,0x536776,.65));
+const camera=new THREE.OrthographicCamera(-1.56,1.56,1.56,-1.56,.1,30);
+function enc(buf){const u=new Uint8Array(buf);let s="";for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s);}
+window.exportRelay=async (finish)=>{
+ const model=relay(finish);
+ const glb=enc(await new GLTFExporter().parseAsync(model,{binary:true}));
+ scene.add(model);
+ const png={};
+ for(const [angle,position] of Object.entries({studio:[3.65,3.25,4.55],profile:[4.7,1.7,-2.95]})){
+   camera.position.set(...position);
+   camera.lookAt(0,.47,0);
+   renderer.render(scene,camera);
+   png[angle]=renderer.domElement.toDataURL("image/png").split(",")[1];
+ }
+ scene.remove(model);
+ return {glb,png};
+};
+</script>
