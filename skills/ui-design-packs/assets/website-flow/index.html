@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website concept review | Aria Design Packs</title>
+<link rel="stylesheet" href="review.css"><script src="review.js" defer></script></head>
+<body>
+<header class="review-bar">
+  <div><small>ARIA / WEBSITE DESIGN</small><strong>Concept review</strong></div>
+  <div role="group" aria-label="Website type">
+    <button id="personal" type="button" aria-pressed="true">Personal</button>
+    <button id="company" type="button" aria-pressed="false">Company</button>
+  </div>
+</header>
+<main>
+  <section class="review" aria-label="Compare design concepts">
+    <div class="review-intro"><h1>Choose what leads.</h1><p>Compare two ideas with the same content. Keep the parts you like, then send the draft ID back to your designer.</p></div>
+    <div class="controls">
+      <fieldset><legend>Starting direction</legend>
+        <button type="button" id="direction-a" aria-pressed="true">A · Proof first</button>
+        <button type="button" id="direction-b" aria-pressed="false">B · Story first</button>
+      </fieldset>
+      <fieldset><legend>Evidence section</legend>
+        <button type="button" id="evidence-a" aria-pressed="true">A · At a glance</button>
+        <button type="button" id="evidence-b" aria-pressed="false">B · Walkthrough</button>
+      </fieldset>
+    </div>
+    <p id="revision" role="status"></p>
+  </section>
+  <section id="concept" class="concept" aria-label="Draft website concept">
+    <header><strong id="name"></strong><span id="type"></span></header>
+    <div class="hero">
+      <article class="message"><p class="micro" id="eyebrow"></p><h2 id="heading"></h2><p id="summary"></p><a id="jump" href="#evidence"></a></article>
+      <div class="art">
+        <img src="field-lines.svg" alt="" id="field-lines" width="400" height="256">
+        <div id="queue" hidden>
+          <p class="micro">WORK QUEUE / SAMPLE</p>
+          <p><span>Delivery window</span><strong>Needs review</strong></p>
+          <p><span>Route note</span><strong>Assigned</strong></p>
+          <p><span>Shift handoff</span><strong>Ready</strong></p>
+        </div>
+      </div>
+    </div>
+    <section class="evidence" id="evidence" tabindex="-1"><p class="micro" id="evidence-kicker"></p><h2 id="evidence-heading"></h2><div id="evidence-rows"></div></section>
+  </section>
+  <footer>Fictional samples. Choosing an option here changes the preview only; it does not approve code changes or publish a site.</footer>
+</main></body></html>
