@@ -1,0 +1,16 @@
+{
+  "project_id": "ceramic-portfolio",
+  "surface_id": "home",
+  "revision": 2,
+  "preview_sha256": null,
+  "next_step": "revise-concept",
+  "selected_ids": ["goal", "contrast", "no-terminal", "kiln-test", "direct-path"],
+  "items": [
+    {"id":"goal","kind":"goal","text":"Help visitors discover how the firing method changed the glaze.","shareable":true},
+    {"id":"contrast","kind":"keep","text":"Use a pure black background and keep the tile photos true to color.","shareable":true},
+    {"id":"no-terminal","kind":"avoid","text":"Do not use a terminal or dashboard aesthetic.","shareable":true},
+    {"id":"kiln-test","kind":"evidence","text":"Two test tiles fired on different schedules; this is not a production result.","stage":"experiment","shareable":true},
+    {"id":"direct-path","kind":"open","text":"Check whether the written comparison can be reached from the first screen.","shareable":true},
+    {"id":"private-note","kind":"open","text":"Synthetic private workshop note; do not include.","shareable":false}
+  ]
+}

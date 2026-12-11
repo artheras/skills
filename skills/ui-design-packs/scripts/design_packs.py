@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import sys
 
+from design_handoff import pack, resume, strict_json
 from experience_trial import experience_review
 from material_route import route_materials
 from style_contract import resolve_style
@@ -139,6 +140,8 @@ def website_flow(kind, brief):
         "workflow": folder / "workflow.md",
         "packet_example": folder / "review-packet.example.json",
         "style_guide": folder / "style-contract.md",
+        "handoff_guide": folder / "design-handoff.md",
+        "handoff_example": folder / "handoff-input.example.json",
         "context_guide": folder / "context-brief.md",
         "style_example": folder / "style-contract.example.json",
         "experience_protocol": ASSETS / "experience-trial" / "protocol.md",
@@ -229,12 +232,17 @@ def main(argv=None):
     commands.add_parser("website-context", help="Check curated conversation context and story candidates from stdin")
     commands.add_parser("materials-for-project", help="Shortlist existing materials from a scoped project brief")
     commands.add_parser("website-review", help="Validate a bounded review packet from stdin without authorizing changes")
+    commands.add_parser("handoff-pack", help="Build a shareable design handoff locally from explicitly selected items")
+    handoff = commands.add_parser("handoff-resume", help="Check a selected handoff and recover a review-only brief")
+    handoff.add_argument("--project", required=True)
+    handoff.add_argument("--surface", required=True)
+    handoff.add_argument("--content-sha256", required=True)
     select = commands.add_parser("resolve")
     select.add_argument("id")
     select.add_argument("--target", required=True, choices=TARGETS)
     args = parser.parse_args(argv)
     if bool(args.command) == args.demo:
-        parser.error("Choose list, references, components, study, website-flow, website-style, website-context, website-review, experience-review, materials-for-project, resolve, or --demo")
+        parser.error("Choose list, references, components, study, website-flow, website-style, website-context, website-review, experience-review, materials-for-project, handoff-pack, handoff-resume, resolve, or --demo")
     try:
         data = catalog()
         packs = data["packs"]
@@ -264,6 +272,13 @@ def main(argv=None):
                     value, lambda name, target: resolve(packs, name, target),
                     lambda name: component_catalog(name)["components"][0]),
             }[args.command](packet)
+        elif args.command in ("handoff-pack", "handoff-resume"):
+            raw = sys.stdin.buffer.read(32769)
+            if len(raw) > 32768:
+                raise ValueError("Handoff input is too large")
+            packet = strict_json(raw)
+            result = (pack(packet) if args.command == "handoff-pack" else
+                      resume(packet, args.project, args.surface, args.content_sha256))
         elif args.command == "study":
             result = study(args.brief)
         elif args.command == "components":
