@@ -10,7 +10,10 @@ import re
 import sys
 
 from experience_trial import experience_review
+from external_material import STACKS, list_external, review_external
+from material_route import ROUTES, SURFACES as MATERIAL_SURFACES, route_materials
 from style_contract import resolve_style
+from website_context import website_context
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 TARGETS = ("web", "html-report")
@@ -137,6 +140,7 @@ def website_flow(kind, brief):
         "workflow": folder / "workflow.md",
         "packet_example": folder / "review-packet.example.json",
         "style_guide": folder / "style-contract.md",
+        "context_guide": folder / "context-brief.md",
         "style_example": folder / "style-contract.example.json",
         "experience_protocol": ASSETS / "experience-trial" / "protocol.md",
         "experience_preview": ASSETS / "experience-trial" / "index.html",
@@ -223,13 +227,22 @@ def main(argv=None):
     flow.add_argument("--brief", required=True)
     commands.add_parser("experience-review", help="Check recorded interaction evidence from stdin")
     commands.add_parser("website-style", help="Resolve current-project style rules and compare supplied observations")
+    commands.add_parser("website-context", help="Check curated conversation context and story candidates from stdin")
+    commands.add_parser("materials-for-project", help="Shortlist existing materials from a scoped project brief")
     commands.add_parser("website-review", help="Validate a bounded review packet from stdin without authorizing changes")
+    ext = commands.add_parser("external-materials", help="List compatible pinned third-party candidates without downloading them")
+    ext.add_argument("--job", required=True, choices=ROUTES)
+    review = commands.add_parser("external-review", help="Verify provided upstream bytes and report a read-only import plan")
+    review.add_argument("--id", required=True)
+    for related in (ext, review):
+        related.add_argument("--surface", required=True, choices=MATERIAL_SURFACES)
+        related.add_argument("--stack", required=True, choices=STACKS)
     select = commands.add_parser("resolve")
     select.add_argument("id")
     select.add_argument("--target", required=True, choices=TARGETS)
     args = parser.parse_args(argv)
     if bool(args.command) == args.demo:
-        parser.error("Choose list, references, components, study, website-flow, website-style, website-review, experience-review, resolve, or --demo")
+        parser.error("Choose list, references, components, study, website-flow, website-style, website-context, website-review, experience-review, materials-for-project, external-materials, external-review, resolve, or --demo")
     try:
         data = catalog()
         packs = data["packs"]
@@ -247,15 +260,25 @@ def main(argv=None):
             result = references(args.surface)
         elif args.command == "website-flow":
             result = website_flow(args.kind, args.brief)
-        elif args.command in ("website-review", "website-style", "experience-review"):
+        elif args.command in ("website-review", "website-style", "experience-review", "website-context", "materials-for-project"):
             raw = sys.stdin.buffer.read(32769)
             if len(raw) > 32768:
                 raise ValueError("Review packet is too large")
             packet = json.loads(raw)
             result = {
                 "website-review": website_review, "website-style": resolve_style,
-                "experience-review": experience_review,
+                "experience-review": experience_review, "website-context": website_context,
+                "materials-for-project": lambda value: route_materials(
+                    value, lambda name, target: resolve(packs, name, target),
+                    lambda name: component_catalog(name)["components"][0]),
             }[args.command](packet)
+        elif args.command == "external-materials":
+            result = list_external(ASSETS, args.job, args.surface, args.stack)
+        elif args.command == "external-review":
+            raw = sys.stdin.buffer.read(65537)
+            if len(raw) > 65536:
+                raise ValueError("External material is too large for review")
+            result = review_external(ASSETS, args.id, args.surface, args.stack, raw)
         elif args.command == "study":
             result = study(args.brief)
         elif args.command == "components":
