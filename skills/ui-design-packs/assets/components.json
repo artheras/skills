@@ -188,6 +188,39 @@
         "model_source": "material-objects/relay-source.mjs",
         "render_recipe": "material-objects/render-recipe.html.txt"
       }
+    },
+    {
+      "id": "relay-motion",
+      "version": "1.0.0",
+      "target": "web",
+      "license": "Apache-2.0",
+      "dependencies": [],
+      "use_when": "A product visual must explain how parts relate through an explicit short reversible animation.",
+      "avoid_when": "The user needs verified mechanical fit or the animation is required to understand otherwise hidden information.",
+      "states": [
+        "assembled",
+        "expanded",
+        "play"
+      ],
+      "variants": [
+        "still-storyboard",
+        "animated-model",
+        "video"
+      ],
+      "assets": {
+        "preview_html": "relay-motion/index.html",
+        "stylesheet": "relay-motion/storyboard.css",
+        "preview_logic": "relay-motion/storyboard.js",
+        "integration_guide": "relay-motion/integration.md",
+        "animated_glb": "relay-motion/relay-open-close.glb",
+        "mp4": "relay-motion/relay-open-close.mp4",
+        "preview_webm": "relay-motion/relay-preview.webm",
+        "assembled_png": "relay-motion/assembled.png",
+        "expanded_png": "relay-motion/expanded.png",
+        "motion_source": "relay-motion/relay-motion.mjs",
+        "material_source": "material-objects/relay-source.mjs",
+        "render_recipe": "relay-motion/render-motion.html.txt"
+      }
     }
   ]
 }

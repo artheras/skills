@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relay in motion | Aria Design Packs</title>
+<link rel="stylesheet" href="storyboard.css"><script src="storyboard.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to motion study</a>
+<header class="bar"><a href="../index.html">Aria / Design library</a><a href="../material-objects/index.html">Relay material study</a></header>
+<main id="main">
+  <section class="sheet" aria-labelledby="title">
+    <div class="copy">
+      <p class="eyebrow">OBJECT STUDY 02 / RELAY</p>
+      <h1 id="title">Show how it fits.</h1>
+      <p class="lead">The cap rises first. The middle layer follows. A short hold gives the structure time to read before it closes.</p>
+      <dl class="timing">
+        <div><dt>Runtime</dt><dd>3.75 s</dd></div>
+        <div><dt>Geometry</dt><dd>3 groups</dd></div>
+        <div><dt>Camera</dt><dd>Locked</dd></div>
+      </dl>
+      <fieldset id="preview-actions" hidden>
+        <legend>Explore the clip</legend>
+        <div class="actions">
+          <button type="button" aria-pressed="true" id="assembled">Assembled</button>
+          <button type="button" aria-pressed="false" id="expanded">Expanded</button>
+          <button type="button" aria-pressed="false" id="play">Play motion</button>
+        </div>
+      </fieldset>
+      <p class="hint" id="preference">A still frame by default. Nothing autoplays.</p>
+      <div class="downloads">
+        <a href="relay-open-close.glb" download>Download animated GLB</a>
+        <a href="relay-open-close.mp4" download>Download MP4</a>
+      </div>
+      <p class="hint">Original abstract model; not product hardware.</p>
+    </div>
+    <figure class="stage">
+      <img id="poster" src="assembled.png" width="720" height="720" alt="Relay’s top, middle, and base aligned in their assembled position.">
+      <video id="film" width="720" height="720" hidden controls playsinline preload="none" aria-label="Relay opens in layers, pauses, and closes. Silent video.">
+        <source src="relay-preview.webm" type="video/webm">
+        <source src="relay-open-close.mp4" type="video/mp4">
+      </video>
+      <figcaption id="status" role="status">01 / Assembled</figcaption>
+    </figure>
+  </section>
+  <section class="flow" aria-label="Motion stages">
+    <div><p>01 / RELEASE</p><strong>Cap moves first</strong></div>
+    <div><p>02 / EXPLAIN</p><strong>Hold the layers apart</strong></div>
+    <div><p>03 / RETURN</p><strong>Close in reverse order</strong></div>
+  </section>
+</main></body></html>

@@ -36,7 +36,7 @@ def test_gallery_and_all_resources_work_offline(tmp_path):
     gallery = Path(catalog["gallery"])
     assert set(References(gallery).targets) == {
         p["id"] + "/index.html" for p in catalog["packs"]
-    } | {"reference-atlas/index.html", "task-progress/index.html", "change-evidence/index.html", "review-workspace/index.html", "browse-detail/index.html", "motion-feedback/index.html", "form-save/index.html", "material-objects/index.html"}
+    } | {"reference-atlas/index.html", "task-progress/index.html", "change-evidence/index.html", "review-workspace/index.html", "browse-detail/index.html", "motion-feedback/index.html", "form-save/index.html", "material-objects/index.html", "relay-motion/index.html"}
     for item in catalog["packs"]:
         selected = run("resolve", item["id"], "--target", item["target"], cwd=tmp_path)
         assert selected.returncode == 0, selected.stderr
@@ -147,7 +147,7 @@ def test_component_registry_has_self_contained_sources(tmp_path):
     assert result.returncode == 0, result.stderr
     data = json.loads(result.stdout)
     assert data["schema_version"] == "aria.ui-components.v1"
-    assert {c["id"] for c in data["components"]} == {"task-progress", "decision-review", "change-evidence", "browse-detail", "motion-feedback", "form-save", "material-objects"}
+    assert {c["id"] for c in data["components"]} == {"task-progress", "decision-review", "change-evidence", "browse-detail", "motion-feedback", "form-save", "material-objects", "relay-motion"}
     selected = json.loads(run("components", "--id", "task-progress", cwd=tmp_path).stdout)
     (component,) = selected["components"]
     assert component["dependencies"] == []
@@ -185,7 +185,7 @@ def test_change_evidence_assets_and_composed_preview(tmp_path):
 def test_review_workspace_and_type_declarations_are_bundled():
     data = json.loads(run("components").stdout)
     entries = {entry["id"]: entry for entry in data["components"]}
-    declarations = {Path(entry["assets"]["type_declarations"]) for key, entry in entries.items() if key != "material-objects"}
+    declarations = {Path(entry["assets"]["type_declarations"]) for key, entry in entries.items() if key not in {"material-objects", "relay-motion"}}
     assert len(declarations) == 1
     (schema,) = declarations
     assert "AriaEvidenceModel" in schema.read_text(encoding="utf-8")
@@ -273,3 +273,36 @@ def test_material_objects_have_portable_geometry_and_transparent_renders(tmp_pat
     assert models[0]["accessors"] == models[1]["accessors"]
     assert [n["name"] for n in models[0]["nodes"] if "mesh" in n] == [n["name"] for n in models[1]["nodes"] if "mesh" in n]
     assert models[0]["materials"] != models[1]["materials"]
+
+
+def test_relay_motion_assets_and_editable_clip(tmp_path):
+    result = run("components", "--id", "relay-motion", cwd=tmp_path)
+    assert result.returncode == 0, result.stderr
+    (entry,) = json.loads(result.stdout)["components"]
+    assets = {k: Path(v) for k, v in entry["assets"].items()}
+    assert all(path.is_file() for path in assets.values())
+    preview = assets["preview_html"]
+    assert all((preview.parent / x.split("#")[0]).is_file()
+               for x in References(preview).targets if not x.startswith("#"))
+    assert assets["mp4"].read_bytes()[4:8] == b"ftyp"
+    assert assets["preview_webm"].read_bytes()[:4] == b"\x1a\x45\xdf\xa3"
+    for key in ("assembled_png", "expanded_png"):
+        png = assets[key].read_bytes()
+        assert struct.unpack_from(">IIBB", png, 16) == (720, 720, 8, 6)
+    assert assets["assembled_png"].read_bytes() != assets["expanded_png"].read_bytes()
+    raw = assets["animated_glb"].read_bytes()
+    assert struct.unpack_from("<4sII", raw) == (b"glTF", 2, len(raw))
+    size, kind = struct.unpack_from("<I4s", raw, 12)
+    assert kind == b"JSON"
+    model = json.loads(raw[20:20 + size])
+    assert all("uri" not in b for b in model["buffers"])
+    assert "images" not in model
+    assert len(model["animations"]) == 1
+    (clip,) = model["animations"]
+    assert clip["name"] == "Relay_Open_Hold_Close"
+    targets = {(model["nodes"][c["target"]["node"]]["name"], c["target"]["path"]) for c in clip["channels"]}
+    assert targets == {("Relay_Cap", "translation"), ("Relay_Inner", "translation")}
+    for sampler in clip["samplers"]:
+        clock = model["accessors"][sampler["input"]]
+        assert clock["min"] == [0] and clock["max"] == [3.75]
+        assert clock["count"] == 91
