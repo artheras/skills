@@ -36,7 +36,7 @@ def test_gallery_and_all_resources_work_offline(tmp_path):
     gallery = Path(catalog["gallery"])
     assert set(References(gallery).targets) == {
         p["id"] + "/index.html" for p in catalog["packs"]
-    } | {"reference-atlas/index.html", "task-progress/index.html", "change-evidence/index.html", "review-workspace/index.html", "browse-detail/index.html", "motion-feedback/index.html", "form-save/index.html", "material-objects/index.html", "relay-motion/index.html", "design-study/index.html", "website-flow/index.html"}
+    } | {"reference-atlas/index.html", "task-progress/index.html", "change-evidence/index.html", "review-workspace/index.html", "browse-detail/index.html", "motion-feedback/index.html", "form-save/index.html", "material-objects/index.html", "relay-motion/index.html", "design-study/index.html", "website-flow/index.html", "experience-trial/index.html"}
     for item in catalog["packs"]:
         selected = run("resolve", item["id"], "--target", item["target"], cwd=tmp_path)
         assert selected.returncode == 0, selected.stderr
@@ -474,3 +474,56 @@ def test_style_cross_project_observations_rejected_and_review_tracks_contract():
     with_style = json.loads(review_packet({**review, "style_contract_sha256": digest}).stdout)
     assert with_style["review_id"] != before
     assert with_style["implementation_authorized"] is False
+
+
+def run_experience(packet):
+    return subprocess.run([sys.executable, str(SCRIPT), "experience-review"],
+                          input=json.dumps(packet), text=True, capture_output=True)
+
+
+def experience_example():
+    return json.loads((SCRIPT.parents[1] / "assets/experience-trial/experience.example.json").read_text())
+
+
+def test_experience_trial_not_approval_and_contextual_discovery():
+    packet = experience_example()
+    result = run_experience(packet)
+    assert result.returncode == 0, result.stderr
+    data = json.loads(result.stdout)
+    assert data["status"] == "ready_for_human_review"
+    assert data["fictional_fixture"] is True
+    assert data["independently_verified"] is False
+    assert data["implementation_authorized"] is False
+
+
+def test_experience_trial_decoration_does_not_pass():
+    packet = experience_example()
+    packet["proposal"]["result_kind"] = "decoration"
+    packet["checks"]["discovery_changes"] = "fail"
+    data = json.loads(run_experience(packet).stdout)
+    assert data["status"] == "revise"
+    assert set(data["revise"]) == {"visual_change_only", "discovery_changes"}
+
+
+def test_experience_trial_distinguishes_unavailable_reference_and_missing_checks():
+    packet = experience_example()
+    packet["reference"]["access"] = "source_only"
+    packet["proposal"]["content_origin"] = "unverified"
+    packet["checks"]["keyboard"] = "not_run"
+    data = json.loads(run_experience(packet).stdout)
+    assert data["status"] == "needs_evidence"
+    assert set(data["missing_evidence"]) == {
+        "reference_interaction_not_observed_live", "content_not_verified", "keyboard",
+    }
+
+
+def test_experience_trial_requires_direct_path_and_actual_reference_change():
+    packet = experience_example()
+    packet["checks"]["direct_path_same_content"] = "fail"
+    packet["reference"]["access"] = "browser_observed"
+    packet["reference"]["before"] = packet["reference"]["after"]
+    data = json.loads(run_experience(packet).stdout)
+    assert data["status"] == "revise"
+    assert set(data["revise"]) == {"direct_path_same_content", "no_recorded_reference_change"}
+    packet["approved"] = True
+    assert run_experience(packet).returncode == 2

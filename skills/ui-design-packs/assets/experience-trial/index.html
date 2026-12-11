@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field Notes · Experience trial</title><link rel="stylesheet" href="trial.css"><script src="trial.js" defer></script></head><body>
+<header class="top"><a href="../index.html">Aria / Design library</a><span>Interaction study</span></header>
+<main>
+  <header class="intro"><p class="kicker">EXPERIENCE TRIAL / 01</p><h1>What did the visitor find?</h1>
+  <p>Both versions tell the same fictional project story. Compare a changing illustration with an interaction that shows the work behind the decision.</p>
+  <div class="modes" role="group" aria-label="Trial version"><button id="decoration" type="button" aria-pressed="false">A · Decoration</button><button id="discovery" type="button" aria-pressed="true">B · Discovery</button></div></header>
+  <section class="notebook" aria-labelledby="notebook-title">
+    <div class="scene">
+      <p class="kicker">A SHOP’S RETURN SHELF</p><h2 id="notebook-title">Give the next person a clue.</h2>
+      <div class="shelf" id="shelf" data-light="1">
+        <div class="boxes" aria-hidden="true"><span>Intake</span><span>Check</span><span>Restock</span></div>
+        <div class="points" id="points" role="group" aria-label="Explore work decisions">
+          <button type="button" data-record="label" aria-pressed="true">Intake sketch</button>
+          <button type="button" data-record="test" aria-pressed="false">Check result</button>
+          <button type="button" data-record="decision" aria-pressed="false">Restock decision</button>
+        </div>
+        <button type="button" id="move" hidden>Move the light</button>
+      </div>
+      <p class="hint" id="hint">Choose a point to reveal the note for that step.</p>
+    </div>
+    <article class="record" aria-labelledby="record-title">
+      <p id="record-step" class="kicker"></p><h2 id="record-title"></h2><p id="record-copy"></p>
+      <p class="artifact" id="record-artifact"></p><p class="hint" id="status" role="status"></p>
+    </article>
+  </section>
+  <section class="direct" aria-labelledby="direct-title"><h2 id="direct-title">Read the notes directly</h2>
+    <div class="points" role="group" aria-label="Direct note index">
+      <button type="button" data-record="label" aria-pressed="true">Intake sketch</button>
+      <button type="button" data-record="test" aria-pressed="false">Check result</button>
+      <button type="button" data-record="decision" aria-pressed="false">Restock decision</button>
+    </div>
+  </section>
+  <footer>Original offline fixture. The objects and observations are illustrative, not results from a user study.</footer>
+</main></body></html>

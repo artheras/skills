@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import sys
 
+from experience_trial import experience_review
 from style_contract import resolve_style
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
@@ -137,6 +138,9 @@ def website_flow(kind, brief):
         "packet_example": folder / "review-packet.example.json",
         "style_guide": folder / "style-contract.md",
         "style_example": folder / "style-contract.example.json",
+        "experience_protocol": ASSETS / "experience-trial" / "protocol.md",
+        "experience_preview": ASSETS / "experience-trial" / "index.html",
+        "experience_example": ASSETS / "experience-trial" / "experience.example.json",
     }
     if any(not file.is_file() for file in paths.values()):
         raise ValueError("Incomplete website workflow bundle")
@@ -217,6 +221,7 @@ def main(argv=None):
     flow = commands.add_parser("website-flow")
     flow.add_argument("--kind", required=True, choices=("personal", "company"))
     flow.add_argument("--brief", required=True)
+    commands.add_parser("experience-review", help="Check recorded interaction evidence from stdin")
     commands.add_parser("website-style", help="Resolve current-project style rules and compare supplied observations")
     commands.add_parser("website-review", help="Validate a bounded review packet from stdin without authorizing changes")
     select = commands.add_parser("resolve")
@@ -224,7 +229,7 @@ def main(argv=None):
     select.add_argument("--target", required=True, choices=TARGETS)
     args = parser.parse_args(argv)
     if bool(args.command) == args.demo:
-        parser.error("Choose list, references, components, study, website-flow, website-style, website-review, resolve, or --demo")
+        parser.error("Choose list, references, components, study, website-flow, website-style, website-review, experience-review, resolve, or --demo")
     try:
         data = catalog()
         packs = data["packs"]
@@ -242,12 +247,15 @@ def main(argv=None):
             result = references(args.surface)
         elif args.command == "website-flow":
             result = website_flow(args.kind, args.brief)
-        elif args.command in ("website-review", "website-style"):
+        elif args.command in ("website-review", "website-style", "experience-review"):
             raw = sys.stdin.buffer.read(32769)
             if len(raw) > 32768:
                 raise ValueError("Review packet is too large")
             packet = json.loads(raw)
-            result = website_review(packet) if args.command == "website-review" else resolve_style(packet)
+            result = {
+                "website-review": website_review, "website-style": resolve_style,
+                "experience-review": experience_review,
+            }[args.command](packet)
         elif args.command == "study":
             result = study(args.brief)
         elif args.command == "components":
