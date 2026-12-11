@@ -35,7 +35,7 @@ def test_gallery_and_all_resources_work_offline(tmp_path):
     gallery = Path(catalog["gallery"])
     assert set(References(gallery).targets) == {
         p["id"] + "/index.html" for p in catalog["packs"]
-    } | {"reference-atlas/index.html", "task-progress/index.html", "change-evidence/index.html", "review-workspace/index.html", "browse-detail/index.html"}
+    } | {"reference-atlas/index.html", "task-progress/index.html", "change-evidence/index.html", "review-workspace/index.html", "browse-detail/index.html", "motion-feedback/index.html"}
     for item in catalog["packs"]:
         selected = run("resolve", item["id"], "--target", item["target"], cwd=tmp_path)
         assert selected.returncode == 0, selected.stderr
@@ -146,7 +146,7 @@ def test_component_registry_has_self_contained_sources(tmp_path):
     assert result.returncode == 0, result.stderr
     data = json.loads(result.stdout)
     assert data["schema_version"] == "aria.ui-components.v1"
-    assert {c["id"] for c in data["components"]} == {"task-progress", "decision-review", "change-evidence", "browse-detail"}
+    assert {c["id"] for c in data["components"]} == {"task-progress", "decision-review", "change-evidence", "browse-detail", "motion-feedback"}
     selected = json.loads(run("components", "--id", "task-progress", cwd=tmp_path).stdout)
     (component,) = selected["components"]
     assert component["dependencies"] == []
@@ -209,3 +209,18 @@ def test_browse_detail_registry_and_original_offline_art(tmp_path):
     for svg in (first, no_match):
         assert 'viewBox="0 0 168 108"' in svg
         assert "<script" not in svg and "href=" not in svg
+
+
+def test_motion_feedback_catalog_and_assets(tmp_path):
+    result = run("components", "--id", "motion-feedback", cwd=tmp_path)
+    assert result.returncode == 0, result.stderr
+    (entry,) = json.loads(result.stdout)["components"]
+    assert entry["dependencies"] == []
+    assert set(entry["states"]) == {"idle", "working", "complete", "failed"}
+    assert entry["variants"] == ["workflow-feedback", "native-disclosure", "panel-entry"]
+    assets = {k: Path(v) for k, v in entry["assets"].items()}
+    assert all(path.is_file() for path in assets.values())
+    preview = assets["preview_html"]
+    assert all((preview.parent / x.split("#")[0]).is_file()
+               for x in References(preview).targets if not x.startswith("#"))
+    assert "prefers-reduced-motion: reduce" in assets["stylesheet"].read_text()

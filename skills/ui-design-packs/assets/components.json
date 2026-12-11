@@ -97,6 +97,35 @@
         "first_use_svg": "browse-detail/first-use.svg",
         "no_match_svg": "browse-detail/no-match.svg"
       }
+    },
+    {
+      "id": "motion-feedback",
+      "version": "1.0.0",
+      "target": "web",
+      "license": "Apache-2.0",
+      "dependencies": [],
+      "use_when": "Show persistent workflow feedback, progressively disclose detail, or reveal new supporting content.",
+      "avoid_when": "Motion distracts from urgent text or is the only way a user can infer state.",
+      "states": [
+        "idle",
+        "working",
+        "complete",
+        "failed"
+      ],
+      "variants": [
+        "workflow-feedback",
+        "native-disclosure",
+        "panel-entry"
+      ],
+      "assets": {
+        "preview_html": "motion-feedback/index.html",
+        "component": "motion-feedback/feedback.js",
+        "stylesheet": "motion-feedback/motion.css",
+        "preview_logic": "motion-feedback/preview.js",
+        "preview_stylesheet": "motion-feedback/preview.css",
+        "integration_guide": "motion-feedback/integration.md",
+        "type_declarations": "contracts.d.ts"
+      }
     }
   ]
 }
