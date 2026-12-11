@@ -73,3 +73,38 @@ declare const AriaFormSave: {
     onDirtyChange?(dirty: boolean): void;
   }): {isDirty(): boolean; destroy(): void};
 };
+
+export type PassiveComparisonReport = {
+  schema: "arthera.passive_tabletop_timestep_comparison.v1";
+  engine: string;
+  engine_version: string;
+  scene_sha256: string;
+  simulation_only: true;
+  interpretation: "two_timestep_sensitivity_only";
+  coarse: PassiveComparisonRun;
+  fine: PassiveComparisonRun;
+  common_sample_count: number;
+  final_sample_time_s: number;
+  absolute_first_contact_difference_s: number;
+  absolute_final_height_difference_m: number;
+  max_sampled_height_difference_m: number;
+};
+export type PassiveComparisonRun = {
+  timestep_s: number;
+  steps: number;
+  first_contact: { step: number; time_s: number };
+  final_height_m: number;
+};
+export type PassiveReplayBundle = {
+  schema: "aria.passive-timestep-replay.v1";
+  report: PassiveComparisonReport;
+  samples: Array<{ time_s: number; coarse_height_m: number; fine_height_m: number }>;
+};
+export interface SimulationReplayView {
+  load(input: unknown): boolean;
+  stop(): void;
+}
+export interface SimulationReplayAPI {
+  readonly MAX_BYTES: number;
+  mount(element: HTMLElement): SimulationReplayView;
+}

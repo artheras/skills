@@ -25,4 +25,6 @@ Run `aria-skills run ui-design-packs design_packs.py -- materials-for-project < 
 - Show which material helps which specific action and what you decided not to use. Open licensed local files when accessible. Web source is not native source; a native host can borrow behavior and use native components. Keep stills or descriptive content when a video or 3D effect is optional. Never let decorative motion stand in for project proof.
 - Compose with the user's real content and data only within the authorized scope. Check the key interaction, narrow view, keyboard, and any reduced-motion alternative. No shortlist approves implementation or publication.
 
+If an existing project component and the bundled catalog both leave a real gap, consult the [optional read-only external sources](external-materials.md) for the same job. Preserve the user's approved design constraints even when using an external component.
+
 The black example is only its project's input. For a white inventory app, a different project ID and a `#ffffff` rule with `find-and-open-results` and `review-before-submit` lead to different materials and no portfolio styling.

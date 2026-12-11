@@ -61,7 +61,7 @@
     },
     "app-engineering-skills:ui-design-packs": {
       "path": "skills/ui-design-packs",
-      "sha256": "4dcf84320aab3f4d9c80e6367897584bea72b6370a2429050863faea50a07d87",
+      "sha256": "23560f7219f4036b0b13e676fa89c4ceab9668b4df720845d3167a2dd29f1679",
       "version": "0.11.0"
     },
     "app-engineering-skills:ui-design-system": {

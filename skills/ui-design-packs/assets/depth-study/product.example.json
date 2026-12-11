@@ -1,0 +1,8 @@
+{
+  "project":"study-cabinet",
+  "directions":[{"project":"study-cabinet","origin":"user","trait":"background","value":"#ffffff","rule":"require"}],
+  "surface":"web","task":"inspect-object","capabilities":["webgl"],
+  "depth_approved":true,"needs_spatial_interaction":true,"reduced_motion":false,
+  "required_views":["front","rear"],"fallback_views":["front","rear"],"budget_bytes":250000,
+  "model":{"project":"study-cabinet","format":"glb","bytes":96000,"rights_reviewed":true}
+}

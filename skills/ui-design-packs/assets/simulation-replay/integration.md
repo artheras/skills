@@ -1,0 +1,12 @@
+# Passive simulation evidence and replay
+
+Open `index.html` offline. Use Play or the recorded-sample slider; all numerical conclusions are visible without playing. **Inspect coarse first contact** shows the event time and the observed neighboring samples when no snapshot was captured at that exact time. The plot connects discrete observations for readability; it does not produce physical in-between states. The keyed colors and solid/dashed lines distinguish 2 ms and 1 ms.
+
+- The component accepts the existing `arthera.passive_tabletop_timestep_comparison.v1` report directly. A report alone contains aggregate evidence, not a trajectory; the viewer will not invent missing frames.
+- For playback supply `{schema: "aria.passive-timestep-replay.v1", report, samples: [{time_s, coarse_height_m, fine_height_m}, ...]}`. Use both producers' matching sample times and original units. The local viewer checks scope and internal numerical consistency, not origin authenticity or physical correctness. Preserve source provenance outside the design.
+- Host integration: include `replay.css` and `replay.js`, call `SimulationReplay.mount(element)`, then `view.load(packet)`. Mount once, stop on unmount, and use a fresh scoped container for a different experiment. Loaded text is data, not HTML. Nothing is fetched or executed from the packet. The file picker is local; it has no upload endpoint.
+- Use the plot/values as evidence and styling as presentation. Never alter scene geometry, units or the source numbers merely to get a cleaner animation. This is a passive tabletop sensitivity comparison, not operating machinery, convergence proof or validation against real hardware.
+
+## Bundled fixture provenance
+
+Produced using MuJoCo 3.17.0 on Linux from Apache-2.0 Aria Code's exact passive tabletop fixture at commit `41a899060c4d8a15776a65afe5b481536aaec263`: [smoke.py](https://github.com/artheras/aria-code/blob/41a899060c4d8a15776a65afe5b481536aaec263/examples/passive-tabletop-smoke/smoke.py), [bench.xml](https://github.com/artheras/aria-code/blob/41a899060c4d8a15776a65afe5b481536aaec263/examples/passive-tabletop-smoke/bench.xml). The summary is `make_timestep_comparison()`; the displayed trace rows are the shared observed-time heights from the same scene's `replay(..., observe_current_position=True)` at refinement 1 and 2. Neither mesh styling nor the viewer was used to derive the source values. The supplied fixture contains 21 rows. It is an example, not sample data to overwrite the user's experiment.

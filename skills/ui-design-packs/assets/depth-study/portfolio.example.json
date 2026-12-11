@@ -1,0 +1,7 @@
+{
+  "project":"contour-portfolio",
+  "directions":[{"project":"contour-portfolio","origin":"user","trait":"background","value":"#000000","rule":"require"}],
+  "surface":"web","task":"atmosphere","capabilities":["layered-preview","webgl"],
+  "depth_approved":true,"needs_spatial_interaction":false,"reduced_motion":false,
+  "required_views":[],"fallback_views":[],"budget_bytes":null,"model":null
+}

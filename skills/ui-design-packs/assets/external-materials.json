@@ -1,0 +1,41 @@
+{
+  "schema_version": "aria.external-materials.v1",
+  "entries": [
+    {
+      "id": "shadcn-alert-dialog",
+      "job": "review-before-submit",
+      "stack": "react-tailwind",
+      "reason": "Optional dialog primitive for an existing React and Tailwind project; keep the project's own copy, tokens and confirmation rules.",
+      "repository": "shadcn-ui/ui",
+      "commit": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+      "path": "apps/v4/public/r/styles/new-york/alert-dialog.json",
+      "sha256": "7fac1627fbed45517acf027f83df785a7dd00b4954394bc2db837a1d0700f829",
+      "format": "registry-json",
+      "name": "alert-dialog",
+      "license": "MIT",
+      "license_path": "LICENSE.md",
+      "license_sha256": "1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f",
+      "source_files": ["ui/alert-dialog.tsx"],
+      "direct_packages": ["@radix-ui/react-alert-dialog"],
+      "registry_dependencies": ["button"]
+    },
+    {
+      "id": "lucide-search",
+      "job": "find-and-open-results",
+      "stack": "any-web",
+      "reason": "A simple search affordance when the project has no equivalent icon. Keep a visible or accessible search label.",
+      "repository": "lucide-icons/lucide",
+      "commit": "a0a9aa6f81ba6d9edce3d93eef9ca1326d24b3a0",
+      "path": "icons/search.svg",
+      "sha256": "283d371c2e433817bb9c0c8310caa6c77fa4177c0f4f1168d9c83b97af7389dc",
+      "format": "svg",
+      "name": "search",
+      "license": "ISC",
+      "license_path": "LICENSE",
+      "license_sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
+      "source_files": ["icons/search.svg"],
+      "direct_packages": [],
+      "registry_dependencies": []
+    }
+  ]
+}
