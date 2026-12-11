@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Form &amp; Save | Aria Design Packs</title>
+<link rel="stylesheet" href="../motion-feedback/motion.css"><link rel="stylesheet" href="form.css"><link rel="stylesheet" href="preview.css">
+<script src="../motion-feedback/feedback.js" defer></script><script src="form.js" defer></script><script src="preview.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to example</a>
+<header class="top"><a href="../index.html">Aria / Design library</a><span>INTERACTIONS 07</span></header>
+<main id="main">
+  <header class="masthead">
+    <p class="eyebrow">SETTINGS / CHANGE CONTROL</p>
+    <h1>Workspace profile</h1>
+    <p>Make edits with a clear answer to one question: did this version save?</p>
+  </header>
+  <div class="layout">
+    <section class="surface"><h2>Profile details</h2><p class="intro">Update the name, contact, or handoff note for this sample workspace.</p><div id="form"></div></section>
+    <aside class="rail" aria-label="Sample controls">
+      <img src="form-note.svg" width="160" height="112" alt="">
+      <p class="eyebrow">OFFLINE SAMPLE</p><h2>Try a failed save</h2>
+      <p>Change a field, then save. A simulated failure keeps your edits in place so you can retry.</p>
+      <label><input type="checkbox" id="fail" checked> Simulate save failure</label>
+      <button type="button" id="invalid">Load example with field errors</button>
+      <p>No data leaves this page. This sample does not write to storage.</p>
+    </aside>
+  </div>
+</main></body></html>

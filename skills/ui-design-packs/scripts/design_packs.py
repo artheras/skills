@@ -3,9 +3,14 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
+import re
 import sys
+
+from experience_trial import experience_review
+from style_contract import resolve_style
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 TARGETS = ("web", "html-report")
@@ -94,6 +99,113 @@ def resolve(packs, pack_id, target):
     raise ValueError(f"Unknown design pack: {pack_id}. Run list for available IDs.")
 
 
+def study(brief):
+    brief = brief.strip()
+    if not brief or len(brief) > 500:
+        raise ValueError("Supply a brief of 1–500 characters")
+    folder = ASSETS / "design-study"
+    study_assets = {
+        "preview_html": folder / "index.html",
+        "fixture": folder / "fixture.js",
+        "trial_guide": folder / "trial.md",
+    }
+    if any(not path.is_file() for path in study_assets.values()):
+        raise ValueError("Incomplete bundled design study")
+    return {
+        "schema_version": "aria.ui-design-study.v1",
+        "brief": brief,
+        "mode": "fixed_offline_example",
+        "custom_generation": False,
+        "dataset": "synthetic_fy2026_claims",
+        "primary_task": "Find the flagged gross margin and open its source reference.",
+        "directions": [
+            {"id": "workbench", "hierarchy": "claims_first", "audience": "analyst"},
+            {"id": "briefing", "hierarchy": "finding_first", "audience": "reviewer"},
+            {"id": "mixed", "hierarchy": "workbench_intro_finding_first", "audience": "analyst_and_reviewer"},
+        ],
+        "assets": {name: str(path) for name, path in study_assets.items()},
+    }
+
+
+def website_flow(kind, brief):
+    brief = brief.strip()
+    if not brief or len(brief) > 500:
+        raise ValueError("Supply a brief of 1–500 characters")
+    folder = ASSETS / "website-flow"
+    paths = {
+        "preview_html": folder / "index.html",
+        "workflow": folder / "workflow.md",
+        "packet_example": folder / "review-packet.example.json",
+        "style_guide": folder / "style-contract.md",
+        "style_example": folder / "style-contract.example.json",
+        "experience_protocol": ASSETS / "experience-trial" / "protocol.md",
+        "experience_preview": ASSETS / "experience-trial" / "index.html",
+        "experience_example": ASSETS / "experience-trial" / "experience.example.json",
+    }
+    if any(not file.is_file() for file in paths.values()):
+        raise ValueError("Incomplete website workflow bundle")
+    return {
+        "schema_version": "aria.website-design-flow.v1",
+        "kind": kind, "brief": brief, "stage": "research",
+        "primary_actions_to_choose_from": {
+            "personal": ["see selected work", "contact the person"],
+            "company": ["understand the product", "see proof", "request a demo"],
+        }[kind],
+        "preview_query": f"?kind={kind}",
+        "assets": {key: str(file) for key, file in paths.items()},
+        "implementation_authorized": False,
+    }
+
+
+def website_review(packet):
+    """Validate metadata only. An untrusted packet cannot approve work."""
+    keys = {"kind", "brief", "revision", "choice", "scope", "keep", "change", "previews"}
+    if not isinstance(packet, dict) or not keys <= packet.keys() or packet.keys() - (keys | {"style_contract_sha256"}):
+        raise ValueError("Unexpected review packet fields")
+    if "style_contract_sha256" in packet:
+        style_hash = packet["style_contract_sha256"]
+        if not isinstance(style_hash, str) or not re.fullmatch(r"[0-9a-f]{64}", style_hash):
+            raise ValueError("Invalid style contract SHA-256")
+
+    def text(value, limit=500):
+        return isinstance(value, str) and 0 < len(value.strip()) <= limit
+
+    if packet["kind"] not in ("personal", "company") or not text(packet["brief"]):
+        raise ValueError("Expected personal/company and a nonempty brief")
+    if type(packet["revision"]) is not int or not 1 <= packet["revision"] <= 999:
+        raise ValueError("Expected an integer revision from 1 to 999")
+    if not text(packet["choice"], 70):
+        raise ValueError("Identify the chosen direction or explicitly name the combined regions")
+    for key in ("scope", "keep", "change"):
+        value = packet[key]
+        if not isinstance(value, list) or not 1 <= len(value) <= 12 or not all(text(x, 200) for x in value):
+            raise ValueError(f"Provide 1–12 clear entries for {key}")
+    previews = packet["previews"]
+    if not isinstance(previews, dict) or previews.keys() != {"desktop", "mobile"}:
+        raise ValueError("Exactly two delivered previews are required")
+    for device, minimum, maximum in (("desktop", 900, 3840), ("mobile", 240, 600)):
+        fields = previews[device]
+        if not isinstance(fields, dict) or fields.keys() != {"asset", "width", "sha256"}:
+            raise ValueError(f"Missing {device} artifact, width or hash")
+        if not text(fields["asset"], 200) or type(fields["width"]) is not int or not minimum <= fields["width"] <= maximum:
+            raise ValueError(f"Invalid {device} artifact name or preview width")
+        digest = fields["sha256"]
+        if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
+            raise ValueError(f"Invalid {device} SHA-256")
+    if previews["desktop"]["sha256"] == previews["mobile"]["sha256"]:
+        raise ValueError("Provide distinct rendered desktop and mobile previews")
+    digest = hashlib.sha256(json.dumps(packet, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    return {
+        "schema_version": "aria.website-design-review.v1",
+        "review_id": f"site-r{packet['revision']}-{digest[:16]}",
+        "packet_sha256": digest,
+        "scope": packet["scope"],
+        "state": "awaiting_user_approval",
+        "implementation_authorized": False,
+        "artifacts_verified": False,
+    }
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--demo", action="store_true")
@@ -104,12 +216,20 @@ def main(argv=None):
     reference_search.add_argument("--surface", choices=SURFACES)
     component_search = commands.add_parser("components")
     component_search.add_argument("--id")
+    study_command = commands.add_parser("study")
+    study_command.add_argument("--brief", required=True)
+    flow = commands.add_parser("website-flow")
+    flow.add_argument("--kind", required=True, choices=("personal", "company"))
+    flow.add_argument("--brief", required=True)
+    commands.add_parser("experience-review", help="Check recorded interaction evidence from stdin")
+    commands.add_parser("website-style", help="Resolve current-project style rules and compare supplied observations")
+    commands.add_parser("website-review", help="Validate a bounded review packet from stdin without authorizing changes")
     select = commands.add_parser("resolve")
     select.add_argument("id")
     select.add_argument("--target", required=True, choices=TARGETS)
     args = parser.parse_args(argv)
     if bool(args.command) == args.demo:
-        parser.error("Choose list, references, components, resolve, or --demo")
+        parser.error("Choose list, references, components, study, website-flow, website-style, website-review, experience-review, resolve, or --demo")
     try:
         data = catalog()
         packs = data["packs"]
@@ -125,6 +245,19 @@ def main(argv=None):
             }
         elif args.command == "references":
             result = references(args.surface)
+        elif args.command == "website-flow":
+            result = website_flow(args.kind, args.brief)
+        elif args.command in ("website-review", "website-style", "experience-review"):
+            raw = sys.stdin.buffer.read(32769)
+            if len(raw) > 32768:
+                raise ValueError("Review packet is too large")
+            packet = json.loads(raw)
+            result = {
+                "website-review": website_review, "website-style": resolve_style,
+                "experience-review": experience_review,
+            }[args.command](packet)
+        elif args.command == "study":
+            result = study(args.brief)
         elif args.command == "components":
             result = component_catalog(args.id)
         else:

@@ -126,6 +126,101 @@
         "integration_guide": "motion-feedback/integration.md",
         "type_declarations": "contracts.d.ts"
       }
+    },
+    {
+      "id": "form-save",
+      "version": "1.0.0",
+      "target": "web",
+      "license": "Apache-2.0",
+      "dependencies": [
+        "motion-feedback"
+      ],
+      "use_when": "A small settings form must show validation and distinguish saved snapshots from unsaved edits.",
+      "avoid_when": "The form sends consequential changes without a separate review or the host cannot acknowledge persistence.",
+      "states": [
+        "idle",
+        "invalid",
+        "saving",
+        "failed",
+        "saved"
+      ],
+      "variants": [
+        "settings-form"
+      ],
+      "assets": {
+        "preview_html": "form-save/index.html",
+        "component": "form-save/form.js",
+        "stylesheet": "form-save/form.css",
+        "preview_logic": "form-save/preview.js",
+        "preview_stylesheet": "form-save/preview.css",
+        "illustration_svg": "form-save/form-note.svg",
+        "integration_guide": "form-save/integration.md",
+        "type_declarations": "contracts.d.ts"
+      }
+    },
+    {
+      "id": "material-objects",
+      "version": "1.0.0",
+      "target": "web",
+      "license": "Apache-2.0",
+      "dependencies": [],
+      "use_when": "A single product illustration benefits from physical material contrast or needs an editable source mesh.",
+      "avoid_when": "3D would obscure a task, imply unbuilt product hardware, or add runtime weight for a static image.",
+      "states": [
+        "slate",
+        "porcelain"
+      ],
+      "variants": [
+        "studio",
+        "low-angle"
+      ],
+      "assets": {
+        "preview_html": "material-objects/index.html",
+        "stylesheet": "material-objects/studio.css",
+        "preview_logic": "material-objects/studio.js",
+        "integration_guide": "material-objects/integration.md",
+        "slate_glb": "material-objects/slate.glb",
+        "porcelain_glb": "material-objects/porcelain.glb",
+        "slate_studio_png": "material-objects/slate-studio.png",
+        "slate_profile_png": "material-objects/slate-profile.png",
+        "porcelain_studio_png": "material-objects/porcelain-studio.png",
+        "porcelain_profile_png": "material-objects/porcelain-profile.png",
+        "model_source": "material-objects/relay-source.mjs",
+        "render_recipe": "material-objects/render-recipe.html.txt"
+      }
+    },
+    {
+      "id": "relay-motion",
+      "version": "1.0.0",
+      "target": "web",
+      "license": "Apache-2.0",
+      "dependencies": [],
+      "use_when": "A product visual must explain how parts relate through an explicit short reversible animation.",
+      "avoid_when": "The user needs verified mechanical fit or the animation is required to understand otherwise hidden information.",
+      "states": [
+        "assembled",
+        "expanded",
+        "play"
+      ],
+      "variants": [
+        "still-storyboard",
+        "animated-model",
+        "video"
+      ],
+      "assets": {
+        "preview_html": "relay-motion/index.html",
+        "stylesheet": "relay-motion/storyboard.css",
+        "preview_logic": "relay-motion/storyboard.js",
+        "integration_guide": "relay-motion/integration.md",
+        "animated_glb": "relay-motion/relay-open-close.glb",
+        "mp4": "relay-motion/relay-open-close.mp4",
+        "preview_webm": "relay-motion/relay-preview.webm",
+        "assembled_png": "relay-motion/assembled.png",
+        "expanded_png": "relay-motion/expanded.png",
+        "motion_source": "relay-motion/relay-motion.mjs",
+        "material_source": "material-objects/relay-source.mjs",
+        "render_recipe": "relay-motion/render-motion.html.txt"
+      }
     }
   ]
 }

@@ -1,0 +1,24 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+:root { background:#f2f4f6; color:#182c40; font-family:system-ui,sans-serif; }
+* { box-sizing:border-box; }
+body { margin:0; }
+.skip { position:absolute; top:-6rem; left:1rem; z-index:2; color:#183751; background:white; padding:.55rem; }
+.skip:focus { top:1rem; }
+.top { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.4rem 1rem; padding:.9rem max(4vw,1rem); background:white; border-bottom:1px solid #d7dfe7; }
+.top a { color:#1b466e; font-size:.85rem; font-weight:750; text-underline-offset:.17em; }
+.top span,.eyebrow { font:650 .73rem ui-monospace,monospace; letter-spacing:.09em; }
+main { max-width:1100px; margin:auto; padding:clamp(1rem,4vw,3rem); }
+.masthead { background:#172e4a; color:white; padding:clamp(1.2rem,3.4vw,2.5rem); border-radius:13px; margin-bottom:1rem; }
+.masthead p { color:#d3e1f0; margin:.6rem 0 0; line-height:1.5; }
+.masthead h1 { font:400 clamp(2.25rem,6vw,4rem)/1 Georgia,serif; letter-spacing:-.045em; margin:.35rem 0; }
+.layout { display:grid; grid-template-columns:minmax(0,2.35fr) minmax(0,1fr); align-items:start; gap:1rem; }
+.surface,.rail { background:white; border:1px solid #d5dde4; border-radius:11px; min-width:0; padding:clamp(1rem,2.4vw,1.5rem); }
+h2 { margin:0; font-size:1.25rem; letter-spacing:-.025em; }
+.intro,.rail p:not(.eyebrow) { color:#526476; line-height:1.5; font-size:.88rem; margin:.5rem 0 1rem; }
+.rail { background:#f9fafb; }
+.rail img { display:block; max-width:100%; margin:0 0 .6rem; }
+.rail label { min-height:44px; display:flex; align-items:center; gap:.4rem; font-weight:650; font-size:.85rem; }
+.rail button { min-height:44px; padding:.45rem .65rem; border:1px solid #cdd8e4; color:#174778; background:white; border-radius:7px; font:600 .82rem system-ui,sans-serif; cursor:pointer; }
+.rail :is(button,input):focus-visible { outline:2px solid #174778; outline-offset:2px; }
+@media(max-width:47rem) { .layout { grid-template-columns:minmax(0,1fr); } }
+.rail button[aria-disabled="true"] { color:#526476; cursor:default; }

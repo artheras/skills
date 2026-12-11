@@ -1,0 +1,25 @@
+{
+  "reference": {
+    "access": "training_fixture",
+    "source": "Field Notes — the bundled return-shelf study",
+    "action": "Choose Restock decision",
+    "before": "The intake sketch describes a place",
+    "after": "The revised label and its reason are visible",
+    "inference": "The scene may add value by preserving where in the story a decision happened"
+  },
+  "proposal": {
+    "action": "Choose the Restock decision on the shelf",
+    "result": "Open the note that explains why the wording changed",
+    "value_here": "A shelf location alone does not tell the next shift what to do",
+    "loss_if_removed": "The link from the illustrated location to the wording decision disappears, not access to the note",
+    "direct_path": "Read the same Restock decision from the direct note index",
+    "result_kind": "relationship",
+    "content_origin": "fixture"
+  },
+  "checks": {
+    "discovery_changes": "pass",
+    "direct_path_same_content": "pass",
+    "keyboard": "pass",
+    "reduced_motion": "pass"
+  }
+}
