@@ -48,3 +48,9 @@ declare const AriaBrowseDetail: {
   mount(container: HTMLElement, model: AriaBrowseModel, assets?: {firstUse?: string; noMatch?: string}): void;
   selectRows<Row extends AriaBrowseRow>(rows: readonly Row[], query: string, filter: string): Row[];
 };
+
+type AriaMotionState = "idle" | "working" | "complete" | "failed";
+declare const AriaMotionFeedback: {
+  labelFor(state: AriaMotionState): string;
+  mount(container: HTMLElement): {set(state: AriaMotionState, detail?: string): void};
+};

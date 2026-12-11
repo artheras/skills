@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion &amp; Feedback | Aria Design Packs</title>
+<link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="preview.css">
+<script src="feedback.js" defer></script><script src="preview.js" defer></script></head>
+<body>
+<a class="skip" href="#main">Skip to examples</a>
+<header class="bar"><a href="../index.html">Aria / Design library</a><span>INTERACTIONS 06</span></header>
+<main id="main">
+  <header class="masthead">
+    <p class="eyebrow">UI SKILL / INTERACTION STUDIES</p>
+    <h1>Motion with a purpose.</h1>
+    <p>Show where content came from, what’s happening now, and what needs you next.</p>
+  </header>
+  <div class="mode">
+    <p><strong>Motion preference</strong><br><span id="motion-status">Follows your system setting</span></p>
+    <button type="button" id="reduce" aria-pressed="false">Reduce motion here</button>
+  </div>
+  <div class="studies">
+    <section class="study" aria-labelledby="status-card">
+      <p class="eyebrow">01 / WORKFLOW FEEDBACK</p>
+      <h2 id="status-card">Show the outcome</h2>
+      <p class="description">Keep the status in view. Don’t make it disappear before someone can read it.</p>
+      <div id="feedback"></div>
+      <div class="actions">
+        <button type="button" id="start">Run sample check</button>
+        <label><input type="checkbox" id="failure"> Simulate failure</label>
+      </div>
+      <p class="hint">A local demo only. No real checks are run.</p>
+    </section>
+    <section class="study" aria-labelledby="disclosure-card">
+      <p class="eyebrow">02 / DISCLOSURE &amp; ENTRY</p>
+      <h2 id="disclosure-card">Reveal the reason</h2>
+      <p class="description">Keep details nearby and make them easy to open without losing your place.</p>
+      <details class="am-disclosure">
+        <summary>What does this check cover?</summary>
+        <div class="am-disclosure-content">
+          <p>It illustrates a label review for a fictional form. A complete state never means that an external service has verified the result.</p>
+        </div>
+      </details>
+      <button type="button" id="switch">Show handoff note</button>
+      <div id="note" aria-live="polite"><p>Summary: review labels before sharing the draft.</p></div>
+    </section>
+  </div>
+  <footer>Offline examples · System fonts · No animation library</footer>
+</main>
+</body></html>
