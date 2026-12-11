@@ -73,6 +73,7 @@ jobs:
           "$RUNNER_TEMP/skills-runtime/bin/aria-skills" run ui-design-packs design_packs.py -- website-flow --kind personal --brief "Show selected work"
           "$RUNNER_TEMP/skills-runtime/bin/aria-skills" run ui-design-packs design_packs.py -- website-flow --kind company --brief "Explain the product"
           "$RUNNER_TEMP/skills-runtime/bin/aria-skills" run ui-design-packs design_packs.py -- website-review < "$GITHUB_WORKSPACE/skills/ui-design-packs/assets/website-flow/review-packet.example.json"
+          "$RUNNER_TEMP/skills-runtime/bin/aria-skills" run ui-design-packs design_packs.py -- website-style < "$GITHUB_WORKSPACE/skills/ui-design-packs/assets/website-flow/style-contract.example.json"
           "$RUNNER_TEMP/skills-runtime/bin/aria-skills" run profit-engine profit_waterfall.py -- --demo
           "$RUNNER_TEMP/skills-runtime/bin/aria-skills" install profit-engine --dest "$RUNNER_TEMP/agent-skills"
 

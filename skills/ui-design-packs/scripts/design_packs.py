@@ -9,6 +9,8 @@ from pathlib import Path
 import re
 import sys
 
+from style_contract import resolve_style
+
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 TARGETS = ("web", "html-report")
 ATLAS = ASSETS / "reference-atlas"
@@ -133,6 +135,8 @@ def website_flow(kind, brief):
         "preview_html": folder / "index.html",
         "workflow": folder / "workflow.md",
         "packet_example": folder / "review-packet.example.json",
+        "style_guide": folder / "style-contract.md",
+        "style_example": folder / "style-contract.example.json",
     }
     if any(not file.is_file() for file in paths.values()):
         raise ValueError("Incomplete website workflow bundle")
@@ -152,8 +156,12 @@ def website_flow(kind, brief):
 def website_review(packet):
     """Validate metadata only. An untrusted packet cannot approve work."""
     keys = {"kind", "brief", "revision", "choice", "scope", "keep", "change", "previews"}
-    if not isinstance(packet, dict) or packet.keys() != keys:
+    if not isinstance(packet, dict) or not keys <= packet.keys() or packet.keys() - (keys | {"style_contract_sha256"}):
         raise ValueError("Unexpected review packet fields")
+    if "style_contract_sha256" in packet:
+        style_hash = packet["style_contract_sha256"]
+        if not isinstance(style_hash, str) or not re.fullmatch(r"[0-9a-f]{64}", style_hash):
+            raise ValueError("Invalid style contract SHA-256")
 
     def text(value, limit=500):
         return isinstance(value, str) and 0 < len(value.strip()) <= limit
@@ -209,13 +217,14 @@ def main(argv=None):
     flow = commands.add_parser("website-flow")
     flow.add_argument("--kind", required=True, choices=("personal", "company"))
     flow.add_argument("--brief", required=True)
+    commands.add_parser("website-style", help="Resolve current-project style rules and compare supplied observations")
     commands.add_parser("website-review", help="Validate a bounded review packet from stdin without authorizing changes")
     select = commands.add_parser("resolve")
     select.add_argument("id")
     select.add_argument("--target", required=True, choices=TARGETS)
     args = parser.parse_args(argv)
     if bool(args.command) == args.demo:
-        parser.error("Choose list, references, components, study, website-flow, website-review, resolve, or --demo")
+        parser.error("Choose list, references, components, study, website-flow, website-style, website-review, resolve, or --demo")
     try:
         data = catalog()
         packs = data["packs"]
@@ -233,11 +242,12 @@ def main(argv=None):
             result = references(args.surface)
         elif args.command == "website-flow":
             result = website_flow(args.kind, args.brief)
-        elif args.command == "website-review":
+        elif args.command in ("website-review", "website-style"):
             raw = sys.stdin.buffer.read(32769)
             if len(raw) > 32768:
                 raise ValueError("Review packet is too large")
-            result = website_review(json.loads(raw))
+            packet = json.loads(raw)
+            result = website_review(packet) if args.command == "website-review" else resolve_style(packet)
         elif args.command == "study":
             result = study(args.brief)
         elif args.command == "components":
