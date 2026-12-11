@@ -1,0 +1,17 @@
+{
+  "project": "personal-portfolio",
+  "directions": [
+    {"project": "personal-portfolio", "origin": "user", "trait": "background", "value": "#000000", "rule": "require"},
+    {"project": "personal-portfolio", "origin": "user", "trait": "visual-language", "value": "terminal", "rule": "avoid"},
+    {"project": "other-dashboard", "origin": "user", "trait": "background", "value": "#182D48", "rule": "require"},
+    {"project": "personal-portfolio", "origin": "reference", "trait": "interaction", "value": "spatial-navigation", "rule": "suggest"},
+    {"project": "personal-portfolio", "origin": "template", "trait": "visual-language", "value": "terminal", "rule": "require"}
+  ],
+  "observation": {
+    "project": "personal-portfolio",
+    "traits": {
+      "background": ["#101A29"],
+      "visual-language": ["terminal"]
+    }
+  }
+}

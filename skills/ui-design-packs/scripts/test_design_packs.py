@@ -386,3 +386,91 @@ def test_invalid_website_review_packets_are_rejected(case):
         packet["brief"] = "x" * 40000
     result = review_packet(packet)
     assert result.returncode == 2 and not result.stdout
+
+
+def run_style(packet):
+    return subprocess.run([sys.executable, str(SCRIPT), "website-style"],
+                          input=json.dumps(packet), text=True, capture_output=True)
+
+
+def example_style():
+    return json.loads((SCRIPT.parents[1] / "assets/website-flow/style-contract.example.json").read_text())
+
+
+def test_style_regression_rejects_dark_blue_and_terminal():
+    packet = example_style()
+    result = json.loads(run_style(packet).stdout)
+    assert result["audit_status"] == "failed"
+    assert {(x["trait"], x["reason"]) for x in result["failures"]} == {
+        ("background", "expected_exact_background"),
+        ("visual-language", "rejected_trait_present"),
+    }
+    assert len(result["rules"]) == 2
+    assert "#182d48" not in json.dumps(result)
+    assert all(x["origin"] == "user" for x in result["rules"])
+
+
+def test_style_unknown_is_not_a_pass_and_mixed_background_fails():
+    packet = example_style()
+    packet["observation"]["traits"] = {"background": ["#000000"]}
+    result = json.loads(run_style(packet).stdout)
+    assert result["audit_status"] == "not_verified"
+    assert result["unobserved_traits"] == ["visual-language"]
+    packet["observation"]["traits"]["visual-language"] = ["editorial"]
+    result = json.loads(run_style(packet).stdout)
+    assert result["audit_status"] == "matches_reported_observation"
+    assert result["implementation_authorized"] is False
+    assert result["visual_artifact_independently_verified"] is False
+    packet["observation"]["traits"]["background"].append("#101a29")
+    assert json.loads(run_style(packet).stdout)["audit_status"] == "failed"
+
+
+def test_style_does_not_transfer_between_projects():
+    packet = example_style()
+    packet["project"] = "different-storefront"
+    del packet["observation"]
+    assert json.loads(run_style(packet).stdout)["audit_status"] == "no_explicit_constraints"
+    packet["directions"].append({
+        "project": "different-storefront", "origin": "user", "trait": "background",
+        "value": "#FFF4E0", "rule": "require",
+    })
+    packet["observation"] = {"project": "different-storefront", "traits": {"background": ["#fff4e0"]}}
+    result = json.loads(run_style(packet).stdout)
+    assert result["audit_status"] == "matches_reported_observation"
+    assert [rule["value"] for rule in result["rules"]] == ["#fff4e0"]
+
+
+def test_current_user_overrides_conflicting_brand_only():
+    packet = example_style()
+    packet["directions"] += [
+        {"project":"personal-portfolio","origin":"brand","trait":"background","value":"#ffffff","rule":"require"},
+        {"project":"personal-portfolio","origin":"brand","trait":"visual-language","value":"editorial","rule":"require"},
+    ]
+    result = json.loads(run_style(packet).stdout)
+    assert "editorial" in [r["value"] for r in result["rules"]]
+    assert "#ffffff" not in [r["value"] for r in result["rules"]]
+    assert {"origin":"brand","reason":"current_user_direction"} in result["excluded"]
+
+
+def test_style_duplicate_current_preferences_are_not_silently_resolved():
+    packet = example_style()
+    packet["directions"].append({
+        "project": "personal-portfolio", "origin": "user", "trait": "background",
+        "value": "#ffffff", "rule": "require",
+    })
+    result = json.loads(run_style(packet).stdout)
+    assert result["audit_status"] == "clarify_conflict"
+    assert result["conflicts"] == ["background"]
+
+
+def test_style_cross_project_observations_rejected_and_review_tracks_contract():
+    packet = example_style()
+    packet["observation"]["project"] = "unrelated"
+    assert run_style(packet).returncode == 2
+    packet["observation"]["project"] = packet["project"]
+    digest = json.loads(run_style(packet).stdout)["style_contract_sha256"]
+    review = example_packet()
+    before = json.loads(review_packet(review).stdout)["review_id"]
+    with_style = json.loads(review_packet({**review, "style_contract_sha256": digest}).stdout)
+    assert with_style["review_id"] != before
+    assert with_style["implementation_authorized"] is False
