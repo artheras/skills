@@ -5,7 +5,7 @@ description: Browse, select, and apply reusable UI design packs to a user's proj
 
 # UI Design Packs
 
-**For spatial visuals, choose the lightest useful mode.** Read [the depth decision guide](assets/depth-study/guide.md) before proposing 3D. Run `depth-for-project` with the current project’s task, approved style, target capabilities and equivalent still views. Use the live study to compare atmosphere with a real viewpoint task; do not equate graphics support with a need for a model.
+**For spatial visuals, choose the lightest useful mode.** Read [the depth decision guide](assets/depth-study/guide.md) before proposing 3D. Run `depth-for-project` with the current project’s task, approved style, target capabilities and equivalent still views. Use the live study to compare atmosphere with a real viewpoint task; do not equate graphics support with a need for a model. To calibrate visual realism, open [the material and light study](assets/material-study/guide.md) or run `material-study`: same-camera blockout, structure/contact, and material, plus a rear detail. Adapt the material behavior to the actual user object, not the sample cabinet style.
 
 **Choose materials from the project, not from a preset look.** Start with the user's goal, actual content, current brand, and previous design feedback. For a design request with multiple material options, read [contextual material selection](assets/material-selection.md) and run `materials-for-project` for a small, reasoned shortlist. Compose only what helps the user's project; do not use every available asset, and do not apply the Skill's sample aesthetic as a theme.
 
