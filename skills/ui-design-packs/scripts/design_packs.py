@@ -10,6 +10,7 @@ import re
 import sys
 
 from depth_decision import depth_decision
+from design_handoff import pack, resume, strict_json
 from experience_trial import experience_review
 from external_material import STACKS, list_external, review_external
 from material_route import ROUTES, SURFACES as MATERIAL_SURFACES, route_materials
@@ -265,12 +266,17 @@ def main(argv=None):
         related.add_argument("--stack", required=True, choices=STACKS)
     commands.add_parser("depth-for-project", help="Choose flat, layered, or 3D presentation from a scoped brief")
     commands.add_parser("material-study", help="Open a fixed material and lighting calibration study")
+    commands.add_parser("handoff-pack", help="Build a shareable design handoff locally from explicitly selected items")
+    handoff = commands.add_parser("handoff-resume", help="Check a selected handoff and recover a review-only brief")
+    handoff.add_argument("--project", required=True)
+    handoff.add_argument("--surface", required=True)
+    handoff.add_argument("--content-sha256", required=True)
     select = commands.add_parser("resolve")
     select.add_argument("id")
     select.add_argument("--target", required=True, choices=TARGETS)
     args = parser.parse_args(argv)
     if bool(args.command) == args.demo:
-        parser.error("Choose list, references, components, study, website-flow, website-style, website-context, website-review, experience-review, materials-for-project, external-materials, external-review, depth-for-project, material-study, resolve, or --demo")
+        parser.error("Choose list, references, components, study, website-flow, website-style, website-context, website-review, experience-review, materials-for-project, external-materials, external-review, depth-for-project, material-study, handoff-pack, handoff-resume, resolve, or --demo")
     try:
         data = catalog()
         packs = data["packs"]
@@ -301,6 +307,13 @@ def main(argv=None):
                     value, lambda name, target: resolve(packs, name, target),
                     lambda name: component_catalog(name)["components"][0]),
             }[args.command](packet)
+        elif args.command in ("handoff-pack", "handoff-resume"):
+            raw = sys.stdin.buffer.read(32769)
+            if len(raw) > 32768:
+                raise ValueError("Handoff input is too large")
+            packet = strict_json(raw)
+            result = (pack(packet) if args.command == "handoff-pack" else
+                      resume(packet, args.project, args.surface, args.content_sha256))
         elif args.command == "external-materials":
             result = list_external(ASSETS, args.job, args.surface, args.stack)
         elif args.command == "external-review":
