@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Margin Review | Aria Design Study</title>
+<link rel="stylesheet" href="../browse-detail/browse.css"><link rel="stylesheet" href="study.css">
+<script src="../browse-detail/browse.js" defer></script><script src="fixture.js" defer></script><script src="study.js" defer></script></head>
+<body>
+<a class="skip" href="#main">Skip to review</a>
+<header class="toolbar">
+  <div class="brand"><span>ARIA DESIGN STUDY / 01</span><strong>Margin Review</strong></div>
+  <div role="group" aria-label="Design direction">
+    <button type="button" id="workbench" aria-pressed="true">A · Workbench</button>
+    <button type="button" id="briefing" aria-pressed="false">B · Briefing</button>
+    <button type="button" id="mixed" aria-pressed="false">C · Mixed</button>
+  </div>
+</header>
+<main data-direction="workbench" id="main">
+  <header class="intro">
+    <p class="kicker" id="eyebrow"></p>
+    <h1 id="heading"></h1><p id="description"></p>
+    <button type="button" id="open">Open the flagged claim</button>
+  </header>
+  <section class="proof" aria-labelledby="proof-title">
+    <p class="kicker">01 / KEY FINDING</p><h2 id="proof-title">Gross margin</h2>
+    <div class="proof-values" id="metrics"></div>
+    <p class="proof-note" id="proof-note"></p>
+    <button class="source-jump" type="button">Open source excerpt</button>
+  </section>
+  <section class="register" aria-labelledby="register-title">
+    <p class="kicker">02 / CLAIMS REGISTER</p><h2 id="register-title">Check the evidence</h2>
+    <div id="browse"></div>
+    <button class="source-jump" type="button">Open source excerpt</button>
+  </section>
+  <details id="source-excerpt" class="excerpt">
+    <summary>Synthetic source excerpt</summary>
+    <p id="excerpt-note"></p>
+    <table><caption id="excerpt-caption"></caption>
+      <thead><tr><th scope="col">Line item</th><th scope="col">Reported value</th></tr></thead>
+      <tbody><tr><th scope="row">Gross margin</th><td id="excerpt-value"></td></tr></tbody>
+    </table>
+  </details>
+  <footer>Synthetic records only. Preview does not edit data or publish anything.</footer>
+  <noscript>Enable JavaScript to open this interactive offline fixture.</noscript>
+</main>
+</body></html>

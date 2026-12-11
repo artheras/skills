@@ -36,7 +36,7 @@ def test_gallery_and_all_resources_work_offline(tmp_path):
     gallery = Path(catalog["gallery"])
     assert set(References(gallery).targets) == {
         p["id"] + "/index.html" for p in catalog["packs"]
-    } | {"reference-atlas/index.html", "task-progress/index.html", "change-evidence/index.html", "review-workspace/index.html", "browse-detail/index.html", "motion-feedback/index.html", "form-save/index.html", "material-objects/index.html", "relay-motion/index.html"}
+    } | {"reference-atlas/index.html", "task-progress/index.html", "change-evidence/index.html", "review-workspace/index.html", "browse-detail/index.html", "motion-feedback/index.html", "form-save/index.html", "material-objects/index.html", "relay-motion/index.html", "design-study/index.html"}
     for item in catalog["packs"]:
         selected = run("resolve", item["id"], "--target", item["target"], cwd=tmp_path)
         assert selected.returncode == 0, selected.stderr
@@ -306,3 +306,28 @@ def test_relay_motion_assets_and_editable_clip(tmp_path):
         clock = model["accessors"][sampler["input"]]
         assert clock["min"] == [0] and clock["max"] == [3.75]
         assert clock["count"] == 91
+
+
+def test_read_only_study_resolver_exposes_one_fixture_and_three_directions(tmp_path):
+    brief = "复核 FY2026 毛利率"
+    result = run("study", "--brief", brief, cwd=tmp_path)
+    assert result.returncode == 0, result.stderr
+    data = json.loads(result.stdout)
+    assert data["brief"] == brief and data["custom_generation"] is False
+    assert data["dataset"] == "synthetic_fy2026_claims"
+    assert [d["hierarchy"] for d in data["directions"]] == [
+        "claims_first", "finding_first", "workbench_intro_finding_first",
+    ]
+    assets = {k: Path(v) for k, v in data["assets"].items()}
+    assert all(path.is_file() for path in assets.values())
+    preview = assets["preview_html"]
+    links = References(preview).targets
+    assert "../browse-detail/browse.js" in links and "fixture.js" in links
+    assert all((preview.parent / x.split("#")[0]).is_file() for x in links if not x.startswith("#"))
+    assert not list(tmp_path.iterdir())
+
+
+@pytest.mark.parametrize("brief", [" ", "x" * 501])
+def test_study_rejects_empty_or_oversized_brief(brief):
+    result = run("study", "--brief", brief)
+    assert result.returncode == 2 and not result.stdout
