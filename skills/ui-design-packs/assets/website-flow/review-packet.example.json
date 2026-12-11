@@ -1,0 +1,13 @@
+{
+  "kind": "company",
+  "brief": "Explain how a product hands off blocked delivery work to the next shift.",
+  "revision": 2,
+  "choice": "hero-a+proof-b",
+  "scope": ["homepage"],
+  "keep": ["Hero hierarchy and existing brand"],
+  "change": ["Use a walkthrough in the evidence section"],
+  "previews": {
+    "desktop": {"asset": "example-desktop.png", "width": 1440, "sha256": "1111111111111111111111111111111111111111111111111111111111111111"},
+    "mobile": {"asset": "example-mobile.png", "width": 390, "sha256": "2222222222222222222222222222222222222222222222222222222222222222"}
+  }
+}

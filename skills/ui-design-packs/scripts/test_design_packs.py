@@ -36,7 +36,7 @@ def test_gallery_and_all_resources_work_offline(tmp_path):
     gallery = Path(catalog["gallery"])
     assert set(References(gallery).targets) == {
         p["id"] + "/index.html" for p in catalog["packs"]
-    } | {"reference-atlas/index.html", "task-progress/index.html", "change-evidence/index.html", "review-workspace/index.html", "browse-detail/index.html", "motion-feedback/index.html", "form-save/index.html", "material-objects/index.html", "relay-motion/index.html", "design-study/index.html"}
+    } | {"reference-atlas/index.html", "task-progress/index.html", "change-evidence/index.html", "review-workspace/index.html", "browse-detail/index.html", "motion-feedback/index.html", "form-save/index.html", "material-objects/index.html", "relay-motion/index.html", "design-study/index.html", "website-flow/index.html"}
     for item in catalog["packs"]:
         selected = run("resolve", item["id"], "--target", item["target"], cwd=tmp_path)
         assert selected.returncode == 0, selected.stderr
@@ -330,4 +330,59 @@ def test_read_only_study_resolver_exposes_one_fixture_and_three_directions(tmp_p
 @pytest.mark.parametrize("brief", [" ", "x" * 501])
 def test_study_rejects_empty_or_oversized_brief(brief):
     result = run("study", "--brief", brief)
+    assert result.returncode == 2 and not result.stdout
+
+
+@pytest.mark.parametrize("kind,action", [("personal","contact the person"), ("company","request a demo")])
+def test_website_flow_resolves_concepts_without_authorization(kind, action, tmp_path):
+    result = run("website-flow", "--kind", kind, "--brief", "A sample", cwd=tmp_path)
+    assert result.returncode == 0, result.stderr
+    flow = json.loads(result.stdout)
+    assert flow["stage"] == "research" and flow["implementation_authorized"] is False
+    assert action in flow["primary_actions_to_choose_from"]
+    assert flow["preview_query"] == "?kind=" + kind
+    files = {k: Path(v) for k, v in flow["assets"].items()}
+    assert all(p.is_file() for p in files.values())
+    assert all((files["preview_html"].parent / x.split("#")[0]).is_file()
+               for x in References(files["preview_html"]).targets if not x.startswith("#"))
+    assert not list(tmp_path.iterdir())
+
+
+def review_packet(packet):
+    return subprocess.run([sys.executable, str(SCRIPT), "website-review"],
+                          input=json.dumps(packet), text=True, capture_output=True)
+
+
+def example_packet():
+    return json.loads((SCRIPT.parents[1] / "assets/website-flow/review-packet.example.json").read_text())
+
+
+def test_review_id_changes_with_region_scope_or_artifact_and_does_not_authorize():
+    packet = example_packet()
+    result = review_packet(packet)
+    assert result.returncode == 0, result.stderr
+    saved = json.loads(result.stdout)
+    assert saved["state"] == "awaiting_user_approval"
+    assert saved["implementation_authorized"] is False and saved["artifacts_verified"] is False
+    assert json.loads(review_packet(dict(reversed(list(packet.items())))).stdout) == saved
+    for key, value in (("choice", "hero-b+proof-a"), ("scope", ["homepage", "contact"]), ("revision", 3)):
+        assert json.loads(review_packet({**packet, key: value}).stdout)["review_id"] != saved["review_id"]
+    packet["previews"]["mobile"]["sha256"] = "a" * 64
+    assert json.loads(review_packet(packet).stdout)["review_id"] != saved["review_id"]
+
+
+@pytest.mark.parametrize("case", ["forged_approval","missing_view","same_hash","wrong_width","oversized"])
+def test_invalid_website_review_packets_are_rejected(case):
+    packet = example_packet()
+    if case == "forged_approval":
+        packet["approved"] = True
+    elif case == "missing_view":
+        del packet["previews"]["mobile"]
+    elif case == "same_hash":
+        packet["previews"]["mobile"]["sha256"] = packet["previews"]["desktop"]["sha256"]
+    elif case == "wrong_width":
+        packet["previews"]["mobile"]["width"] = 1440
+    else:
+        packet["brief"] = "x" * 40000
+    result = review_packet(packet)
     assert result.returncode == 2 and not result.stdout
