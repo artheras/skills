@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import sys
 
+from depth_decision import depth_decision
 from experience_trial import experience_review
 from external_material import STACKS, list_external, review_external
 from material_route import ROUTES, SURFACES as MATERIAL_SURFACES, route_materials
@@ -130,6 +131,31 @@ def study(brief):
     }
 
 
+def material_study():
+    folder = ASSETS / "material-study"
+    paths = {"preview_html": "index.html", "guide": "guide.md", "editable_source": "scene.mjs"}
+    stages = [
+        ("blockout", "01-blockout.webp", "same-front-camera"),
+        ("structure-and-contact", "02-structure.webp", "same-front-camera"),
+        ("walnut-finish", "03-walnut.webp", "same-front-camera"),
+        ("rear-detail", "04-rear.webp", "different-rear-camera"),
+    ]
+    names = [*paths.values(), *(file for _, file, _ in stages)]
+    if any(not (folder / name).is_file() for name in names):
+        raise ValueError("Incomplete material and light study")
+    return {
+        "schema_version": "aria.ui.material-study.v1",
+        "mode": "original-fictional-offline-renders",
+        "license": "Apache-2.0",
+        "subject": "fictional-walnut-cabinet",
+        "assets": {key: str(folder / value) for key, value in paths.items()},
+        "stages": [{"id": key, "image": str(folder / file), "camera": view}
+                   for key, file, view in stages],
+        "custom_generation": False,
+        "implementation_authorized": False,
+    }
+
+
 def website_flow(kind, brief):
     brief = brief.strip()
     if not brief or len(brief) > 500:
@@ -237,12 +263,14 @@ def main(argv=None):
     for related in (ext, review):
         related.add_argument("--surface", required=True, choices=MATERIAL_SURFACES)
         related.add_argument("--stack", required=True, choices=STACKS)
+    commands.add_parser("depth-for-project", help="Choose flat, layered, or 3D presentation from a scoped brief")
+    commands.add_parser("material-study", help="Open a fixed material and lighting calibration study")
     select = commands.add_parser("resolve")
     select.add_argument("id")
     select.add_argument("--target", required=True, choices=TARGETS)
     args = parser.parse_args(argv)
     if bool(args.command) == args.demo:
-        parser.error("Choose list, references, components, study, website-flow, website-style, website-context, website-review, experience-review, materials-for-project, external-materials, external-review, resolve, or --demo")
+        parser.error("Choose list, references, components, study, website-flow, website-style, website-context, website-review, experience-review, materials-for-project, external-materials, external-review, depth-for-project, material-study, resolve, or --demo")
     try:
         data = catalog()
         packs = data["packs"]
@@ -260,7 +288,7 @@ def main(argv=None):
             result = references(args.surface)
         elif args.command == "website-flow":
             result = website_flow(args.kind, args.brief)
-        elif args.command in ("website-review", "website-style", "experience-review", "website-context", "materials-for-project"):
+        elif args.command in ("website-review", "website-style", "experience-review", "website-context", "materials-for-project", "depth-for-project"):
             raw = sys.stdin.buffer.read(32769)
             if len(raw) > 32768:
                 raise ValueError("Review packet is too large")
@@ -268,6 +296,7 @@ def main(argv=None):
             result = {
                 "website-review": website_review, "website-style": resolve_style,
                 "experience-review": experience_review, "website-context": website_context,
+                "depth-for-project": depth_decision,
                 "materials-for-project": lambda value: route_materials(
                     value, lambda name, target: resolve(packs, name, target),
                     lambda name: component_catalog(name)["components"][0]),
@@ -279,6 +308,8 @@ def main(argv=None):
             if len(raw) > 65536:
                 raise ValueError("External material is too large for review")
             result = review_external(ASSETS, args.id, args.surface, args.stack, raw)
+        elif args.command == "material-study":
+            result = material_study()
         elif args.command == "study":
             result = study(args.brief)
         elif args.command == "components":
