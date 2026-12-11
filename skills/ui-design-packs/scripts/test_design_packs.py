@@ -35,7 +35,7 @@ def test_gallery_and_all_resources_work_offline(tmp_path):
     gallery = Path(catalog["gallery"])
     assert set(References(gallery).targets) == {
         p["id"] + "/index.html" for p in catalog["packs"]
-    } | {"reference-atlas/index.html", "task-progress/index.html", "change-evidence/index.html", "review-workspace/index.html"}
+    } | {"reference-atlas/index.html", "task-progress/index.html", "change-evidence/index.html", "review-workspace/index.html", "browse-detail/index.html"}
     for item in catalog["packs"]:
         selected = run("resolve", item["id"], "--target", item["target"], cwd=tmp_path)
         assert selected.returncode == 0, selected.stderr
@@ -146,7 +146,7 @@ def test_component_registry_has_self_contained_sources(tmp_path):
     assert result.returncode == 0, result.stderr
     data = json.loads(result.stdout)
     assert data["schema_version"] == "aria.ui-components.v1"
-    assert {c["id"] for c in data["components"]} == {"task-progress", "decision-review", "change-evidence"}
+    assert {c["id"] for c in data["components"]} == {"task-progress", "decision-review", "change-evidence", "browse-detail"}
     selected = json.loads(run("components", "--id", "task-progress", cwd=tmp_path).stdout)
     (component,) = selected["components"]
     assert component["dependencies"] == []
@@ -191,3 +191,21 @@ def test_review_workspace_and_type_declarations_are_bundled():
     workspace = Path(entries["change-evidence"]["assets"]["workspace_preview"])
     assert all((workspace.parent / target.split("#")[0]).is_file()
                for target in References(workspace).targets if not target.startswith("#"))
+
+
+def test_browse_detail_registry_and_original_offline_art(tmp_path):
+    result = run("components", "--id", "browse-detail", cwd=tmp_path)
+    assert result.returncode == 0, result.stderr
+    (entry,) = json.loads(result.stdout)["components"]
+    assert entry["variants"] == ["project-board", "resource-library"]
+    assert set(entry["states"]) == {"results", "detail", "first-use", "no-match"}
+    assets = {k: Path(v) for k, v in entry["assets"].items()}
+    assert all(path.is_file() for path in assets.values())
+    preview = assets["preview_html"]
+    assert all((preview.parent / x.split("#")[0]).is_file()
+               for x in References(preview).targets if not x.startswith("#"))
+    first, no_match = (assets[k].read_text() for k in ("first_use_svg", "no_match_svg"))
+    assert first != no_match
+    for svg in (first, no_match):
+        assert 'viewBox="0 0 168 108"' in svg
+        assert "<script" not in svg and "href=" not in svg

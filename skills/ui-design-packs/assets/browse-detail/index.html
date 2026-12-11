@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Browse &amp; Detail | Aria Design Packs</title>
+<link rel="stylesheet" href="browse.css"><link rel="stylesheet" href="preview.css">
+<script src="browse.js" defer></script><script src="preview.js" defer></script></head>
+<body>
+<a class="skip" href="#main">Skip to sample</a>
+<header class="lab">
+  <a href="../index.html">Aria / Design library</a>
+  <div role="group" aria-label="Example">
+    <button type="button" id="projects" aria-pressed="true">Project board</button>
+    <button type="button" id="library" aria-pressed="false">Resource library</button>
+  </div>
+</header>
+<main id="main" data-mode="projects">
+  <header class="hero">
+    <div>
+      <p class="eyebrow" id="eyebrow"></p>
+      <h1 id="title">Browse &amp; Detail</h1>
+      <p id="intro"></p>
+    </div>
+    <div class="issue"><strong id="number"></strong><span id="caption"></span></div>
+  </header>
+  <div id="fixture-controls">
+    <span>OFFLINE SAMPLE</span>
+    <button type="button" id="toggle" aria-pressed="false">Show first-use state</button>
+  </div>
+  <div id="sample"></div>
+  <footer>One component, two visual directions. Sample data only.</footer>
+  <noscript>This offline sample requires JavaScript.</noscript>
+</main></body></html>
