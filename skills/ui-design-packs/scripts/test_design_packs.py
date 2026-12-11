@@ -147,7 +147,7 @@ def test_component_registry_has_self_contained_sources(tmp_path):
     assert result.returncode == 0, result.stderr
     data = json.loads(result.stdout)
     assert data["schema_version"] == "aria.ui-components.v1"
-    assert {c["id"] for c in data["components"]} == {"task-progress", "decision-review", "change-evidence", "browse-detail", "motion-feedback", "form-save", "material-objects", "relay-motion"}
+    assert {c["id"] for c in data["components"]} == {"task-progress", "decision-review", "change-evidence", "browse-detail", "motion-feedback", "form-save", "material-objects", "relay-motion", "simulation-replay"}
     selected = json.loads(run("components", "--id", "task-progress", cwd=tmp_path).stdout)
     (component,) = selected["components"]
     assert component["dependencies"] == []

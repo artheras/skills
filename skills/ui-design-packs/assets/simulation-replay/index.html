@@ -1,0 +1,171 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Replay a physical experiment · Aria UI Skill</title><link rel="stylesheet" href="replay.css">
+<style>
+:root{font:16px system-ui,sans-serif;color:#242118;background:#fbf8f1}*{box-sizing:border-box}.wrap{width:min(940px,calc(100% - 36px));margin:auto;padding:36px 0 52px}.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#67574a;font-weight:650}h1{font:400 clamp(47px,8vw,90px)/.95 Georgia,serif;letter-spacing:-.059em;margin:8px 0 14px}header p{max-width:57ch;color:#564b3c;line-height:1.55}.legend{font-size:12px;color:#514c42}.story{padding-bottom:10px}.input-row{border-top:1px solid #d9d2c6;padding-top:16px;display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center}.input-row label{font-size:13px;margin:0}.input-row input{font:inherit;max-width:min(100%,235px)}.input-row button{margin:0}.noscript{border-block:1px solid #d9d2c6;padding:15px 0}.methods{margin-top:22px}.hero-link{color:#325661;text-underline-offset:3px}
+</style></head><body><main class="wrap sim-replay">
+<header class="story"><p class="eyebrow">Aria · Passive tabletop study</p><h1>One fall, two time steps.</h1><p>Replay the recorded center height of the same ball at 2 ms and 1 ms. The contact event comes from the simulation receipt, independently of the visible sample points.</p><p class="legend"><span style="color:#8a4a32">Solid · coarse</span> &nbsp; <span style="color:#315f69">Dashed · fine</span></p></header>
+<div id="viewer"></div>
+<noscript><p class="noscript">Bundled experiment: at 2 ms and 1 ms, first contact was 0.226 s in both runs. Across 21 matched samples, the largest height gap was 0.981 mm. No sample was captured at exactly 0.226 s. Simulation only; replay requires JavaScript.</p></noscript>
+<div class="input-row" id="import" hidden><label>Open a passive comparison JSON <input type="file" id="upload" accept=".json,application/json"></label><button type="button" id="restore">Return to bundled run</button></div>
+<p class="sim-meta methods">Bundled data: MuJoCo 3.17.0, exact Aria Code fixture at commit 41a899060c4d8a15776a65afe5b481536aaec263. <a class="hero-link" href="https://github.com/artheras/aria-code/pull/539">Read the experiment</a>. No simulator or network runs inside this page.</p>
+</main>
+<script type="application/json" id="bundled">{
+  "report": {
+    "absolute_final_height_difference_m": 0.0,
+    "absolute_first_contact_difference_s": 0.0,
+    "coarse": {
+      "final_height_m": 0.049632818,
+      "final_vertical_speed_m_s": -0.0,
+      "first_contact": {
+        "step": 113,
+        "time_s": 0.226
+      },
+      "steps": 1000,
+      "timestep_s": 0.002
+    },
+    "common_sample_count": 21,
+    "engine": "MuJoCo",
+    "engine_version": "3.17.0",
+    "final_sample_time_s": 2.0,
+    "fine": {
+      "final_height_m": 0.049632818,
+      "final_vertical_speed_m_s": 0.0,
+      "first_contact": {
+        "step": 226,
+        "time_s": 0.226
+      },
+      "steps": 2000,
+      "timestep_s": 0.001
+    },
+    "headless": true,
+    "interpretation": "two_timestep_sensitivity_only",
+    "max_sampled_height_difference_m": 0.000981,
+    "scene_sha256": "3e908d0c62fbf674bb08d72bbeddfea5228fb50ca79a3578784ac0f359cdaf5b",
+    "schema": "arthera.passive_tabletop_timestep_comparison.v1",
+    "simulation_only": true
+  },
+  "samples": [
+    {
+      "coarse_height_m": 0.3,
+      "fine_height_m": 0.3,
+      "time_s": 0.0
+    },
+    {
+      "coarse_height_m": 0.249969,
+      "fine_height_m": 0.2504595,
+      "time_s": 0.1
+    },
+    {
+      "coarse_height_m": 0.101838,
+      "fine_height_m": 0.102819,
+      "time_s": 0.2
+    },
+    {
+      "coarse_height_m": 0.046390565,
+      "fine_height_m": 0.046060224,
+      "time_s": 0.3
+    },
+    {
+      "coarse_height_m": 0.049628873,
+      "fine_height_m": 0.049636207,
+      "time_s": 0.4
+    },
+    {
+      "coarse_height_m": 0.049632903,
+      "fine_height_m": 0.049632872,
+      "time_s": 0.5
+    },
+    {
+      "coarse_height_m": 0.049632818,
+      "fine_height_m": 0.049632817,
+      "time_s": 0.6
+    },
+    {
+      "coarse_height_m": 0.049632818,
+      "fine_height_m": 0.049632818,
+      "time_s": 0.7
+    },
+    {
+      "coarse_height_m": 0.049632818,
+      "fine_height_m": 0.049632818,
+      "time_s": 0.8
+    },
+    {
+      "coarse_height_m": 0.049632818,
+      "fine_height_m": 0.049632818,
+      "time_s": 0.9
+    },
+    {
+      "coarse_height_m": 0.049632818,
+      "fine_height_m": 0.049632818,
+      "time_s": 1.0
+    },
+    {
+      "coarse_height_m": 0.049632818,
+      "fine_height_m": 0.049632818,
+      "time_s": 1.1
+    },
+    {
+      "coarse_height_m": 0.049632818,
+      "fine_height_m": 0.049632818,
+      "time_s": 1.2
+    },
+    {
+      "coarse_height_m": 0.049632818,
+      "fine_height_m": 0.049632818,
+      "time_s": 1.3
+    },
+    {
+      "coarse_height_m": 0.049632818,
+      "fine_height_m": 0.049632818,
+      "time_s": 1.4
+    },
+    {
+      "coarse_height_m": 0.049632818,
+      "fine_height_m": 0.049632818,
+      "time_s": 1.5
+    },
+    {
+      "coarse_height_m": 0.049632818,
+      "fine_height_m": 0.049632818,
+      "time_s": 1.6
+    },
+    {
+      "coarse_height_m": 0.049632818,
+      "fine_height_m": 0.049632818,
+      "time_s": 1.7
+    },
+    {
+      "coarse_height_m": 0.049632818,
+      "fine_height_m": 0.049632818,
+      "time_s": 1.8
+    },
+    {
+      "coarse_height_m": 0.049632818,
+      "fine_height_m": 0.049632818,
+      "time_s": 1.9
+    },
+    {
+      "coarse_height_m": 0.049632818,
+      "fine_height_m": 0.049632818,
+      "time_s": 2.0
+    }
+  ],
+  "schema": "aria.passive-timestep-replay.v1"
+}</script><script src="replay.js"></script>
+<script>
+(() => {
+ const view=SimulationReplay.mount(document.getElementById('viewer'));
+ const sample=JSON.parse(document.getElementById('bundled').textContent);
+ const upload=document.getElementById('upload');
+ let generation=0;
+ view.load(sample);document.getElementById('import').hidden=false;
+ upload.addEventListener('change',async()=>{
+   const file=upload.files?.[0];if(!file)return;
+   const token=++generation;
+   if(file.size>SimulationReplay.MAX_BYTES){view.load(null);return;}
+   try{const raw=JSON.parse(await file.text());if(token===generation)view.load(raw);}
+   catch{if(token===generation)view.load(null);}
+ });
+ document.getElementById('restore').addEventListener('click',()=>{++generation;upload.value='';view.load(sample);});
+})();
+</script></body></html>
