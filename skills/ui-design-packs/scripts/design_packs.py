@@ -10,6 +10,7 @@ import re
 import sys
 
 from experience_trial import experience_review
+from material_route import route_materials
 from style_contract import resolve_style
 from website_context import website_context
 
@@ -226,13 +227,14 @@ def main(argv=None):
     commands.add_parser("experience-review", help="Check recorded interaction evidence from stdin")
     commands.add_parser("website-style", help="Resolve current-project style rules and compare supplied observations")
     commands.add_parser("website-context", help="Check curated conversation context and story candidates from stdin")
+    commands.add_parser("materials-for-project", help="Shortlist existing materials from a scoped project brief")
     commands.add_parser("website-review", help="Validate a bounded review packet from stdin without authorizing changes")
     select = commands.add_parser("resolve")
     select.add_argument("id")
     select.add_argument("--target", required=True, choices=TARGETS)
     args = parser.parse_args(argv)
     if bool(args.command) == args.demo:
-        parser.error("Choose list, references, components, study, website-flow, website-style, website-context, website-review, experience-review, resolve, or --demo")
+        parser.error("Choose list, references, components, study, website-flow, website-style, website-context, website-review, experience-review, materials-for-project, resolve, or --demo")
     try:
         data = catalog()
         packs = data["packs"]
@@ -250,7 +252,7 @@ def main(argv=None):
             result = references(args.surface)
         elif args.command == "website-flow":
             result = website_flow(args.kind, args.brief)
-        elif args.command in ("website-review", "website-style", "experience-review", "website-context"):
+        elif args.command in ("website-review", "website-style", "experience-review", "website-context", "materials-for-project"):
             raw = sys.stdin.buffer.read(32769)
             if len(raw) > 32768:
                 raise ValueError("Review packet is too large")
@@ -258,6 +260,9 @@ def main(argv=None):
             result = {
                 "website-review": website_review, "website-style": resolve_style,
                 "experience-review": experience_review, "website-context": website_context,
+                "materials-for-project": lambda value: route_materials(
+                    value, lambda name, target: resolve(packs, name, target),
+                    lambda name: component_catalog(name)["components"][0]),
             }[args.command](packet)
         elif args.command == "study":
             result = study(args.brief)
