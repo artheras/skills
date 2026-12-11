@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import sys
 
+from depth_decision import depth_decision
 from experience_trial import experience_review
 from external_material import STACKS, list_external, review_external
 from material_route import ROUTES, SURFACES as MATERIAL_SURFACES, route_materials
@@ -237,12 +238,13 @@ def main(argv=None):
     for related in (ext, review):
         related.add_argument("--surface", required=True, choices=MATERIAL_SURFACES)
         related.add_argument("--stack", required=True, choices=STACKS)
+    commands.add_parser("depth-for-project", help="Choose flat, layered, or 3D presentation from a scoped brief")
     select = commands.add_parser("resolve")
     select.add_argument("id")
     select.add_argument("--target", required=True, choices=TARGETS)
     args = parser.parse_args(argv)
     if bool(args.command) == args.demo:
-        parser.error("Choose list, references, components, study, website-flow, website-style, website-context, website-review, experience-review, materials-for-project, external-materials, external-review, resolve, or --demo")
+        parser.error("Choose list, references, components, study, website-flow, website-style, website-context, website-review, experience-review, materials-for-project, external-materials, external-review, depth-for-project, resolve, or --demo")
     try:
         data = catalog()
         packs = data["packs"]
@@ -260,7 +262,7 @@ def main(argv=None):
             result = references(args.surface)
         elif args.command == "website-flow":
             result = website_flow(args.kind, args.brief)
-        elif args.command in ("website-review", "website-style", "experience-review", "website-context", "materials-for-project"):
+        elif args.command in ("website-review", "website-style", "experience-review", "website-context", "materials-for-project", "depth-for-project"):
             raw = sys.stdin.buffer.read(32769)
             if len(raw) > 32768:
                 raise ValueError("Review packet is too large")
@@ -268,6 +270,7 @@ def main(argv=None):
             result = {
                 "website-review": website_review, "website-style": resolve_style,
                 "experience-review": experience_review, "website-context": website_context,
+                "depth-for-project": depth_decision,
                 "materials-for-project": lambda value: route_materials(
                     value, lambda name, target: resolve(packs, name, target),
                     lambda name: component_catalog(name)["components"][0]),
