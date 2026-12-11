@@ -94,6 +94,34 @@ def resolve(packs, pack_id, target):
     raise ValueError(f"Unknown design pack: {pack_id}. Run list for available IDs.")
 
 
+def study(brief):
+    brief = brief.strip()
+    if not brief or len(brief) > 500:
+        raise ValueError("Supply a brief of 1–500 characters")
+    folder = ASSETS / "design-study"
+    study_assets = {
+        "preview_html": folder / "index.html",
+        "fixture": folder / "fixture.js",
+        "trial_guide": folder / "trial.md",
+    }
+    if any(not path.is_file() for path in study_assets.values()):
+        raise ValueError("Incomplete bundled design study")
+    return {
+        "schema_version": "aria.ui-design-study.v1",
+        "brief": brief,
+        "mode": "fixed_offline_example",
+        "custom_generation": False,
+        "dataset": "synthetic_fy2026_claims",
+        "primary_task": "Find the flagged gross margin and open its source reference.",
+        "directions": [
+            {"id": "workbench", "hierarchy": "claims_first", "audience": "analyst"},
+            {"id": "briefing", "hierarchy": "finding_first", "audience": "reviewer"},
+            {"id": "mixed", "hierarchy": "workbench_intro_finding_first", "audience": "analyst_and_reviewer"},
+        ],
+        "assets": {name: str(path) for name, path in study_assets.items()},
+    }
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--demo", action="store_true")
@@ -104,12 +132,14 @@ def main(argv=None):
     reference_search.add_argument("--surface", choices=SURFACES)
     component_search = commands.add_parser("components")
     component_search.add_argument("--id")
+    study_command = commands.add_parser("study")
+    study_command.add_argument("--brief", required=True)
     select = commands.add_parser("resolve")
     select.add_argument("id")
     select.add_argument("--target", required=True, choices=TARGETS)
     args = parser.parse_args(argv)
     if bool(args.command) == args.demo:
-        parser.error("Choose list, references, components, resolve, or --demo")
+        parser.error("Choose list, references, components, study, resolve, or --demo")
     try:
         data = catalog()
         packs = data["packs"]
@@ -125,6 +155,8 @@ def main(argv=None):
             }
         elif args.command == "references":
             result = references(args.surface)
+        elif args.command == "study":
+            result = study(args.brief)
         elif args.command == "components":
             result = component_catalog(args.id)
         else:
