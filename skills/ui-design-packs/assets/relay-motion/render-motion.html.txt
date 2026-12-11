@@ -1,0 +1,56 @@
+<!doctype html><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import {GLTFExporter} from "three/addons/exporters/GLTFExporter.js";
+import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
+import {animatedRelay,duration,fullyOpen,fps} from "./relay-motion.mjs";
+const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(720,720);
+renderer.setClearColor(0,0);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=.96;
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFShadowMap;
+const scene=new THREE.Scene(), env=new RoomEnvironment();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(env,.03).texture;
+scene.environmentIntensity=.79;
+env.dispose();
+function light(color,intensity,x,y,z,shadow=false){
+ const l=new THREE.DirectionalLight(color,intensity);
+ l.position.set(x,y,z);l.castShadow=shadow;
+ if(shadow){
+   l.shadow.mapSize.set(1024,1024);
+   Object.assign(l.shadow.camera,{left:-2,right:2,top:2,bottom:-2,near:.1,far:15});
+   l.shadow.normalBias=.018;l.shadow.bias=-.00015;
+ }
+ scene.add(l);
+}
+light(0xffeed8,2.25,-3,6,5,true);
+light(0xe2edff,1.35,4,2,-4);
+scene.add(new THREE.HemisphereLight(0xf5f8ff,0x536776,.65));
+const camera=new THREE.OrthographicCamera(-1.74,1.74,1.74,-1.74,.1,30);
+camera.position.set(4.3,3.45,5.7);
+camera.lookAt(0,.79,0);
+const {object,clip}=animatedRelay();
+scene.add(object);
+const mixer=new THREE.AnimationMixer(object);
+mixer.clipAction(clip).setLoop(THREE.LoopOnce,1).play().clampWhenFinished=true;
+function frame(t,transparent=true){
+ mixer.setTime(0);
+ const action=mixer.clipAction(clip);
+ action.reset().setLoop(THREE.LoopOnce,1).play().clampWhenFinished=true;
+ mixer.setTime(Math.min(duration,Math.max(0,t)));
+ scene.background=transparent?null:new THREE.Color(0xc8d2de);
+ renderer.render(scene,camera);
+ return renderer.domElement.toDataURL("image/png").split(",")[1];
+}
+function enc(buf){const u=new Uint8Array(buf);let s="";for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s);}
+window.relayFrame=frame;
+window.relayMotionBundle=async()=>{
+ mixer.stopAllAction();
+ const glb=enc(await new GLTFExporter().parseAsync(object,{binary:true,animations:[clip]}));
+ return {glb,assembled:frame(0),expanded:frame(fullyOpen),duration,fps};
+};
+</script>
