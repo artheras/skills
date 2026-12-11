@@ -67,6 +67,7 @@ jobs:
           "$RUNNER_TEMP/skills-runtime/bin/aria-skills" run ui-design-packs design_packs.py -- components --id browse-detail
           "$RUNNER_TEMP/skills-runtime/bin/aria-skills" run ui-design-packs design_packs.py -- components --id motion-feedback
           "$RUNNER_TEMP/skills-runtime/bin/aria-skills" run ui-design-packs design_packs.py -- components --id form-save
+          "$RUNNER_TEMP/skills-runtime/bin/aria-skills" run ui-design-packs design_packs.py -- components --id material-objects
           "$RUNNER_TEMP/skills-runtime/bin/aria-skills" run profit-engine profit_waterfall.py -- --demo
           "$RUNNER_TEMP/skills-runtime/bin/aria-skills" install profit-engine --dest "$RUNNER_TEMP/agent-skills"
 
