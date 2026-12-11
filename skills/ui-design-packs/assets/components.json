@@ -221,6 +221,32 @@
         "material_source": "material-objects/relay-source.mjs",
         "render_recipe": "relay-motion/render-motion.html.txt"
       }
+    },
+    {
+      "id": "simulation-replay",
+      "version": "1.0.0",
+      "target": "web",
+      "license": "Apache-2.0",
+      "dependencies": [],
+      "use_when": "A passive simulation result needs a read-only comparison with actual recorded samples.",
+      "avoid_when": "The request is to control hardware, infer missing states, or validate real physical behavior.",
+      "states": [
+        "summary-only",
+        "trace",
+        "invalid"
+      ],
+      "variants": [
+        "recorded-sample-replay",
+        "static-summary"
+      ],
+      "assets": {
+        "preview_html": "simulation-replay/index.html",
+        "component": "simulation-replay/replay.js",
+        "stylesheet": "simulation-replay/replay.css",
+        "integration_guide": "simulation-replay/integration.md",
+        "fixture": "simulation-replay/tabletop.json",
+        "type_declarations": "contracts.d.ts"
+      }
     }
   ]
 }

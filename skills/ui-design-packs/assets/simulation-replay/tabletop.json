@@ -1,0 +1,144 @@
+{
+  "report": {
+    "absolute_final_height_difference_m": 0.0,
+    "absolute_first_contact_difference_s": 0.0,
+    "coarse": {
+      "final_height_m": 0.049632818,
+      "final_vertical_speed_m_s": -0.0,
+      "first_contact": {
+        "step": 113,
+        "time_s": 0.226
+      },
+      "steps": 1000,
+      "timestep_s": 0.002
+    },
+    "common_sample_count": 21,
+    "engine": "MuJoCo",
+    "engine_version": "3.17.0",
+    "final_sample_time_s": 2.0,
+    "fine": {
+      "final_height_m": 0.049632818,
+      "final_vertical_speed_m_s": 0.0,
+      "first_contact": {
+        "step": 226,
+        "time_s": 0.226
+      },
+      "steps": 2000,
+      "timestep_s": 0.001
+    },
+    "headless": true,
+    "interpretation": "two_timestep_sensitivity_only",
+    "max_sampled_height_difference_m": 0.000981,
+    "scene_sha256": "3e908d0c62fbf674bb08d72bbeddfea5228fb50ca79a3578784ac0f359cdaf5b",
+    "schema": "arthera.passive_tabletop_timestep_comparison.v1",
+    "simulation_only": true
+  },
+  "samples": [
+    {
+      "coarse_height_m": 0.3,
+      "fine_height_m": 0.3,
+      "time_s": 0.0
+    },
+    {
+      "coarse_height_m": 0.249969,
+      "fine_height_m": 0.2504595,
+      "time_s": 0.1
+    },
+    {
+      "coarse_height_m": 0.101838,
+      "fine_height_m": 0.102819,
+      "time_s": 0.2
+    },
+    {
+      "coarse_height_m": 0.046390565,
+      "fine_height_m": 0.046060224,
+      "time_s": 0.3
+    },
+    {
+      "coarse_height_m": 0.049628873,
+      "fine_height_m": 0.049636207,
+      "time_s": 0.4
+    },
+    {
+      "coarse_height_m": 0.049632903,
+      "fine_height_m": 0.049632872,
+      "time_s": 0.5
+    },
+    {
+      "coarse_height_m": 0.049632818,
+      "fine_height_m": 0.049632817,
+      "time_s": 0.6
+    },
+    {
+      "coarse_height_m": 0.049632818,
+      "fine_height_m": 0.049632818,
+      "time_s": 0.7
+    },
+    {
+      "coarse_height_m": 0.049632818,
+      "fine_height_m": 0.049632818,
+      "time_s": 0.8
+    },
+    {
+      "coarse_height_m": 0.049632818,
+      "fine_height_m": 0.049632818,
+      "time_s": 0.9
+    },
+    {
+      "coarse_height_m": 0.049632818,
+      "fine_height_m": 0.049632818,
+      "time_s": 1.0
+    },
+    {
+      "coarse_height_m": 0.049632818,
+      "fine_height_m": 0.049632818,
+      "time_s": 1.1
+    },
+    {
+      "coarse_height_m": 0.049632818,
+      "fine_height_m": 0.049632818,
+      "time_s": 1.2
+    },
+    {
+      "coarse_height_m": 0.049632818,
+      "fine_height_m": 0.049632818,
+      "time_s": 1.3
+    },
+    {
+      "coarse_height_m": 0.049632818,
+      "fine_height_m": 0.049632818,
+      "time_s": 1.4
+    },
+    {
+      "coarse_height_m": 0.049632818,
+      "fine_height_m": 0.049632818,
+      "time_s": 1.5
+    },
+    {
+      "coarse_height_m": 0.049632818,
+      "fine_height_m": 0.049632818,
+      "time_s": 1.6
+    },
+    {
+      "coarse_height_m": 0.049632818,
+      "fine_height_m": 0.049632818,
+      "time_s": 1.7
+    },
+    {
+      "coarse_height_m": 0.049632818,
+      "fine_height_m": 0.049632818,
+      "time_s": 1.8
+    },
+    {
+      "coarse_height_m": 0.049632818,
+      "fine_height_m": 0.049632818,
+      "time_s": 1.9
+    },
+    {
+      "coarse_height_m": 0.049632818,
+      "fine_height_m": 0.049632818,
+      "time_s": 2.0
+    }
+  ],
+  "schema": "aria.passive-timestep-replay.v1"
+}
