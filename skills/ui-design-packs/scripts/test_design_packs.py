@@ -35,7 +35,7 @@ def test_gallery_and_all_resources_work_offline(tmp_path):
     gallery = Path(catalog["gallery"])
     assert set(References(gallery).targets) == {
         p["id"] + "/index.html" for p in catalog["packs"]
-    } | {"reference-atlas/index.html", "task-progress/index.html", "change-evidence/index.html", "review-workspace/index.html", "browse-detail/index.html", "motion-feedback/index.html"}
+    } | {"reference-atlas/index.html", "task-progress/index.html", "change-evidence/index.html", "review-workspace/index.html", "browse-detail/index.html", "motion-feedback/index.html", "form-save/index.html"}
     for item in catalog["packs"]:
         selected = run("resolve", item["id"], "--target", item["target"], cwd=tmp_path)
         assert selected.returncode == 0, selected.stderr
@@ -146,7 +146,7 @@ def test_component_registry_has_self_contained_sources(tmp_path):
     assert result.returncode == 0, result.stderr
     data = json.loads(result.stdout)
     assert data["schema_version"] == "aria.ui-components.v1"
-    assert {c["id"] for c in data["components"]} == {"task-progress", "decision-review", "change-evidence", "browse-detail", "motion-feedback"}
+    assert {c["id"] for c in data["components"]} == {"task-progress", "decision-review", "change-evidence", "browse-detail", "motion-feedback", "form-save"}
     selected = json.loads(run("components", "--id", "task-progress", cwd=tmp_path).stdout)
     (component,) = selected["components"]
     assert component["dependencies"] == []
@@ -224,3 +224,17 @@ def test_motion_feedback_catalog_and_assets(tmp_path):
     assert all((preview.parent / x.split("#")[0]).is_file()
                for x in References(preview).targets if not x.startswith("#"))
     assert "prefers-reduced-motion: reduce" in assets["stylesheet"].read_text()
+
+
+def test_form_save_registry_uses_existing_feedback(tmp_path):
+    result = run("components", "--id", "form-save", cwd=tmp_path)
+    assert result.returncode == 0, result.stderr
+    (entry,) = json.loads(result.stdout)["components"]
+    assert entry["dependencies"] == ["motion-feedback"]
+    assert set(entry["states"]) == {"idle", "invalid", "saving", "failed", "saved"}
+    assets = {k: Path(v) for k, v in entry["assets"].items()}
+    assert all(path.is_file() for path in assets.values())
+    preview = assets["preview_html"]
+    links = References(preview).targets
+    assert "../motion-feedback/feedback.js" in links
+    assert all((preview.parent / x.split("#")[0]).is_file() for x in links if not x.startswith("#"))

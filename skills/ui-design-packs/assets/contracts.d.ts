@@ -54,3 +54,22 @@ declare const AriaMotionFeedback: {
   labelFor(state: AriaMotionState): string;
   mount(container: HTMLElement): {set(state: AriaMotionState, detail?: string): void};
 };
+
+interface AriaFormField {
+  id: string;
+  kind: "text" | "email" | "textarea";
+  label: string;
+  value?: string;
+  hint?: string;
+  required?: boolean;
+}
+type AriaSaveSnapshot = Readonly<Record<string, string>>;
+type AriaSaveResult = {status: "saved" | "failed"};
+declare const AriaFormSave: {
+  inspectFields(fields: readonly AriaFormField[]): void;
+  difference(left: AriaSaveSnapshot, right: AriaSaveSnapshot): boolean;
+  mount(container: HTMLElement, model: {title: string; fields: readonly AriaFormField[]}, hooks: {
+    onSave(snapshot: AriaSaveSnapshot): AriaSaveResult | Promise<AriaSaveResult>;
+    onDirtyChange?(dirty: boolean): void;
+  }): {isDirty(): boolean; destroy(): void};
+};

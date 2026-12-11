@@ -1,0 +1,22 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+.afs { --afs-border:#d5dde4; --afs-ink:#192c40; --afs-muted:#526476; --afs-warning:#902f29; --afs-link:#174778; color:var(--afs-ink); display:grid; gap:1rem; min-width:0; overflow-wrap:anywhere; }
+.afs [hidden] { display:none!important; }
+.afs-fields { display:grid; gap:1rem; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.afs-field:has(textarea) { grid-column:1/-1; }
+.afs-field label { font-weight:700; font-size:.9em; }
+.afs-required { margin-inline-start:.5rem; font-size:.72em; color:var(--afs-muted); }
+.afs input,.afs textarea { box-sizing:border-box; display:block; min-height:44px; width:100%; margin:.4rem 0 0; padding:.6rem .75rem; border:1px solid var(--afs-border); border-radius:7px; background:white; color:var(--afs-ink); font:inherit; }
+.afs textarea { resize:vertical; }
+.afs input[aria-invalid],.afs textarea[aria-invalid] { border-color:var(--afs-warning); }
+.afs-help,.afs-error { margin:.35rem 0 0; min-height:0; font-size:.79em; color:var(--afs-muted); line-height:1.5; }
+.afs-error { color:var(--afs-warning); }
+.afs-errors { border:1px solid #e1b9b3; border-radius:8px; background:#fff4f1; padding:.75rem 1rem; font-size:.88em; }
+.afs-errors ul { display:flex; flex-wrap:wrap; gap:.5rem 1.25rem; margin:.55rem 0 0; padding-inline-start:1.1rem; }
+.afs-errors a { color:var(--afs-warning); text-underline-offset:.15em; }
+.afs :is(button,a,input,textarea):focus-visible { outline:2px solid var(--afs-link); outline-offset:2px; }
+.afs-feedback .am-feedback { --am-paper:#f7f9fc; }
+.afs-footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem 1rem; }
+.afs-dirty { color:var(--afs-muted); font-size:.85em; margin:0; }
+.afs-save { min-height:44px; padding:.6rem .85rem; color:#fff; background:#183f68; border:0; border-radius:7px; font:650 .9em system-ui,sans-serif; cursor:pointer; }
+.afs-save[aria-disabled="true"] { background:#e8eef4; color:#4d6071; cursor:default; }
+@media(max-width:40rem) { .afs-fields { grid-template-columns:minmax(0,1fr); } }

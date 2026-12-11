@@ -126,6 +126,37 @@
         "integration_guide": "motion-feedback/integration.md",
         "type_declarations": "contracts.d.ts"
       }
+    },
+    {
+      "id": "form-save",
+      "version": "1.0.0",
+      "target": "web",
+      "license": "Apache-2.0",
+      "dependencies": [
+        "motion-feedback"
+      ],
+      "use_when": "A small settings form must show validation and distinguish saved snapshots from unsaved edits.",
+      "avoid_when": "The form sends consequential changes without a separate review or the host cannot acknowledge persistence.",
+      "states": [
+        "idle",
+        "invalid",
+        "saving",
+        "failed",
+        "saved"
+      ],
+      "variants": [
+        "settings-form"
+      ],
+      "assets": {
+        "preview_html": "form-save/index.html",
+        "component": "form-save/form.js",
+        "stylesheet": "form-save/form.css",
+        "preview_logic": "form-save/preview.js",
+        "preview_stylesheet": "form-save/preview.css",
+        "illustration_svg": "form-save/form-note.svg",
+        "integration_guide": "form-save/integration.md",
+        "type_declarations": "contracts.d.ts"
+      }
     }
   ]
 }

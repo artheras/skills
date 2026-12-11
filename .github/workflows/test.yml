@@ -66,6 +66,7 @@ jobs:
           "$RUNNER_TEMP/skills-runtime/bin/aria-skills" run ui-design-packs design_packs.py -- components --id change-evidence
           "$RUNNER_TEMP/skills-runtime/bin/aria-skills" run ui-design-packs design_packs.py -- components --id browse-detail
           "$RUNNER_TEMP/skills-runtime/bin/aria-skills" run ui-design-packs design_packs.py -- components --id motion-feedback
+          "$RUNNER_TEMP/skills-runtime/bin/aria-skills" run ui-design-packs design_packs.py -- components --id form-save
           "$RUNNER_TEMP/skills-runtime/bin/aria-skills" run profit-engine profit_waterfall.py -- --demo
           "$RUNNER_TEMP/skills-runtime/bin/aria-skills" install profit-engine --dest "$RUNNER_TEMP/agent-skills"
 
@@ -740,4 +741,4 @@ jobs:
           node --check ../assets/task-progress/preview.js
           node --check ../assets/change-evidence/preview.js
           node --check ../assets/review-workspace/workspace.js
-          node --test test_progress_fixture.cjs test_change_evidence.cjs test_browse_detail.cjs test_motion_feedback.cjs
+          node --test test_progress_fixture.cjs test_change_evidence.cjs test_browse_detail.cjs test_motion_feedback.cjs test_form_save.cjs
