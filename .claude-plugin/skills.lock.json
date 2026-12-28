@@ -4,6 +4,11 @@
   "repository": "https://github.com/artheras/skills",
   "catalog_version": "0.11.0",
   "skills": {
+    "app-engineering-skills:3d-modeling": {
+      "path": "skills/3d-modeling",
+      "sha256": "0f7f8cf97fe3fe4ef9ca6700e3473e0af471355c85a2a1e02f2b5daa6034db5e",
+      "version": "0.11.0"
+    },
     "app-engineering-skills:ai-generated-ui-craft": {
       "path": "skills/ai-generated-ui-craft",
       "sha256": "a6f07fe84bdb4a6801d72d5378b30b8a7c5bfbfa1adcf6645026442de5dba06c",
@@ -104,9 +109,19 @@
       "sha256": "89f432005769446868d17365d726d4cbf4ede057ddfeefe72d3004e252d46e2a",
       "version": "0.11.0"
     },
+    "enterprise-operations-skills:career-copilot": {
+      "path": "skills/career-copilot",
+      "sha256": "b8674c7f7424a980eba0c887f27ca6659f91fa936a26e5ae1e67989f1d74bb0c",
+      "version": "0.11.0"
+    },
     "enterprise-operations-skills:devops-incident-responder": {
       "path": "skills/devops-incident-responder",
       "sha256": "c320cd5d9175c9c66c44ae5f17b2a3508eb3461830f2e90d0722b428d61c4b5e",
+      "version": "0.11.0"
+    },
+    "enterprise-operations-skills:document-studio": {
+      "path": "skills/document-studio",
+      "sha256": "3330cd8e3600d46e98fc1fbeb9959d3115fd06a6ffff3610570d56de10b7f32b",
       "version": "0.11.0"
     },
     "enterprise-operations-skills:enterprise-legal-audit": {
@@ -182,6 +197,11 @@
     "quant-research-skills:risk-assessment": {
       "path": "skills/risk-assessment",
       "sha256": "add84b233b3b4ff1519397c66c5763375a3aafc66fb24663404d12b8c50c8fd7",
+      "version": "0.11.0"
+    },
+    "quant-research-skills:spreadsheet-modeling": {
+      "path": "skills/spreadsheet-modeling",
+      "sha256": "718c7520d54e32a3854c77873373dd8633d77d915073c6601a4c4060e50605af",
       "version": "0.11.0"
     },
     "quant-research-skills:strategy-generation": {
