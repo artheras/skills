@@ -1,0 +1,4 @@
+interface:
+  display_name: "Document Studio"
+  short_description: "High-fidelity XLSX/PPTX/DOCX generation with LibreOffice formula audit and Poppler visual QA"
+  default_prompt: "Use $document-studio to generate this Office deliverable and visually inspect every rendered page."

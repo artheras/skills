@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Modeling"
+  short_description: "Code-first 3D modeling via OpenSCAD/CadQuery, Blender bpy, and standalone Three.js HTML previews"
+  default_prompt: "Use $3d-modeling to generate parameterized CAD, Blender bpy scenes, or a single-file Three.js preview."

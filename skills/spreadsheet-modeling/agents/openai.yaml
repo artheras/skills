@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spreadsheet Modeling"
+  short_description: "Institutional Excel (.xlsx) modeling and 3PL reconciliation with live formulas and audit provenance"
+  default_prompt: "Use $spreadsheet-modeling to build an audit-grade Excel workbook with live formulas and zero errors."

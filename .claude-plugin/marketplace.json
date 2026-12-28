@@ -30,7 +30,8 @@
         "./skills/strategy-generation",
         "./skills/portfolio-optimization",
         "./skills/execution-position",
-        "./skills/supply-chain-knowledge-graph"
+        "./skills/supply-chain-knowledge-graph",
+        "./skills/spreadsheet-modeling"
       ]
     },
     {
@@ -55,7 +56,8 @@
         "./skills/minimal-editorial-exports",
         "./skills/minimal-editorial-poster",
         "./skills/short-form-video-editing",
-        "./skills/aria-music-direction"
+        "./skills/aria-music-direction",
+        "./skills/3d-modeling"
       ]
     },
     {
@@ -81,7 +83,9 @@
       "skills": [
         "./skills/devops-incident-responder",
         "./skills/enterprise-legal-audit",
-        "./skills/logistics-warehouse-audit"
+        "./skills/logistics-warehouse-audit",
+        "./skills/document-studio",
+        "./skills/career-copilot"
       ]
     },
     {

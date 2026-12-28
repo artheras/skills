@@ -1,0 +1,4 @@
+interface:
+  display_name: "Career Copilot"
+  short_description: "Resume parsing, deterministic JD matching, tailored DOCX application packs, and submission tracking"
+  default_prompt: "Use $career-copilot to parse my resume, match this JD honestly, and prepare a tailored application pack."

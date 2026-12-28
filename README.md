@@ -121,11 +121,13 @@ for routing adjacent workflows without rerunning unchanged upstream checks.
 | [`minimal-editorial-poster`](skills/minimal-editorial-poster) | 9-field editorial zine/poster prompt compiler with variation engine and optional SDXL-Turbo / `gpt-image-1` execution. | `scripts/poster_gate.py --demo` |
 | [`short-form-video-editing`](skills/short-form-video-editing) | Script-to-delivery short-form video packaging with provenance, rights tracking, and platform specs. | `scripts/video_delivery_gate.py --manifest delivery.json` |
 | [`aria-music-direction`](skills/aria-music-direction) | Rights-aware music cue brief, mix targets, and clearance manifest validation (bundles no third-party audio). | Offline clearance gate |
+| [`3d-modeling`](skills/3d-modeling) | Code-first 3D modeling via OpenSCAD/CadQuery (STL/STEP), headless Blender `bpy` (GLB/OBJ), and single-file Three.js HTML previews. | Bounding-box & render QA |
 
 ### 2. Quantitative Research (`quant-research-skills`)
 
 | Skill | Focus | Verification / Script |
 |---|---|---|
+| [`spreadsheet-modeling`](skills/spreadsheet-modeling) | Institutional Excel (`.xlsx`) financial modeling and 3PL reconciliation with live formulas, color coding, and `Audit_Provenance`. | Zero formula errors + provenance |
 | [`point-in-time-research`](skills/point-in-time-research) | Audits time/version hygiene; strict timestamp mode accepts an explicit exchange schedule, with disclosed original-value and calendar limits. | `scripts/information_set_compare.py --demo` / `--strict` |
 | [`backtest-validation`](skills/backtest-validation) | Turnover cost ladder, chronological IS/OOS split, stationary-bootstrap Sharpe CI, and Deflated Sharpe Ratio. | `scripts/validation_gauntlet.py --demo` |
 | [`factor-research`](skills/factor-research) | Per-period rank IC/IR/t-stat, horizon decay, quantile monotonicity, sign-flip detection, and turnover. | `scripts/factor_evaluate.py --demo` |
@@ -157,6 +159,8 @@ for routing adjacent workflows without rerunning unchanged upstream checks.
 | [`devops-incident-responder`](skills/devops-incident-responder) | Log-first incident triage, root-cause identification, narrowest remediation, and ticket write-back. | Approval-gated (`workspace_write`) |
 | [`enterprise-legal-audit`](skills/enterprise-legal-audit) | Flags unlimited liability, auto-renewal traps, and termination asymmetry in vendor contracts/SLAs. | Routes high-risk flags to General Counsel |
 | [`logistics-warehouse-audit`](skills/logistics-warehouse-audit) | Verifies ERP feed sync health before auditing low-stock SKUs and inbound shipment mismatches. | Draft-only replenishment |
+| [`document-studio`](skills/document-studio) | High-fidelity `.xlsx`/`.pptx`/`.docx` generation with LibreOffice formula auditing and Poppler visual page QA via `arthera-doc-studio`. | Visual page QA gate |
+| [`career-copilot`](skills/career-copilot) | Honest resume parsing, deterministic JD matching, tailored DOCX application packs, and submission tracking via `arthera-career`. | No fabricated claims |
 
 ### 5. Third-Party Logistics (`logistics-operations-skills`)
 
