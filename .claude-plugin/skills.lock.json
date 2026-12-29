@@ -6,7 +6,7 @@
   "skills": {
     "app-engineering-skills:3d-modeling": {
       "path": "skills/3d-modeling",
-      "sha256": "0f7f8cf97fe3fe4ef9ca6700e3473e0af471355c85a2a1e02f2b5daa6034db5e",
+      "sha256": "fe30368f4a0fc66a7cb118c6212b695e7a7c82e042bd2d620333b70d32133e4c",
       "version": "0.11.0"
     },
     "app-engineering-skills:ai-generated-ui-craft": {
