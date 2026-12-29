@@ -28,4 +28,6 @@ Code-first 3D modeling across parametric CAD, Blender asset/scene generation, an
 
 ## Bundled resources
 
-- None. Uses optional local `openscad`/`blender` toolchains, external 3D MCP servers, or standalone Three.js HTML output.
+- `templates/procedural_obj.py` — zero-dependency Python generator for watertight `.obj` boxes using 1-based outward-winding triangular faces (`f v1 v2 v3`). Prefer procedural scripts over hand-typing `.obj` face lists.
+- `templates/particle_planet.html` — zero-CDN monochrome HTML5 `<canvas>` 3D particle sphere with inertia rotation, walking explorer trail, hit-tested landmark ring, and every `update*()` helper invoked inside `requestAnimationFrame()`.
+- Always check `mesh_check`/`mesh_warning` or `html_warnings` returned by `write_file` (or run `aria -C . tool inspect_3d_asset '{"path":"..."}'`) before delivering.

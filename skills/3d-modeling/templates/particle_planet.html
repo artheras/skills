@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Particle Planet</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #050505;
+      color: #f4f4f4;
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    }
+    canvas { display: block; width: 100vw; height: 100vh; cursor: grab; }
+    canvas:active { cursor: grabbing; }
+    .hud {
+      position: fixed; left: 24px; top: 20px; pointer-events: none;
+      letter-spacing: 0.02em; font-size: 13px; color: rgba(244, 244, 244, 0.72);
+    }
+    .hud strong { display: block; font-size: 18px; color: #f4f4f4; margin-bottom: 4px; }
+    .modal {
+      position: fixed; inset: 0; display: none; place-items: center;
+      background: rgba(5, 5, 5, 0.72);
+    }
+    .modal.open { display: grid; }
+    .card {
+      width: min(360px, 88vw); padding: 20px 22px; border-radius: 14px;
+      background: #111111; border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .card h2 { margin: 0 0 8px; font-size: 16px; }
+    .card p { margin: 0 0 16px; font-size: 13px; line-height: 1.5; color: #bdbdbd; }
+    button {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid #f4f4f4;
+      background: #f4f4f4; color: #050505; font-size: 12px; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="hud"><strong>Particle Planet</strong>Drag to rotate · Click the ring landmark</div>
+  <canvas id="scene"></canvas>
+  <div id="modal" class="modal" role="dialog" aria-modal="true">
+    <div class="card">
+      <h2>Now · Landmark</h2>
+      <p>Zero-dependency monochrome dot-matrix 3D sphere with inertia rotation, walking explorer trail, and hit-tested landmark ring.</p>
+      <button id="close-btn" type="button">Close</button>
+    </div>
+  </div>
+  <script>
+    const canvas = document.getElementById("scene");
+    const ctx = canvas.getContext("2d");
+    const modal = document.getElementById("modal");
+    document.getElementById("close-btn").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+
+    let width = 0, height = 0, radius = 0;
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      radius = Math.min(width, height) * 0.3;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    const stars = Array.from({ length: 160 }, () => ({
+      x: Math.random(), y: Math.random(), r: 0.4 + Math.random() * 1.1, a: 0.2 + Math.random() * 0.55
+    }));
+
+    const points = [];
+    const count = 900;
+    const golden = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < count; i++) {
+      const y = 1 - (i / (count - 1)) * 2;
+      const rr = Math.sqrt(Math.max(0, 1 - y * y));
+      const theta = golden * i;
+      points.push({ x: Math.cos(theta) * rr, y, z: Math.sin(theta) * rr });
+    }
+
+    let yaw = 0.4, pitch = 0.25, vy = 0.0025, vp = 0, dragging = false, moved = false, lx = 0, ly = 0;
+    let walkerAngle = 0;
+    const trail = [];
+    const landmarkLocal = { x: 0.55, y: 0.45, z: 0.7 };
+    const landmarkLen = Math.hypot(landmarkLocal.x, landmarkLocal.y, landmarkLocal.z);
+    landmarkLocal.x /= landmarkLen; landmarkLocal.y /= landmarkLen; landmarkLocal.z /= landmarkLen;
+    let landmarkScreen = { x: -999, y: -999, z: -1, r: 18 };
+
+    function project(p) {
+      const cy = Math.cos(yaw), sy = Math.sin(yaw);
+      const cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const x1 = p.x * cy - p.z * sy;
+      const z1 = p.x * sy + p.z * cy;
+      const y2 = p.y * cp - z1 * sp;
+      const z2 = p.y * sp + z1 * cp;
+      const scale = 2.6 / (2.6 - z2 * 0.55);
+      return { x: width / 2 + x1 * radius * scale, y: height / 2 + y2 * radius * scale, z: z2, scale };
+    }
+
+    function updateRotation() {
+      if (!dragging) {
+        yaw += vy;
+        pitch = Math.max(-1.2, Math.min(1.2, pitch + vp));
+        vy *= 0.992;
+        vp *= 0.96;
+        if (Math.abs(vy) < 0.0018) vy = 0.0018 * (vy < 0 ? -1 : 1);
+      }
+    }
+
+    function updateWalker() {
+      walkerAngle += 0.012;
+      const wp = {
+        x: Math.cos(walkerAngle) * 1.03,
+        y: Math.sin(walkerAngle * 0.7) * 0.28,
+        z: Math.sin(walkerAngle) * 1.03
+      };
+      const len = Math.hypot(wp.x, wp.y, wp.z) / 1.03;
+      wp.x /= len; wp.y /= len; wp.z /= len;
+      trail.push(wp);
+      if (trail.length > 42) trail.shift();
+    }
+
+    function render() {
+      ctx.fillStyle = "#050505";
+      ctx.fillRect(0, 0, width, height);
+
+      for (const s of stars) {
+        ctx.fillStyle = `rgba(255,255,255,${s.a})`;
+        ctx.fillRect(s.x * width, s.y * height, s.r, s.r);
+      }
+
+      const projected = points.map(project).sort((a, b) => a.z - b.z);
+      for (const q of projected) {
+        const shade = 0.14 + Math.max(0, (q.z + 1) * 0.5) * 0.82;
+        ctx.fillStyle = `rgba(244,244,244,${shade.toFixed(3)})`;
+        const size = (0.9 + Math.max(0, q.z + 1) * 0.75) * q.scale;
+        ctx.fillRect(q.x - size / 2, q.y - size / 2, size, size);
+      }
+
+      for (let i = 0; i < trail.length; i++) {
+        const q = project(trail[i]);
+        if (q.z < -0.15) continue;
+        const t = (i + 1) / trail.length;
+        ctx.fillStyle = `rgba(255,255,255,${(t * 0.9).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(q.x, q.y, 1.5 + t * 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const lm = project(landmarkLocal);
+      landmarkScreen = { x: lm.x, y: lm.y, z: lm.z, r: 16 * lm.scale };
+      if (lm.z > -0.1) {
+        ctx.strokeStyle = "#e8dcc4";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(lm.x, lm.y, landmarkScreen.r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = "#e8dcc4";
+        ctx.font = "11px ui-sans-serif, system-ui, sans-serif";
+        ctx.fillText("Now · Landmark", lm.x + landmarkScreen.r + 6, lm.y + 4);
+      }
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      dragging = true; moved = false; lx = e.clientX; ly = e.clientY;
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lx, dy = e.clientY - ly;
+      if (Math.hypot(dx, dy) > 3) moved = true;
+      vy = dx * 0.006; vp = dy * 0.005;
+      yaw += vy; pitch = Math.max(-1.2, Math.min(1.2, pitch + vp));
+      lx = e.clientX; ly = e.clientY;
+    });
+    window.addEventListener("pointerup", (e) => {
+      if (dragging && !moved && landmarkScreen.z > -0.1) {
+        if (Math.hypot(e.clientX - landmarkScreen.x, e.clientY - landmarkScreen.y) <= landmarkScreen.r + 10) {
+          modal.classList.add("open");
+        }
+      }
+      dragging = false;
+    });
+
+    function loop() {
+      updateRotation();
+      updateWalker();
+      render();
+      requestAnimationFrame(loop);
+    }
+    loop();
+  </script>
+</body>
+</html>
